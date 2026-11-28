@@ -24,12 +24,16 @@ export async function POST(request: Request) {
         const url = new URL("/unsubscribe", new URL(request.url).origin);
         url.searchParams.set("id", id);
         url.searchParams.set("token", record.unsubscribeToken);
-        await new Resend(process.env.RESEND_API_KEY).emails.send({
-          from: process.env.CONTACT_FROM_EMAIL,
-          to: record.email,
-          subject: "Your TopoStitch interests",
-          text: `Your interests are saved: ${record.interests.join(", ")}. Future software availability is not guaranteed. Unsubscribe: ${url.href}`,
-        });
+        const result = await new Resend(process.env.RESEND_API_KEY).emails.send(
+          {
+            from: process.env.CONTACT_FROM_EMAIL,
+            to: record.email,
+            subject: "Your TopoStitch interests",
+            text: `Your interests are saved: ${record.interests.join(", ")}. Future software availability is not guaranteed. Unsubscribe: ${url.href}`,
+          },
+        );
+        if (result.error || !result.data?.id)
+          throw new Error("Confirmation not accepted.");
       } catch {
         console.error("Interest saved; confirmation email failed.");
       }

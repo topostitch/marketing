@@ -13,6 +13,9 @@ export default function CapturePathways() {
       <div className={`${s.grid} ${s.two}`}>
         <article className={s.card}>
           <h3>Send us your product</h3>
+          <p className={s.note}>
+            Sandbox pilot · No physical shipments during this preview.
+          </p>
           <p>
             TopoStitch handles physical capture, reconstruction, processing and
             preparation of your selected deliverable.
@@ -43,6 +46,9 @@ export default function CapturePathways() {
         </article>
         <article className={s.card}>
           <h3>Provide your captures</h3>
+          <p className={s.note}>
+            Inquiry only · Paid fulfillment is not available.
+          </p>
           <p>
             Photograph your product using our guidance. TopoStitch assesses the
             dataset for reconstruction and processing. Paid fulfillment is not

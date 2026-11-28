@@ -62,12 +62,20 @@ export async function registerInterest(body: Record<string, unknown>) {
   const record: InterestRecord = {
     ...input,
     kind: "interest-v1",
-    interests: [...new Set([...(old?.interests || []), ...input.interests])],
+    interests: [
+      ...new Set([
+        ...(old && !old.unsubscribed ? old.interests : []),
+        ...input.interests,
+      ]),
+    ],
     consent: true,
     consentTimestamp: new Date().toISOString(),
     consentVersion,
     unsubscribed: false,
-    unsubscribeToken: old?.unsubscribeToken || randomBytes(32).toString("hex"),
+    unsubscribeToken:
+      old && !old.unsubscribed
+        ? old.unsubscribeToken
+        : randomBytes(32).toString("hex"),
   };
   const customer = await upsertRecord(
     process.env.AIRTABLE_CUSTOMERS_TABLE_ID,

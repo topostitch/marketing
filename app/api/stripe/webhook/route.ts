@@ -1,3 +1,4 @@
+import { sendPilotIntakeEmail } from "@/lib/order-communications";
 import { NextResponse } from "next/server";
 import { recordStripePayment, verifyStripeSignature } from "@/lib/payments";
 import { reconcilePilotPayment } from "@/lib/pilot-checkout";
@@ -36,9 +37,10 @@ export async function POST(request: Request) {
     if (typeof id !== "string" || !/^cs_[a-zA-Z0-9_]+$/.test(id))
       return NextResponse.json({ error: "Invalid session." }, { status: 400 });
     try {
-      if (event.data.object.metadata?.topostitch_checkout === "pilot-v1")
+      if (event.data.object.metadata?.topostitch_checkout === "pilot-v1") {
         await reconcilePilotPayment(id);
-      else await recordStripePayment(id);
+        await sendPilotIntakeEmail(id);
+      } else await recordStripePayment(id);
     } catch {
       console.error("Stripe payment could not be reconciled.");
       return NextResponse.json(

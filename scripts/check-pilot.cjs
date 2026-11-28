@@ -57,7 +57,8 @@ function load(file) {
 }
 const policy = load("lib/fulfillment-policy.ts"),
   checkout = load("lib/pilot-checkout.ts"),
-  interests = load("lib/interests.ts");
+  interests = load("lib/interests.ts"),
+  communications = load("lib/order-communications.ts");
 const item = {
   id: "product-1",
   capture: "ship",
@@ -221,6 +222,44 @@ const response = (body) => ({ ok: true, json: async () => body });
     JSON.parse(order.fields["Fulfillment Notes"]).intake.productDetails,
     "Test mug",
   );
+  env.RESEND_API_KEY = "re_mock";
+  env.CONTACT_FROM_EMAIL = "TopoStitch <test@example.com>";
+  env.VERCEL_URL = "marketing-test.vercel.app";
+  const orderBehavior = behavior;
+  let emailCalls = 0;
+  behavior = (url, options) => {
+    if (url.includes("api.resend.com")) {
+      emailCalls++;
+      const message = JSON.parse(options.body);
+      assert.equal(message.to[0], "buyer@example.com");
+      assert.match(message.text, /Do not ship/);
+      assert.match(message.text, /does not subscribe/);
+      assert.equal(
+        options.headers["Idempotency-Key"],
+        `pilot-intake/${orderId}`,
+      );
+      return response({ id: "email_mock" });
+    }
+    return orderBehavior(url, options);
+  };
+  await communications.sendPilotIntakeEmail(paid.id);
+  assert.equal(order.fields["Intake Email ID"], "email_mock");
+  await communications.sendPilotIntakeEmail(paid.id);
+  assert.equal(emailCalls, 1);
+  delete order.fields["Intake Email ID"];
+  behavior = (url, options) =>
+    url.includes("api.resend.com")
+      ? { ok: false, json: async () => ({ error: "failed" }) }
+      : orderBehavior(url, options);
+  await assert.rejects(
+    communications.sendPilotIntakeEmail(paid.id),
+    /not accepted/,
+  );
+  assert.equal(order.fields["Intake Email ID"], undefined);
+  assert.equal(order.fields["Payment Status"], "Paid");
+  paid.payment_status = "unpaid";
+  await assert.rejects(communications.sendPilotIntakeEmail(paid.id));
+  paid.payment_status = "paid";
   assert.throws(() =>
     interests.validateInterest({
       email: "a@example.com",
@@ -279,6 +318,19 @@ const response = (body) => ({ ok: true, json: async () => body });
   assert.equal(
     JSON.parse(interestRow.fields["Project Description"]).unsubscribed,
     true,
+  );
+  const resubscribed = await interests.registerInterest({
+    email: "a@example.com",
+    interests: ["api"],
+    consent: true,
+  });
+  assert.deepEqual([...resubscribed.record.interests], ["api"]);
+  assert.notEqual(
+    resubscribed.record.unsubscribeToken,
+    again.record.unsubscribeToken,
+  );
+  await assert.rejects(
+    interests.unsubscribeInterest(again.id, again.record.unsubscribeToken),
   );
   behavior = () => ({ ok: false, json: async () => ({}) });
   await assert.rejects(
