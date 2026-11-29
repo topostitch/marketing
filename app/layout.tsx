@@ -2,7 +2,7 @@ import { pageMetadata, siteSchema, siteUrl } from "@/lib/seo";
 import JsonLd from "@/components/json-ld";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
-import { Analytics } from "@vercel/analytics/next";
+import PrivacySafeAnalytics from "@/components/privacy-safe-analytics";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
@@ -61,7 +61,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
-        {process.env.NODE_ENV === "production" && <Analytics />}
+        {process.env.NODE_ENV === "production" && <PrivacySafeAnalytics />}
       </body>
     </html>
   );

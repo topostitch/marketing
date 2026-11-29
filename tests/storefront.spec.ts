@@ -10,6 +10,8 @@ const routes = [
   "/order",
   "/cart",
   "/order/complete",
+  "/order/status",
+  "/order/delivery",
   "/learn",
   "/learn/product-suitability",
   "/learn/packaging-shipping",

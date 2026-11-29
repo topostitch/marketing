@@ -1,8 +1,10 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { pilotPolicy } from "@/lib/fulfillment-policy";
 import s from "@/app/marketing-layout.module.css";
 export default function OrderIntake({ session }: { session: string }) {
+  const router = useRouter();
   const [status, setStatus] = useState(""),
     [busy, setBusy] = useState(false);
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -23,6 +25,7 @@ export default function OrderIntake({ session }: { session: string }) {
       setStatus(
         "Saved. This is a sandbox order: do not ship a product. Production shipping instructions require a confirmed receiving address and operational approval.",
       );
+      router.refresh();
       sessionStorage.removeItem("topostitch-pilot-cart-v1");
     } catch {
       setStatus("Intake could not be saved. Please retry.");

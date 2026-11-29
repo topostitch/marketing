@@ -1,0 +1,25 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import ts from "typescript";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+const requireModule = createRequire(process.cwd() + "/package.json");
+const exportsObject: { default?: React.ComponentType<{ progress: unknown }> } = {};
+const source = ts.transpileModule(readFileSync("components/order-progress.tsx", "utf8"), { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS } }).outputText;
+new Function("require", "exports", source)((name: string) => name.endsWith(".css") ? { default: new Proxy({}, { get: (_, key) => String(key) }) } : requireModule(name), exportsObject);
+const Component = exportsObject.default!;
+for (const width of [320, 390, 768, 1440]) test(`order progress states and accessibility at ${width}px`, async ({ page }) => {
+ await page.setViewportSize({ width, height: 900 });
+ const progress = { stages: ["Payment", "Intake", "Product receipt", "Production", "Delivery"].map((label, i) => ({ label, state: i < 2 ? "Completed" : i === 2 ? "Current" : "Upcoming" })), status: "Awaiting product receipt", nextAction: "Do not ship during this sandbox preview.", estimate: "5–10 business days after receipt. Shipping transit excluded.", returnShipping: { status: "Shipped", carrier: "Test carrier", trackingNumber: "TEST-RETURN-001", trackingUrl: "https://example.com/tracking" } };
+ const css = readFileSync("components/order-progress.module.css", "utf8");
+ await page.setContent(`<html lang="en"><head><title>Order progress test</title><style>body { --ink:#171714; --muted:#575950; --paper:#f5f3ec; --white:#fffefa; --line:#d9d7cd; font-family:Arial; } ${css}</style></head><body><main><h1>Order status</h1>${renderToStaticMarkup(React.createElement(Component, { progress }))}</main></body></html>`);
+ await expect(page.locator('[aria-current="step"]')).toContainText("Product receipt");
+ await expect(page.getByText("Completed", {exact: true})).toHaveCount(2);
+ await expect(page.getByText("Upcoming", {exact: true})).toHaveCount(2);
+ await expect(page.getByRole("complementary", {name: "Return shipping"})).toContainText("TEST-RETURN-001");
+ expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+ expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+ await page.screenshot({path: `test-results/order-progress-${width}.png`, fullPage: true});
+});

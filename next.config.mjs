@@ -6,25 +6,36 @@ const nextConfig = {
     ignoreBuildErrors: false,
   },
   async headers() {
-    return process.env.VERCEL_ENV === "production"
-      ? [
-          "/api/:path*",
-          "/order/:path*",
-          "/cart",
-          "/checkout/:path*",
-          "/request",
-          "/updates",
-          "/unsubscribe",
-        ].map((source) => ({
-          source,
-          headers: [{ key: "X-Robots-Tag", value: "noindex" }],
-        }))
-      : [
-          {
-            source: "/:path*",
+    const indexingHeaders =
+      process.env.VERCEL_ENV === "production"
+        ? [
+            "/api/:path*",
+            "/order/:path*",
+            "/cart",
+            "/checkout/:path*",
+            "/request",
+            "/updates",
+            "/unsubscribe",
+          ].map((source) => ({
+            source,
             headers: [{ key: "X-Robots-Tag", value: "noindex" }],
-          },
-        ];
+          }))
+        : [
+            {
+              source: "/:path*",
+              headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+            },
+          ];
+    return [
+      ...indexingHeaders,
+      {
+        source: "/order/:path*",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "private, no-store" },
+        ],
+      },
+    ];
   },
   async redirects() {
     return [

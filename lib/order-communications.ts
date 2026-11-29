@@ -1,3 +1,4 @@
+import { createOrderStatusToken } from "./order-access";
 import { verifyPilotPayment } from "./pilot-checkout";
 import { airtable } from "./pilot-storage";
 
@@ -26,6 +27,15 @@ export async function sendPilotIntakeEmail(id: string) {
   const url = new URL("/order/complete", `https://${host}`);
   url.searchParams.set("session_id", id);
   const orderId = String(verified.order.fields["Order ID"]);
+  const statusUrl = new URL("/order/status", `https://${host}`);
+  // Stable across webhook retries: use the Stripe session creation timestamp.
+  const issuedAt = Number(verified.session.created) * 1000;
+  if (!Number.isFinite(issuedAt))
+    throw new Error("Missing payment creation time.");
+  statusUrl.searchParams.set(
+    "token",
+    createOrderStatusToken(orderId, issuedAt),
+  );
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -37,7 +47,7 @@ export async function sendPilotIntakeEmail(id: string) {
       from,
       to: [email],
       subject: "TopoStitch sandbox payment confirmed — complete your intake",
-      text: `Your sandbox payment has been verified. Order: ${orderId}\n\nComplete your order intake: ${url.href}\n\nThis is a test order. Do not ship a product or upload a real capture dataset. Shipping and secure submission instructions require operational approval. This transactional message does not subscribe you to marketing.`,
+      text: `Your sandbox payment has been verified. Order: ${orderId}\n\nComplete your order intake: ${url.href}\n\nPrivate order status (link expires seven days after checkout): ${statusUrl.href}\nKeep this link private. Contact TopoStitch if it expires.\n\nThis is a test order. Do not ship a product or upload a real capture dataset. Shipping and secure submission instructions require operational approval. This transactional message does not subscribe you to marketing.`,
     }),
     signal: AbortSignal.timeout(12000),
   });

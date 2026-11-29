@@ -166,6 +166,7 @@ const response = (body) => ({ ok: true, json: async () => body });
     livemode: false,
     mode: "payment",
     payment_status: "paid",
+    created: Math.floor(Date.now() / 1000),
     currency: "usd",
     amount_total: 14900,
     client_reference_id: orderId,
@@ -347,3 +348,75 @@ const response = (body) => ({ ok: true, json: async () => body });
   console.error(e);
   process.exitCode = 1;
 });
+
+const progress = load("lib/order-progress.ts"),
+  access = load("lib/order-access.ts");
+const base = { paid: true, intakeSaved: false, items: [item] };
+assert.equal(progress.deriveOrderProgress(base).stages[1].state, "Current");
+assert.equal(
+  progress.deriveOrderProgress({ ...base, intakeSaved: true }).stages[2].state,
+  "Current",
+);
+assert.equal(
+  progress.deriveOrderProgress({
+    ...base,
+    fulfillment: { version: 1, deliveredAt: "2026-11-29T00:00:00Z" },
+  }).stages[4].state,
+  "Upcoming",
+);
+const milestone = "2026-11-29T00:00:00Z";
+const complete = {
+  version: 1,
+  receiptConfirmedAt: milestone,
+  productionStartedAt: milestone,
+  productionCompletedAt: milestone,
+  deliveryReadyAt: milestone,
+  deliveredAt: milestone,
+};
+assert.ok(
+  progress
+    .deriveOrderProgress({ ...base, intakeSaved: true, fulfillment: complete })
+    .stages.every((s) => s.state === "Completed"),
+);
+for (const exception of [
+  "information",
+  "recapture",
+  "delay",
+  "cancelled",
+  "refund_pending",
+  "refunded",
+]) {
+  const view = progress.deriveOrderProgress({
+    ...base,
+    fulfillment: { version: 1, exception },
+  });
+  assert.equal(view.exception, true);
+  if (["cancelled", "refund_pending", "refunded"].includes(exception))
+    assert.ok(view.stages.every((s) => s.state !== "Current"));
+}
+const capture = progress.deriveOrderProgress({
+  ...base,
+  items: [{ capture: "captures", deliverable: "ecommerce" }],
+});
+assert.equal(capture.stages[2].label, "Capture acceptance");
+assert.equal(capture.returnShipping, undefined);
+assert.match(capture.estimate, /7–14/);
+assert.equal(
+  progress.deriveOrderProgress({
+    ...base,
+    fulfillment: {
+      version: 1,
+      returnShipping: { status: "shipped", trackingUrl: "javascript:alert(1)" },
+    },
+  }).returnShipping.trackingUrl,
+  undefined,
+);
+const orderId = "pilot_00000000-0000-0000-0000-000000000000_0123456789abcdef";
+const token = access.createOrderStatusToken(orderId, 1000);
+assert.equal(access.readOrderStatusToken(token, 1001), orderId);
+assert.throws(() => access.readOrderStatusToken(token, 1000 + 7 * 86400000));
+assert.throws(() => access.readOrderStatusToken(token + "x", 1001));
+assert.throws(() => access.readOrderStatusToken("invalid", 1001));
+console.log(
+  "Order progress milestones, exceptions, capture methods, tracking and private-link checks passed.",
+);

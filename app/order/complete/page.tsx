@@ -1,3 +1,6 @@
+import OrderProgress from "@/components/order-progress";
+import { createOrderStatusToken, getOrderStatus } from "@/lib/order-access";
+import { verifyPilotPayment } from "@/lib/pilot-checkout";
 import PaymentConfirmedEvent from "@/components/payment-confirmed-event";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -21,6 +24,19 @@ export default async function Complete({
   try {
     if (q.session_id) paid = await reconcilePilotPayment(q.session_id);
   } catch {}
+  let progress;
+  let statusToken;
+  try {
+    if (paid && q.session_id) {
+      const verified = await verifyPilotPayment(q.session_id);
+      if (verified) {
+        statusToken = createOrderStatusToken(
+          String(verified.order.fields["Order ID"]),
+        );
+        progress = await getOrderStatus(statusToken);
+      }
+    }
+  } catch {}
   return (
     <main id="main-content" className={s.page}>
       <header className={s.salesIntro}>
@@ -37,6 +53,14 @@ export default async function Complete({
         {paid ? (
           <>
             <PaymentConfirmedEvent />
+            {progress && <OrderProgress progress={progress} />}
+            {statusToken && (
+              <Link
+                href={`/order/status?token=${encodeURIComponent(statusToken)}`}
+              >
+                View private order status
+              </Link>
+            )}
             <OrderIntake session={q.session_id!} />
           </>
         ) : (
