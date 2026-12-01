@@ -1,3 +1,4 @@
+import { fulfillmentSnapshot } from "./fulfillment-bridge";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { findRecord } from "./pilot-storage";
 import {
@@ -58,7 +59,7 @@ export async function getOrderStatus(token: string) {
   const fulfillment: FulfillmentProgress | undefined =
     payment === "Refunded"
       ? { ...notes.fulfillment, version: 1, exception: "refunded" }
-      : notes.fulfillment;
+      : (await fulfillmentSnapshot(id)) || notes.fulfillment;
   return deriveOrderProgress({
     paid,
     intakeSaved: Boolean(notes.intake),

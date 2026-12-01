@@ -1,3 +1,4 @@
+import { registerFulfillment } from "./fulfillment-bridge";
 import { createHash } from "node:crypto";
 import {
   deliverables,
@@ -209,7 +210,10 @@ export async function reconcilePilotPayment(id: string) {
     order.fields["Payment Status"] === "Paid" &&
     order.fields["Stripe Checkout Session ID"] === id
   )
-    return true;
+    {
+      await registerFulfillment({orderId:String(order.fields["Order ID"]),airtableRecordId:order.id,sessionId:id,email:session.customer_details?.email?.trim().toLowerCase() || "",items:verified.cart.items,intakeSaved:Boolean(verified.notes.intake)});
+      return true;
+    }
   const email = session.customer_details?.email?.trim().toLowerCase();
   if (!email) throw new Error("Paid session has no contact email.");
   const customer = await upsertRecord(
@@ -228,6 +232,7 @@ export async function reconcilePilotPayment(id: string) {
       },
     },
   );
+  await registerFulfillment({orderId:String(order.fields["Order ID"]),airtableRecordId:order.id,sessionId:id,email,items:verified.cart.items,intakeSaved:Boolean(verified.notes.intake)});
   return true;
 }
 export async function savePilotIntake(
@@ -247,4 +252,5 @@ export async function savePilotIntake(
       },
     },
   );
+  await reconcilePilotPayment(id);
 }

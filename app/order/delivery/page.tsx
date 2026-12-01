@@ -1,3 +1,4 @@
+import OrderDownloads from "@/components/order-downloads";
 import type { Metadata } from "next";
 import Link from "next/link";
 import OrderProgress from "@/components/order-progress";
@@ -12,9 +13,9 @@ export const metadata: Metadata = {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ token?: string }>;
+  searchParams: Promise<{ token?: string; access?: string; order?: string }>;
 }) {
-  const { token } = await searchParams;
+  const { token, access, order } = await searchParams;
   let progress;
   try {
     if (token) progress = await getOrderStatus(token);
@@ -26,6 +27,7 @@ export default async function Page({
         <p>Private sandbox order information</p>
       </header>
       <div className={s.editorial}>
+        {access && order && <OrderDownloads orderId={order} access={access} />}
         {progress ? (
           <>
             <OrderProgress progress={progress} />
