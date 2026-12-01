@@ -13,7 +13,7 @@ test('functional offering labels retain stable order and inquiry routes', async 
     await expect(offer).toContainText(price);
     await expect(offer.getByRole('link', { name: `Buy ${name}` })).toHaveAttribute('href', `/order?deliverable=${id}`);
     await offer.getByRole('link', { name: `Buy ${name}` }).click();
-    await expect(page.getByLabel('Desired deliverable', { exact: true })).toHaveValue(id);
+    await expect(page.getByRole('combobox', { name: 'Desired deliverable', exact: true })).toHaveValue(id);
     await page.goto('/services');
   }
   await expect(page.locator('article#custom').getByRole('link', { name: 'Discuss Assembly' })).toHaveAttribute('href', '/request?offer=custom');
