@@ -226,7 +226,7 @@ export const guides: Guide[] = [
       {
         heading: "Choose an outcome",
         steps: [
-          "Start with what someone must inspect or understand. Basic digitization and storefront preparation serve different needs.",
+          "Start with what someone must inspect or understand. Form — 3D asset creation and storefront preparation serve different needs.",
           "A reconstructed asset may require cleanup, optimization and validation before it works well in an interactive viewer. Scope those steps before ordering.",
         ],
       },
@@ -242,8 +242,8 @@ export const guides: Guide[] = [
       {
         heading: "Define the handoff",
         steps: [
-          "Basic digitization covers capture, reconstruction and a checked digital model for an eligible physical product.",
-          "E-commerce Ready includes optimization and preparation for one agreed ecommerce destination. Integration and custom experiences are quoted separately.",
+          "Form — 3D asset creation covers capture, reconstruction and a checked digital model for an eligible physical product.",
+          "Format — commerce-ready asset production includes optimization and preparation for one agreed ecommerce destination. Integration and custom experiences are quoted separately.",
           "Agree on file formats, dimensions, visible detail and a review method. Do not assume a file extension alone guarantees quality or platform acceptance.",
         ],
       },

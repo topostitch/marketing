@@ -80,7 +80,7 @@ export function FulfillmentTerms() {
         <article className={s.card}>
           <h3>Turnaround</h3>
           <p>
-            Basic: {p.turnaround.basic}. E-commerce Ready:{" "}
+            Form: {p.turnaround.basic}. Format — commerce-ready asset production:{" "}
             {p.turnaround.ecommerce}. {p.timing}
           </p>
         </article>

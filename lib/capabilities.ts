@@ -16,7 +16,7 @@ export const capabilities = [
   },
   {
     id: "cli",
-    name: "Developer CLI",
+    name: "TopoStitch CLI",
     status: "In development",
     detail:
       "Local implementation exists. A supported public release or external private preview has not been verified.",

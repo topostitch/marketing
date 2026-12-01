@@ -20,8 +20,8 @@ export default function ServiceAnswers() {
         <article className={styles.card}>
           <h3>How much does product digitization cost?</h3>
           <p>
-            Basic digitization starts at ${deliverables.basic.cents / 100} per
-            product. E-commerce Ready starts at $
+            Form — 3D asset creation starts at ${deliverables.basic.cents / 100} per
+            product. Format — commerce-ready asset production starts at $
             {deliverables.ecommerce.cents / 100}. Customers pay shipping
             separately. Specialized production and integrations require a
             quotation.
@@ -43,8 +43,7 @@ export default function ServiceAnswers() {
         <article className={styles.card}>
           <h3>How long does production take?</h3>
           <p>
-            Basic is estimated at {pilotPolicy.turnaround.basic}; E-commerce
-            Ready at {pilotPolicy.turnaround.ecommerce}. {pilotPolicy.timing}{" "}
+            Form is estimated at {pilotPolicy.turnaround.basic}; Format at {pilotPolicy.turnaround.ecommerce}. {pilotPolicy.timing}{" "}
             Shipping transit is excluded.
           </p>
           <Link href="/learn/packaging-shipping">Prepare for shipping</Link>

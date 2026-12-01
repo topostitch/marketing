@@ -23,7 +23,7 @@ export default function CommerceFaqs() {
     },
     {
       name: "What is included in the pilot price?",
-      text: "Basic digitization starts at $149 for physical capture, reconstruction and a checked digital model. E-commerce Ready starts at $299 and adds optimization and preparation for one agreed ecommerce destination. Eligible standard physical products can use sandbox checkout after qualification. Customer-provided captures remain inquiry-only. Inbound and return shipping are paid separately by the customer; specialized work and integration require a quote.",
+      text: "Form — 3D asset creation starts at $149 for physical capture, reconstruction and a checked digital model. Format — commerce-ready asset production starts at $299 and adds optimization and preparation for one agreed ecommerce destination. Eligible standard physical products can use sandbox checkout after qualification. Customer-provided captures remain inquiry-only. Inbound and return shipping are paid separately by the customer; specialized work and integration require a quote.",
     },
     {
       name: "How do we know whether the pilot worked?",
@@ -107,8 +107,8 @@ export default function CommerceFaqs() {
         <details>
           <summary>What is included in the pilot price?</summary>
           <p>
-            Basic digitization starts at $149 for physical capture,
-            reconstruction and a checked digital model. E-commerce Ready starts
+            Form — 3D asset creation starts at $149 for physical capture,
+            reconstruction and a checked digital model. Format — commerce-ready asset production starts
             at $299 and adds optimization and preparation for one agreed
             ecommerce destination. Eligible standard physical products can use
             sandbox checkout after qualification. Customer-provided captures

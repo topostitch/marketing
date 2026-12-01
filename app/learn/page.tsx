@@ -21,7 +21,7 @@ export default function Learn() {
         ]}
       />
       <header className={s.salesIntro}>
-        <p>LEARNING CENTER</p>
+        <p>TOPOSTITCH INDEX / GUIDES</p>
         <h1>A better capture starts here.</h1>
         <p>
           Practical guides for preparing products and capturing usable inputs.

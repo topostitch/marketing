@@ -21,7 +21,7 @@ export default function Developers() {
         ]}
       />
       <header className={s.salesIntro}>
-        <p>DEVELOPERS & STUDIOS</p>
+        <p>TOPOSTITCH SYSTEMS / DEVELOPERS</p>
         <h1>Build once. Process at scale.</h1>
         <p>
           We’re developing local-first tools and repeatable workflows to

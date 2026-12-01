@@ -113,8 +113,8 @@ export default async function ServicePage({ params }: Props) {
       <section className={styles.commerceSection}>
         <h2>Choose a package</h2>
         <p>
-          Basic digitization starts at $149 for physical capture, reconstruction
-          and a checked digital model. E-commerce Ready starts at $299 and adds
+          Form — 3D asset creation starts at $149 for physical capture, reconstruction
+          and a checked digital model. Format — commerce-ready asset production starts at $299 and adds
           optimization and preparation for one agreed ecommerce destination.
           Eligible standard physical products can use sandbox checkout after
           qualification. Customer-provided captures remain inquiry-only. Inbound
@@ -122,8 +122,8 @@ export default async function ServicePage({ params }: Props) {
           work and integration require a quote.
         </p>
         <p>
-          <Link href="/checkout/basic">Buy Basic</Link> ·{" "}
-          <Link href="/checkout/ecommerce">Buy E-commerce Ready</Link> ·{" "}
+          <Link href="/checkout/basic">Choose Form</Link> ·{" "}
+          <Link href="/checkout/ecommerce">Buy Format — commerce-ready asset production</Link> ·{" "}
           <Link href="/compare">Compare services</Link>
         </p>
       </section>

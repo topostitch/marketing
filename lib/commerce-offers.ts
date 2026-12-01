@@ -1,13 +1,15 @@
 export const commerceOffers = [
   {
     id: "basic",
-    name: "Basic digitization",
-    service: "Model creation and optimization",
+    name: "Form",
+    identifier: "STUDIO / 01",
+    descriptor: "3D asset creation",
+    service: "TopoStitch Studio",
     price: "From $149 per product",
     title: "Give your physical product a digital starting point",
     summary: "Capture and reconstruct an eligible physical product.",
     description:
-      "Send an eligible physical product for capture, reconstruction and a checked digital model. Choose E-commerce Ready when you need optimization for a storefront. Existing asset optimization is a separate pilot candidate.",
+      "Send an eligible physical product for capture, reconstruction and a checked digital model. Choose Format when you need optimization for a storefront. Existing asset optimization is a separate pilot candidate.",
     example:
       "A manufacturer sends a small, rigid, textured product so its team can review the form as a digital model before deciding how to publish it.",
     deliverables: [
@@ -15,12 +17,14 @@ export const commerceOffers = [
       "Reconstruction and quality review",
       "A checked digital model; integration is separate",
     ],
-    cta: "Request Basic",
+    cta: "Request Form",
   },
   {
     id: "ecommerce",
-    name: "E-commerce Ready",
-    service: "Model creation and optimization",
+    name: "Format",
+    identifier: "STUDIO / 02",
+    descriptor: "Commerce-ready asset production",
+    service: "TopoStitch Studio",
     price: "From $299 per product",
     title: "Give shoppers a product they can explore",
     summary: "Create a new 3D model for one product and storefront.",
@@ -33,31 +37,35 @@ export const commerceOffers = [
       "Model creation, quality checks, and optimization",
       "Files for one agreed storefront or marketplace",
     ],
-    cta: "Request E-commerce Ready",
+    cta: "Request Format",
   },
   {
     id: "custom",
-    name: "Specialized production",
-    service: "3D consulting and integration",
+    name: "Assembly",
+    identifier: "STUDIO / 03",
+    descriptor: "Specialized 3D production",
+    service: "TopoStitch Studio",
     price: "Custom quote",
     title: "Find a production approach for a demanding product",
     summary:
       "Request assessment for complex materials, geometry, dimensions or capture requirements.",
     description:
-      "Work with TopoStitch to assess your assets and choose what to capture, improve, or publish. We can scope a written recommendation, a guided capture plan, or a one-product pilot your team can run.",
+      "Complex objects, multi-component assets and specialized materials require an agreed production approach. We assess feasibility, inputs, deliverables and acceptance criteria before quoting. No additional production method is promised before assessment.",
     example:
-      "A manufacturer has CAD files for its catalog. We start with one product and define what its ecommerce team should ask for, how to judge the first model, and what to standardize before rollout.",
+      "A manufacturer needs an assembly represented as separate components. We assess the source material, required detail and intended application before agreeing on production.",
     deliverables: [
-      "Asset and storefront requirements review",
-      "Written workflow or pilot recommendation",
-      "Guidance on capture, review, and handoff",
+      "Production feasibility and requirements review",
+      "Deliverables defined in the approved project scope",
+      "Agreed review and handoff criteria",
     ],
-    cta: "Request a consulting quote",
+    cta: "Discuss Assembly",
   },
   {
     id: "partnership",
-    name: "Interactive experiences and integrations",
-    service: "3D consulting and integration",
+    name: "Integration",
+    identifier: "PRACTICE",
+    descriptor: "Collaborative implementation",
+    service: "TopoStitch Practice",
     price: "Project quote",
     title: "Make 3D handoffs easier for client teams",
     summary:

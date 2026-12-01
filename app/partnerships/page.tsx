@@ -154,7 +154,7 @@ export default function PartnershipsPage() {
           </li>
         </ol>
         <p className={styles.note}>
-          Fixed-price Basic starts at $149 and E-commerce Ready starts at $299
+          Form starts at $149 and Format — commerce-ready asset production starts at $299
           per product. Catalog programs, white-label arrangements, custom
           production, and integration work are quoted separately.{" "}
           <Link href="/compare">See package details</Link>.

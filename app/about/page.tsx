@@ -1,3 +1,4 @@
+import BrandDisciplines from "@/components/brand-disciplines";
 import Breadcrumbs from "@/components/breadcrumbs";
 import JsonLd from "@/components/json-ld";
 import { canonical, organizationId, websiteId, founderId } from "@/lib/seo";
@@ -271,6 +272,7 @@ export default function AboutPage() {
           </article>
         </div>
       </section>
+      <BrandDisciplines />
       <FutureDirection />
       <section className={`${styles.section} ${styles.action}`}>
         <h2>Show us what you’re working on.</h2>

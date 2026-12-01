@@ -178,8 +178,8 @@ export default async function InsightArticlePage({
           <h2 id="article-cta-heading">Take the next step</h2>
           <p>
             Start with the product, file, or workflow question you need to
-            solve. TopoStitch’s fixed-price packages start at $149 for Basic and
-            $299 for E-commerce Ready; specialized and integration work is
+            solve. TopoStitch’s fixed-price packages start at $149 for Form and
+            $299 for Format — commerce-ready asset production; specialized and integration work is
             scoped separately.
           </p>
           <TrackedLink

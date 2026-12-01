@@ -24,13 +24,13 @@ export const pilotPolicy = {
 } as const;
 export const deliverables = {
   basic: {
-    name: "Basic digitization",
+    name: "Form — 3D asset creation",
     cents: 14900,
     description:
       "Physical product capture, reconstruction and a checked digital model. Storefront optimization and integration are not included.",
   },
   ecommerce: {
-    name: "E-commerce Ready",
+    name: "Format — commerce-ready asset production",
     cents: 29900,
     description:
       "Physical product capture, reconstruction, optimization and files prepared for one agreed ecommerce destination. Platform acceptance is not guaranteed.",

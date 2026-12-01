@@ -85,8 +85,8 @@ export async function POST(request: Request) {
       );
     if (body.interest !== undefined && !updates) {
       const interests: Record<string, string> = {
-        basic: "Basic digitization · from $149 / product",
-        ecommerce: "E-commerce Ready · from $299 / product",
+        basic: "Form — 3D asset creation · from $149 / product",
+        ecommerce: "Format — commerce-ready asset production · from $299 / product",
         custom: "Guided / consulting / custom",
         partnership: "Agency / integration partnership",
       };

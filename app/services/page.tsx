@@ -1,3 +1,4 @@
+import PracticeOfferings from "@/components/practice-offerings";
 import ServiceAnswers from "@/components/service-answers";
 import Breadcrumbs from "@/components/breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
@@ -69,14 +70,14 @@ export default function ServicesPage() {
 
       {(
         [
-          "Model creation and optimization",
-          "3D consulting and integration",
+          "TopoStitch Studio",
+          "TopoStitch Practice",
         ] as const
       ).map((service) => (
         <section
           className={styles.section}
           id={
-            service === "Model creation and optimization"
+            service === "TopoStitch Studio"
               ? "done-for-you"
               : "done-with-you"
           }
@@ -100,8 +101,9 @@ export default function ServicesPage() {
                     className={styles.salesOffer}
                   >
                     <div className={styles.salesCopy}>
-                      <p className={styles.salesLabel}>{offer.name}</p>
-                      <h3>{offer.title}</h3>
+                      <p className={styles.salesLabel}>{offer.identifier}</p>
+                      <h3>{offer.name}</h3>
+                      <p>{offer.descriptor}</p>
                       <p>{offer.description}</p>
                       <p className={styles.price}>{offer.price}</p>
                       <Link className={styles.button} href={offer.href}>
@@ -142,8 +144,9 @@ export default function ServicesPage() {
               key={offer.id}
               className={`${styles.card} ${styles.compareCard}`}
             >
-              <p className={styles.salesLabel}>{offer.service}</p>
+              <p className={styles.salesLabel}>{offer.identifier}</p>
               <h3>{offer.name}</h3>
+              <p>{offer.descriptor}</p>
               <p className={styles.price}>{offer.price}</p>
               <p>{offer.summary}</p>
               <ul>
@@ -172,8 +175,7 @@ export default function ServicesPage() {
           <li>
             <h3>Choose a package or project</h3>
             <p>
-              Select a capture method and then Basic digitization or E-commerce
-              Ready. Request a quotation for specialized work.
+              Select a capture method and then Form — 3D asset creation or Format. Request a quotation for specialized work.
             </p>
           </li>
           <li>
@@ -194,6 +196,7 @@ export default function ServicesPage() {
         </ol>
       </section>
 
+      <PracticeOfferings />
       <ServiceAnswers />
       <ServiceExplorer />
       <Suitability />
@@ -201,7 +204,7 @@ export default function ServicesPage() {
       <section className={styles.section}>
         <h2>Already have a 3D asset?</h2>
         <p>
-          Existing asset optimization is a separate pilot candidate. Send your
+          Existing asset optimization belongs to Studio and is quoted separately from Form and Format. Send your
           source details for assessment and a quotation.
         </p>
         <Link href="/request?offer=custom">Discuss asset optimization</Link>
