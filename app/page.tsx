@@ -22,8 +22,10 @@ export default function HomePage() {
             TopoStitch creates and prepares 3D product models for online stores,
             digital catalogs, and augmented reality.
           </p>
-          <Link className={styles.button} href="/contact">Discuss a project</Link>
-          <Link href="/services">Explore services</Link>
+          <div className={styles.actionLinks}>
+            <Link className={styles.button} href="/contact">Discuss a project</Link>
+            <Link href="/services">Explore services</Link>
+          </div>
         </div>
         <figure className={styles.figure}>
           <Image

@@ -68,7 +68,7 @@ test("About omits the breadcrumb and lower sections reveal once without hiding t
   await expect(section).toHaveAttribute("data-section-reveal", "pending");
   await section.scrollIntoViewIfNeeded();
   await expect(section).toHaveAttribute("data-section-reveal", "entered");
-  await expect(section).not.toHaveCSS("animation-name", "none");
+  await expect(section.locator(":scope > :first-child")).not.toHaveCSS("animation-name", "none");
   await page.getByRole("heading", { level: 1 }).scrollIntoViewIfNeeded();
   await expect(section).toHaveAttribute("data-section-reveal", "entered");
 });
@@ -79,8 +79,9 @@ test("reduced-motion visitors see sections without animation", async ({ page }) 
   const section = page.getByRole("region", { name: "Production and workflow support" });
   await section.scrollIntoViewIfNeeded();
   await expect(section).toHaveAttribute("data-section-reveal", "entered");
-  await expect(section).toHaveCSS("animation-name", "none");
-  await expect(section).toHaveCSS("opacity", "1");
+  const content = section.locator(":scope > :first-child");
+  await expect(content).toHaveCSS("animation-name", "none");
+  await expect(content).toHaveCSS("opacity", "1");
 });
 
 test("homepage closing actions sit side by side", async ({ page }) => {
@@ -98,5 +99,62 @@ test("homepage closing actions sit side by side", async ({ page }) => {
     expect(b).not.toBeNull();
     expect(b!.x).toBeGreaterThan(a!.x + a!.width);
     expect(Math.abs(a!.y + a!.height / 2 - b!.y - b!.height / 2)).toBeLessThan(2);
+  }
+});
+
+test("homepage hero actions sit side by side", async ({ page }) => {
+  for (const width of [320, 390, 851, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const hero = page.getByRole("heading", { level: 1 }).locator("xpath=ancestor::section");
+    const primary = hero.getByRole("link", { name: "Discuss a project" });
+    const secondary = hero.getByRole("link", { name: "Explore services" });
+    await expect(primary).toHaveAttribute("href", "/contact");
+    await expect(secondary).toHaveAttribute("href", "/services");
+    const a = (await primary.boundingBox())!;
+    const b = (await secondary.boundingBox())!;
+    expect(b.x).toBeGreaterThan(a.x + a.width);
+    expect(Math.abs(a.y + a.height / 2 - b.y - b.height / 2)).toBeLessThan(2);
+    expect(Math.min(a.height, b.height)).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test("homepage sections visibly rise once on scroll", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 740 });
+  await page.goto("/");
+  for (const name of ["From product to usable 3D", "Who we work with", "Start with one product"]) {
+    const section = page.getByRole("heading", { name, exact: true }).locator("xpath=ancestor::section");
+    await expect(section).toHaveAttribute("data-section-reveal", "pending");
+    await section.evaluate((element) => {
+      element.addEventListener("animationstart", (event) => {
+        if (event.target !== element.firstElementChild) return;
+        const start = getComputedStyle(event.target as Element);
+        const rise = new DOMMatrixReadOnly(start.transform).m42;
+        element.setAttribute("data-test-reveal-start", String(rise));
+      });
+      const padding = parseFloat(getComputedStyle(element).paddingTop);
+      window.scrollBy(0, element.getBoundingClientRect().top + padding - innerHeight + 60);
+    });
+    await expect(section).toHaveAttribute("data-section-reveal", "entered");
+    await expect(section).toHaveAttribute("data-test-reveal-start", /^\d/);
+    expect(Number(await section.getAttribute("data-test-reveal-start"))).toBeGreaterThan(12);
+    await expect(section.locator(":scope > :first-child")).toHaveCSS("opacity", "1");
+    await expect(section.locator(":scope > :first-child")).toHaveCSS("transform", "none");
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(page.locator('main [data-section-reveal="entered"]')).toHaveCount(3);
+});
+
+test("homepage content stays visible without JavaScript", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
+  try {
+    await page.goto("/");
+    const heading = page.getByRole("heading", { name: "From product to usable 3D" });
+    await heading.scrollIntoViewIfNeeded();
+    await expect(heading.locator("..")).toHaveCSS("opacity", "1");
+    await expect(heading.locator("..")).toHaveCSS("transform", "none");
+  } finally {
+    await page.close();
   }
 });

@@ -1033,3 +1033,17 @@
   align-items: center;
   min-height: 44px;
 }
+
+.heroCopy .actionLinks {
+  flex-wrap: nowrap;
+  column-gap: clamp(0.625rem, 2.5vw, 1rem);
+}
+.heroCopy .actionLinks > .button {
+  padding-inline: clamp(0.75rem, 3.5vw, 1.1rem);
+}
+
+@media (max-width: 360px) {
+  .heroCopy .actionLinks > a {
+    font-size: 0.9375rem;
+  }
+}

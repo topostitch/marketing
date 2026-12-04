@@ -10,7 +10,7 @@ export default function SectionReveal({
   ...props
 }: ComponentPropsWithoutRef<"section">) {
   const ref = useRef<HTMLElement>(null);
-  const entered = useInView(ref, { once: true, amount: "some" });
+  const entered = useInView(ref, { once: true, amount: "some", margin: "0px 0px -48px 0px" });
 
   return (
     <section

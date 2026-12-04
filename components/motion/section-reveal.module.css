@@ -1,17 +1,24 @@
-/* Visible by default, including before hydration and without JavaScript. */
+/* Leave the separator and section layout in place. Reveal the contents only. */
 @media (prefers-reduced-motion: no-preference) {
-  .sectionReveal[data-section-reveal="entered"]:not(:focus-within) {
-    animation: section-in 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  .sectionReveal[data-section-reveal="entered"] > * {
+    animation: section-in 620ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .sectionReveal[data-section-reveal="entered"] > :not(:first-child) {
+    animation-delay: 65ms;
+  }
+
+  .sectionReveal:has(:focus-visible) > * {
+    /* Keyboard focus must never move with an animation. */
+    transform: none !important;
   }
 }
 
 @keyframes section-in {
   from {
-    opacity: 0.8;
-    transform: translateY(10px);
+    transform: translateY(28px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
