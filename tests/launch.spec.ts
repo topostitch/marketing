@@ -246,3 +246,28 @@ test("CTA buttons have no underline and inline email links keep it", async ({ pa
   await expect(page.getByRole("main").getByRole("link", { name: "info@topostitch.dev" }))
     .toHaveCSS("text-decoration-line", "underline");
 });
+
+test("contact uses shared, aligned single-line field controls", async ({ page }) => {
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/contact");
+    const names = ["Name", "Email", "Company (optional)", "Website (optional)", "Inquiry category"];
+    const fields = await Promise.all(names.map(async (name) => {
+      const field = name === "Inquiry category"
+        ? page.getByRole("form", { name: "Project inquiry" }).getByRole("combobox")
+        : page.getByLabel(name, { exact: true });
+      if (name !== "Inquiry category") await expect(field).toHaveClass(/ts-input/);
+      return (await field.boundingBox())!;
+    }));
+    for (const field of fields) {
+      expect(field.height).toBeGreaterThanOrEqual(44);
+      expect(Math.abs(field.height - fields[0].height)).toBeLessThan(0.5);
+    }
+    if (width > 450) {
+      expect(Math.abs(fields[0].y - fields[1].y)).toBeLessThan(0.5);
+      expect(Math.abs(fields[2].y - fields[3].y)).toBeLessThan(0.5);
+    } else {
+      expect(fields[1].y).toBeGreaterThan(fields[0].y + fields[0].height);
+    }
+  }
+});

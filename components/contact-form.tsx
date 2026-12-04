@@ -1,5 +1,6 @@
 "use client";
 
+import { Field } from "@topostitch/design-system";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { audiences } from "@/lib/contact-options";
@@ -59,11 +60,11 @@ export default function ContactForm({ initialCategory }: { initialCategory: stri
   }
 
   return (
-    <form className={`${styles.form} ${styles.requestForm}`} onSubmit={submit} method="post" aria-label="Project inquiry">
+    <form className={`${styles.form} ${styles.requestForm} ${styles.contactControls}`} onSubmit={submit} method="post" aria-label="Project inquiry">
       <p>All fields are required unless marked optional.</p>
-      <div className={styles.requestContact}>
-        <label>Name<input name="name" autoComplete="name" maxLength={120} required /></label>
-        <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
+      <div className={`${styles.requestContact} ${styles.contactFieldRow}`}>
+        <Field className={styles.contactInput} id="contact-name" label="Name" name="name" type="text" autoComplete="name" maxLength={120} required />
+        <Field className={styles.contactInput} id="contact-email" label="Email" name="email" type="email" autoComplete="email" maxLength={254} required />
       </div>
       <label>Inquiry category
         <select name="category" defaultValue={initialCategory} required>
@@ -72,9 +73,9 @@ export default function ContactForm({ initialCategory }: { initialCategory: stri
           <option value="other">Other inquiry</option>
         </select>
       </label>
-      <div className={styles.requestContact}>
-        <label>Company (optional)<input name="company" autoComplete="organization" maxLength={200} /></label>
-        <label>Website (optional)<input name="website" type="url" autoComplete="url" maxLength={1000} placeholder="https://example.com" /></label>
+      <div className={`${styles.requestContact} ${styles.contactFieldRow}`}>
+        <Field className={styles.contactInput} id="contact-company" label="Company (optional)" name="company" type="text" autoComplete="organization" maxLength={200} />
+        <Field className={styles.contactInput} id="contact-website" label="Website (optional)" name="website" type="url" autoComplete="url" maxLength={1000} placeholder="https://example.com" />
       </div>
       <label>Project description<textarea name="description" maxLength={5000} rows={6} required /></label>
       <div hidden><label>Leave this field blank<input name="companyFax" tabIndex={-1} autoComplete="off" /></label></div>

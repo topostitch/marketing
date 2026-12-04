@@ -1058,3 +1058,26 @@
     font-size: 0.875rem;
   }
 }
+
+/* Normalize native text, email, URL and select controls on the inquiry form. */
+.contactFieldRow {
+  align-items: start;
+}
+.contactControls :global(.ts-field) {
+  align-content: start;
+  min-width: 0;
+  gap: 0.3rem;
+  font-size: inherit;
+}
+.contactControls :global(.ts-field) label {
+  line-height: 1.5;
+}
+.contactControls :is(input.contactInput, select) {
+  box-sizing: border-box;
+  block-size: max(44px, 2.875em);
+  margin: 0;
+  line-height: 1.35;
+}
+.contactControls input.contactInput {
+  appearance: none;
+}
