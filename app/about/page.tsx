@@ -199,6 +199,7 @@ export default function AboutPage() {
               Created an augmented reality experience supporting digital
               engagement with the museum during the mask-mandate period.
             </p>
+            <p><a href="https://www.lavosbit.com/barry-art-museum">View the Barry Art Museum case study</a></p>
           </article>
           <article {...reveal("card", 150)} className={styles.card}>
             <h3>White House Historical Association</h3>
@@ -206,6 +207,7 @@ export default function AboutPage() {
               Created two augmented reality experiences connecting historical
               interpretation with spatial digital experiences.
             </p>
+            <p><a href="https://www.lavosbit.com/whha">View the White House Historical Association case study</a></p>
           </article>
         </div>
       </section>
