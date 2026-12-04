@@ -21,7 +21,8 @@ export default function HomePage() {
           <h1 {...reveal("heading", 0, true)}>Know before you buy.</h1>
           <p {...reveal("copy", 90, true)}>
             TopoStitch creates and prepares interactive 3D product models for brands and
-            agencies, so shoppers can inspect shape, finish, and details before they decide.
+            agencies, so shoppers can get a sense of a product’s size and inspect its shape,
+            finish, and details before deciding.
           </p>
           <div {...reveal("action", 150, true)} className={styles.actionLinks}>
             <Link className={styles.button} href="/contact">Discuss a project</Link>
