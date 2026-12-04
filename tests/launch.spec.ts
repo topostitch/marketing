@@ -58,3 +58,27 @@ test("legacy purchase pages redirect and commerce handlers return 404", async ({
     expect((await request.post(route, { data: {} })).status()).toBe(404);
   }
 });
+
+test("About omits the breadcrumb and lower sections reveal once without hiding the hero", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 667 });
+  await page.goto("/about");
+  await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  const section = page.getByRole("region", { name: "Independent. Founder-led. Rooted in lived experience." });
+  await expect(section).toHaveAttribute("data-section-reveal", "pending");
+  await section.scrollIntoViewIfNeeded();
+  await expect(section).toHaveAttribute("data-section-reveal", "entered");
+  await expect(section).not.toHaveCSS("animation-name", "none");
+  await page.getByRole("heading", { level: 1 }).scrollIntoViewIfNeeded();
+  await expect(section).toHaveAttribute("data-section-reveal", "entered");
+});
+
+test("reduced-motion visitors see sections without animation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/services#production");
+  const section = page.getByRole("region", { name: "Production and workflow support" });
+  await section.scrollIntoViewIfNeeded();
+  await expect(section).toHaveAttribute("data-section-reveal", "entered");
+  await expect(section).toHaveCSS("animation-name", "none");
+  await expect(section).toHaveCSS("opacity", "1");
+});

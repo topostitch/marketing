@@ -1,4 +1,4 @@
-import Breadcrumbs from "@/components/breadcrumbs";
+import SectionReveal from "@/components/motion/section-reveal";
 import JsonLd from "@/components/json-ld";
 import { canonical, organizationId, websiteId, founderId } from "@/lib/seo";
 import { pageMetadata } from "@/lib/seo";
@@ -17,12 +17,6 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <main id="main-content" className={styles.page}>
-      <Breadcrumbs
-        items={[
-          { name: "Home", path: "/" },
-          { name: "About", path: "/about" },
-        ]}
-      />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -68,7 +62,7 @@ export default function AboutPage() {
           />
         </figure>
       </section>
-      <section className={styles.section} aria-labelledby="why-topostitch">
+      <SectionReveal className={styles.section} aria-labelledby="why-topostitch">
         <div className={styles.sectionIntro}>
           <p className={styles.salesLabel}>WHY WE EXIST</p>
           <h2 id="why-topostitch">
@@ -102,9 +96,9 @@ export default function AboutPage() {
             </p>
           </article>
         </div>
-      </section>
+      </SectionReveal>
 
-      <section className={styles.section} aria-labelledby="founder-story">
+      <SectionReveal className={styles.section} aria-labelledby="founder-story">
         <div className={styles.sectionIntro}>
           <p className={styles.salesLabel}>JACOB GALITO · FOUNDER</p>
           <h2 id="founder-story">Designer. Builder. Founder.</h2>
@@ -145,9 +139,9 @@ export default function AboutPage() {
             </p>
           </article>
         </div>
-      </section>
+      </SectionReveal>
 
-      <section className={styles.section} aria-labelledby="prior-experience">
+      <SectionReveal className={styles.section} aria-labelledby="prior-experience">
         <div className={styles.sectionIntro}>
           <p className={styles.salesLabel}>SELECTED PRIOR EXPERIENCE</p>
           <h2 id="prior-experience">
@@ -175,9 +169,9 @@ export default function AboutPage() {
             </p>
           </article>
         </div>
-      </section>
+      </SectionReveal>
 
-      <section className={styles.section} aria-labelledby="ownership">
+      <SectionReveal className={styles.section} aria-labelledby="ownership">
         <div className={styles.sectionIntro}>
           <p className={styles.salesLabel}>WHO WE ARE</p>
           <h2 id="ownership">
@@ -226,9 +220,9 @@ export default function AboutPage() {
           sharpen the business through customer discovery, positioning and
           early-stage validation.
         </p>
-      </section>
+      </SectionReveal>
 
-      <section className={`${styles.section} ${styles.action}`}>
+      <SectionReveal className={`${styles.section} ${styles.action}`}>
         <h2>Show us what you’re working on.</h2>
         <p>
           Bring a product, an existing asset or a workflow question. We’ll help
@@ -237,7 +231,7 @@ export default function AboutPage() {
         <Link className={styles.button} href="/contact">
           Talk about your project
         </Link>
-      </section>
+      </SectionReveal>
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import SectionReveal from "@/components/motion/section-reveal";
 import Image from "next/image";
 import Link from "next/link";
 import { audiences } from "@/lib/contact-options";
@@ -39,14 +40,14 @@ export default function HomePage() {
           </figcaption>
         </figure>
       </section>
-      <section className={styles.section} aria-labelledby="what-we-do">
+      <SectionReveal className={styles.section} aria-labelledby="what-we-do">
         <div className={styles.sectionIntro}>
           <h2 id="what-we-do">From product to usable 3D</h2>
           <p>Send a suitable product sample, share your capture images, or bring an existing 3D file. We’ll review what you have and agree on what the asset needs to do.</p>
           <Link href="/services#production">Learn more about production</Link>
         </div>
-      </section>
-      <section className={styles.section} aria-labelledby="who-we-help">
+      </SectionReveal>
+      <SectionReveal className={styles.section} aria-labelledby="who-we-help">
         <div className={styles.sectionIntro}><h2 id="who-we-help">Who we work with</h2></div>
         <div className={`${styles.grid} ${styles.two}`}>
           {audiences.map(({ id, title, summary }) => (
@@ -57,13 +58,13 @@ export default function HomePage() {
             </article>
           ))}
         </div>
-      </section>
-      <section className={`${styles.section} ${styles.action}`}>
+      </SectionReveal>
+      <SectionReveal className={`${styles.section} ${styles.action}`}>
         <h2>Start with one product</h2>
         <p>Tell us what you need to show and where customers will see it.</p>
         <Link className={styles.button} href="/contact">Discuss a project</Link>
         <Link href="/about">Meet the founder</Link>
-      </section>
+      </SectionReveal>
     </main>
   );
 }

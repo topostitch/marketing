@@ -1,3 +1,4 @@
+import SectionReveal from "@/components/motion/section-reveal";
 import Link from "next/link";
 import { audiences } from "@/lib/contact-options";
 import { pageMetadata } from "@/lib/seo";
@@ -17,7 +18,7 @@ export default function ServicesPage() {
         <p>Get a product model made, prepare a file you already have, or work with us to improve how your team produces and delivers 3D.</p>
         <Link className={styles.button} href="/contact">Discuss a project</Link>
       </header>
-      <section className={styles.section} id="production" aria-labelledby="production-heading">
+      <SectionReveal className={styles.section} id="production" aria-labelledby="production-heading">
         <div className={styles.sectionIntro}><h2 id="production-heading">Production and workflow support</h2></div>
         <div className={styles.grid}>
           <article className={styles.card}>
@@ -34,8 +35,8 @@ export default function ServicesPage() {
           </article>
         </div>
         <p className={styles.note}>Need help with the process? TopoStitch Practice can help define capture, asset standards, integration, and handoff.</p>
-      </section>
-      <section className={styles.section} aria-labelledby="teams-heading">
+      </SectionReveal>
+      <SectionReveal className={styles.section} aria-labelledby="teams-heading">
         <div className={styles.sectionIntro}><h2 id="teams-heading">How we can help your team</h2></div>
         <div className={`${styles.grid} ${styles.two}`}>
           {audiences.map(({ id, title, details }) => (
@@ -46,7 +47,7 @@ export default function ServicesPage() {
             </article>
           ))}
         </div>
-      </section>
+      </SectionReveal>
     </main>
   );
 }
