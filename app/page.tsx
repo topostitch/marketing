@@ -1,4 +1,5 @@
 import SectionReveal from "@/components/motion/section-reveal";
+import motionStyles from "@/components/motion/section-reveal.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { audiences } from "@/lib/contact-options";
@@ -14,7 +15,7 @@ export const metadata = pageMetadata({
 export default function HomePage() {
   return (
     <main id="main-content" className={styles.page}>
-      <section className={styles.hero}>
+      <section className={`${styles.hero} ${motionStyles.heroReveal}`}>
         <div className={styles.heroCopy}>
           <p className={styles.salesLabel}>FOR PRODUCTS WORTH A CLOSER LOOK.</p>
           <h1>Your products deserve more than pictures.</h1>

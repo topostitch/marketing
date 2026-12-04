@@ -73,12 +73,15 @@ test("About omits the breadcrumb and lower sections reveal once without hiding t
   await expect(section).toHaveAttribute("data-section-reveal", "entered");
 });
 
-test("reduced-motion visitors see sections without animation", async ({ page }) => {
+test("reduced-motion visitors see the hero and sections without animation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const hero = page.getByRole("heading", { level: 1 }).locator("xpath=ancestor::section");
+  await expect(hero).toHaveCSS("animation-name", "none");
+  await expect(hero).toHaveCSS("opacity", "1");
   await page.goto("/services#production");
   const section = page.getByRole("region", { name: "Production and workflow support" });
   await section.scrollIntoViewIfNeeded();
-  await expect(section).toHaveAttribute("data-section-reveal", "entered");
   const content = section.locator(":scope > :first-child");
   await expect(content).toHaveCSS("animation-name", "none");
   await expect(content).toHaveCSS("opacity", "1");
@@ -119,32 +122,41 @@ test("homepage hero actions sit side by side", async ({ page }) => {
   }
 });
 
-test("homepage sections visibly rise once on scroll", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.setViewportSize({ width: 1440, height: 740 });
-  await page.goto("/");
-  for (const name of ["From product to usable 3D", "Who we work with", "Start with one product"]) {
-    const section = page.getByRole("heading", { name, exact: true }).locator("xpath=ancestor::section");
-    await expect(section).toHaveAttribute("data-section-reveal", "pending");
-    await section.evaluate((element) => {
-      element.addEventListener("animationstart", (event) => {
-        if (event.target !== element.firstElementChild) return;
-        const start = getComputedStyle(event.target as Element);
-        const rise = new DOMMatrixReadOnly(start.transform).m42;
-        element.setAttribute("data-test-reveal-start", String(rise));
+for (const width of [390, 1440]) {
+  test(`homepage sections fade up at the viewport edge once at ${width}px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/");
+    for (const name of ["From product to usable 3D", "Who we work with", "Start with one product"]) {
+      const section = page.getByRole("heading", { name, exact: true }).locator("xpath=ancestor::section");
+      await expect(section).toHaveAttribute("data-section-reveal", "pending");
+      const content = section.locator(":scope > :first-child");
+      await expect(content).toHaveCSS("opacity", "0");
+      await content.evaluate((first) => window.scrollBy(0, first.getBoundingClientRect().top - innerHeight - 44));
+      await expect(section).toHaveAttribute("data-section-reveal", "pending");
+      await section.evaluate((element) => {
+        element.addEventListener("animationstart", (event) => {
+          if (event.target !== element.firstElementChild) return;
+          const start = getComputedStyle(event.target as Element);
+          const rise = new DOMMatrixReadOnly(start.transform).m42;
+          element.setAttribute("data-test-reveal-start", `${start.opacity},${rise}`);
+        });
+        const contentTop = element.firstElementChild!.getBoundingClientRect().top;
+        window.scrollBy(0, contentTop - innerHeight - 3);
       });
-      const padding = parseFloat(getComputedStyle(element).paddingTop);
-      window.scrollBy(0, element.getBoundingClientRect().top + padding - innerHeight + 60);
-    });
-    await expect(section).toHaveAttribute("data-section-reveal", "entered");
-    await expect(section).toHaveAttribute("data-test-reveal-start", /^\d/);
-    expect(Number(await section.getAttribute("data-test-reveal-start"))).toBeGreaterThan(12);
-    await expect(section.locator(":scope > :first-child")).toHaveCSS("opacity", "1");
-    await expect(section.locator(":scope > :first-child")).toHaveCSS("transform", "none");
-  }
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(page.locator('main [data-section-reveal="entered"]')).toHaveCount(3);
-});
+      await expect(section).toHaveAttribute("data-section-reveal", "entered");
+      await expect(section).toHaveAttribute("data-test-reveal-start", /,/);
+      const [opacity, rise] = (await section.getAttribute("data-test-reveal-start"))!.split(",").map(Number);
+      expect(opacity).toBeLessThan(0.5);
+      expect(rise).toBeGreaterThan(6);
+      expect(rise).toBeLessThanOrEqual(12);
+      await expect(section.locator(":scope > :first-child")).toHaveCSS("opacity", "1");
+      await expect(section.locator(":scope > :first-child")).toHaveCSS("transform", "none");
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(page.locator('main [data-section-reveal="entered"]')).toHaveCount(3);
+  });
+}
 
 test("homepage content stays visible without JavaScript", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, javaScriptEnabled: false });
@@ -156,5 +168,29 @@ test("homepage content stays visible without JavaScript", async ({ browser, base
     await expect(heading.locator("..")).toHaveCSS("transform", "none");
   } finally {
     await page.close();
+  }
+});
+
+test("homepage hero fades up from transparent on arrival", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    document.addEventListener("animationstart", (event) => {
+      if (!(event.target instanceof HTMLElement) ||
+          !event.target.matches("main > section:first-child")) return;
+      const effect = event.target.getAnimations()[0]?.effect;
+      if (!(effect instanceof KeyframeEffect)) return;
+      const [first, last] = effect.getKeyframes();
+      event.target.dataset.testHeroFrames = JSON.stringify([
+        first.opacity, first.transform, last.opacity, last.transform,
+      ]);
+    });
+  });
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const hero = page.getByRole("heading", { level: 1 }).locator("xpath=ancestor::section");
+    await expect(hero).toHaveAttribute("data-test-hero-frames", '["0","translateY(12px)","1","none"]');
+    await expect(hero).toHaveCSS("opacity", "1");
+    await expect(hero).toHaveCSS("transform", "none");
   }
 });
