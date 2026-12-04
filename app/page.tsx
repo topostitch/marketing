@@ -25,7 +25,7 @@ export default function HomePage() {
           </p>
           <div className={styles.actionLinks}>
             <Link className={styles.button} href="/contact">Discuss a project</Link>
-            <Link href="/services">Explore services</Link>
+            <Link className={`${styles.button} ${styles.buttonSecondary}`} href="/services">Explore services</Link>
           </div>
         </div>
         <figure className={styles.figure}>
@@ -43,11 +43,11 @@ export default function HomePage() {
           </figcaption>
         </figure>
       </section>
-      <SectionReveal className={styles.section} aria-labelledby="what-we-do">
+      <SectionReveal className={styles.section} aria-labelledby="what-we-do" animateIfInitiallyVisible>
         <div className={styles.sectionIntro}>
           <h2 id="what-we-do">From product to usable 3D</h2>
           <p>Send a suitable product sample, share your capture images, or bring an existing 3D file. We’ll review what you have and agree on what the asset needs to do.</p>
-          <Link href="/services#production">Learn more about production</Link>
+          <Link className={`${styles.button} ${styles.buttonSecondary}`} href="/services#production">Learn more about production</Link>
         </div>
       </SectionReveal>
       <SectionReveal className={styles.section} aria-labelledby="who-we-help">
@@ -57,7 +57,7 @@ export default function HomePage() {
             <article key={id} className={styles.card}>
               <h3>{title}</h3>
               <p>{summary}</p>
-              <Link href={`/services#${id}`} aria-label={`Learn more about services for ${title.toLowerCase()}`}>Learn more</Link>
+              <Link className={`${styles.button} ${styles.buttonSecondary}`} href={`/services#${id}`} aria-label={`Learn more about services for ${title.toLowerCase()}`}>Learn more</Link>
             </article>
           ))}
         </div>
@@ -67,7 +67,7 @@ export default function HomePage() {
         <p>Tell us what you need to show and where customers will see it.</p>
         <div className={styles.actionLinks}>
           <Link className={styles.button} href="/contact">Discuss a project</Link>
-          <Link href="/about">Meet the founder</Link>
+          <Link className={`${styles.button} ${styles.buttonSecondary}`} href="/about">Meet the founder</Link>
         </div>
       </SectionReveal>
     </main>

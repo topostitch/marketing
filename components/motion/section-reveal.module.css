@@ -1,16 +1,23 @@
 @media (prefers-reduced-motion: no-preference) {
-  .heroReveal,
-  .sectionReveal[data-section-reveal="entered"] > * {
-    animation: fade-up 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  .heroReveal {
+    animation: fade-up 950ms cubic-bezier(0.28, 0.45, 0.4, 0.95);
   }
 
-  /* Animate content in place; the section boundary and its layout stay still. */
+  .sectionReveal[data-section-reveal="entered"] > *,
+  .sectionReveal[data-section-reveal="load"] > * {
+    animation: fade-up 760ms cubic-bezier(0.28, 0.45, 0.4, 0.95);
+  }
+
+  .sectionReveal[data-section-reveal="load"] > * {
+    animation-delay: 250ms;
+    animation-fill-mode: backwards;
+  }
+
   .sectionReveal[data-section-reveal="pending"] > * {
     opacity: 0;
     transform: translateY(12px);
   }
 
-  /* Keep focused content fully readable, even if it was just brought into view. */
   .heroReveal:has(:focus-visible),
   .sectionReveal:has(:focus-visible) > * {
     opacity: 1 !important;

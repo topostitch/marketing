@@ -34,7 +34,7 @@ export default function ServicesPage() {
             <p>Discuss a production approach for complex materials, geometry, or multiple components.</p>
           </article>
         </div>
-        <p className={styles.note}>Need help with the process? TopoStitch Practice can help define capture, asset standards, integration, and handoff.</p>
+        <p className={styles.note}>Need help with your 3D workflow? We can help plan product photography or scanning, set file requirements, and get assets into your storefront or catalog.</p>
       </SectionReveal>
       <SectionReveal className={styles.section} aria-labelledby="teams-heading">
         <div className={styles.sectionIntro}><h2 id="teams-heading">How we can help your team</h2></div>
@@ -43,7 +43,7 @@ export default function ServicesPage() {
             <article className={styles.card} key={id} id={id}>
               <h3>{title}</h3>
               <p>{details}</p>
-              <Link href={`/contact?category=${id}`} aria-label={`Discuss a project for ${title.toLowerCase()}`}>Discuss your project</Link>
+              <Link className={`${styles.button} ${styles.buttonSecondary}`} href={`/contact?category=${id}`} aria-label={`Discuss a project for ${title.toLowerCase()}`}>Discuss your project</Link>
             </article>
           ))}
         </div>

@@ -12,7 +12,8 @@ for (const width of [390, 768, 1440]) {
     await page.getByRole("link", { name: "Discuss a project for manufacturers and enterprise" }).click();
     await expect(page.getByLabel("Inquiry category")).toHaveValue("manufacturers");
     for (const route of ["/", "/services", "/about", "/contact", "/privacy"]) {
-      expect((await page.goto(route))?.status()).toBe(200);
+      // WebKit can report a valid revalidation as 304 after client navigation.
+      expect([200, 304]).toContain((await page.goto(route))?.status());
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
@@ -123,7 +124,7 @@ test("homepage hero actions sit side by side", async ({ page }) => {
 });
 
 for (const width of [390, 1440]) {
-  test(`homepage sections fade up at the viewport edge once at ${width}px`, async ({ page }) => {
+  test(`homepage sections fade up once after entering the visible viewport at ${width}px`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.setViewportSize({ width, height: 740 });
     await page.goto("/");
@@ -132,7 +133,11 @@ for (const width of [390, 1440]) {
       await expect(section).toHaveAttribute("data-section-reveal", "pending");
       const content = section.locator(":scope > :first-child");
       await expect(content).toHaveCSS("opacity", "0");
-      await content.evaluate((first) => window.scrollBy(0, first.getBoundingClientRect().top - innerHeight - 44));
+      await content.evaluate(async (first) => {
+        const bottom = (visualViewport?.offsetTop ?? 0) + (visualViewport?.height ?? innerHeight);
+        window.scrollBy(0, first.getBoundingClientRect().top - bottom + 16);
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      });
       await expect(section).toHaveAttribute("data-section-reveal", "pending");
       await section.evaluate((element) => {
         element.addEventListener("animationstart", (event) => {
@@ -142,10 +147,12 @@ for (const width of [390, 1440]) {
           element.setAttribute("data-test-reveal-start", `${start.opacity},${rise}`);
         });
         const contentTop = element.firstElementChild!.getBoundingClientRect().top;
-        window.scrollBy(0, contentTop - innerHeight - 3);
+        const bottom = (visualViewport?.offsetTop ?? 0) + (visualViewport?.height ?? innerHeight);
+        window.scrollBy(0, contentTop - bottom + 60);
       });
       await expect(section).toHaveAttribute("data-section-reveal", "entered");
       await expect(section).toHaveAttribute("data-test-reveal-start", /,/);
+      await expect(content).toHaveCSS("animation-duration", "0.76s");
       const [opacity, rise] = (await section.getAttribute("data-test-reveal-start"))!.split(",").map(Number);
       expect(opacity).toBeLessThan(0.5);
       expect(rise).toBeGreaterThan(6);
@@ -190,7 +197,52 @@ test("homepage hero fades up from transparent on arrival", async ({ page }) => {
     await page.goto("/");
     const hero = page.getByRole("heading", { level: 1 }).locator("xpath=ancestor::section");
     await expect(hero).toHaveAttribute("data-test-hero-frames", '["0","translateY(12px)","1","none"]');
+    await expect(hero).toHaveCSS("animation-duration", "0.95s");
     await expect(hero).toHaveCSS("opacity", "1");
     await expect(hero).toHaveCSS("transform", "none");
   }
+});
+
+test("first homepage section does not spend its reveal at the initial fold", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 660 });
+  await page.goto("/");
+  const section = page.getByRole("region", { name: "From product to usable 3D" });
+  const content = section.locator(":scope > :first-child");
+  await expect(section).toHaveAttribute("data-section-reveal", "pending");
+  const firstContentTop = (await content.boundingBox())!.y - 12;
+  // Reload with only the start of this section peeking into the viewport.
+  await page.setViewportSize({ width: 1440, height: Math.round(firstContentTop + 18) });
+  await page.reload();
+  await expect(section).toHaveAttribute("data-section-reveal", "pending");
+  await expect(content).toHaveCSS("opacity", "0");
+  await page.evaluate(() => scrollBy(0, 76));
+  await expect(section).toHaveAttribute("data-section-reveal", "entered");
+  await expect(content).toHaveCSS("opacity", "1");
+});
+
+test("services describes workflow support without a separate brand", async ({ page }) => {
+  await page.goto("/services");
+  await expect(page.getByRole("main")).not.toContainText("TopoStitch Practice");
+  await expect(page.getByText(/Need help with your 3D workflow/)).toBeVisible();
+});
+
+test("CTA buttons have no underline and inline email links keep it", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const main = page.getByRole("main");
+  for (const label of ["Discuss a project", "Explore services", "Meet the founder", "Learn more about production"]) {
+    const ctas = main.getByRole("link", { name: label, exact: true });
+    for (const cta of await ctas.all()) {
+      await expect(cta).toHaveCSS("text-decoration-line", "none");
+    }
+    expect(await ctas.count()).toBeGreaterThan(0);
+  }
+  const secondary = main.getByRole("link", { name: "Explore services", exact: true });
+  await expect(secondary).not.toHaveCSS("box-shadow", "none");
+  await page.goto("/services");
+  await expect(page.getByRole("link", { name: "Discuss a project for manufacturers and enterprise" }))
+    .toHaveCSS("text-decoration-line", "none");
+  await page.goto("/privacy");
+  await expect(page.getByRole("main").getByRole("link", { name: "info@topostitch.dev" }))
+    .toHaveCSS("text-decoration-line", "underline");
 });
