@@ -108,20 +108,23 @@ export default function AboutPage() {
             product design, 3D, augmented and virtual reality, spatial computing
             and immersive technology.
           </p>
+          <p {...reveal("copy", 115)}>
+            Jacob holds an MFA in Media Design and is pursuing an MS in
+            Innovation and Entrepreneurship.
+          </p>
         </div>
         <div className={`${styles.grid} ${styles.two}`}>
           <article {...reveal("card", 45)} className={styles.card}>
             <h3>From visual storytelling to spatial products</h3>
             <p>
-              Jacob spent 12 years in the U.S. Navy and worked in visual
-              storytelling before building digital products. Before TopoStitch,
-              he co-founded Ario, served as its Creative Director and was a
-              co-inventor on its patented platform.
+              Jacob spent 12 years in the U.S. Navy before moving from visual
+              storytelling into digital product design. On multiple contracts
+              supporting the U.S. Navy and Air Force, he worked across product
+              design, front-end development, 3D production, and quality assurance.
             </p>
             <p>
-              That work spanned enterprise, industrial, government, training and
-              cultural settings—different environments with a recurring need to
-              make information useful in the context of the physical world.
+              That work took him from capturing real objects and spaces on site
+              to preparing and testing the 3D assets people used in digital experiences.
             </p>
           </article>
           <article {...reveal("card", 80)} className={styles.card}>
@@ -156,13 +159,32 @@ export default function AboutPage() {
         </div>
         <div className={`${styles.grid} ${styles.two}`}>
           <article {...reveal("card", 45)} className={styles.card}>
+            <h3>Ario Technologies</h3>
+            <p><strong>Co-founder, Creative Director and Product Design Lead</strong></p>
+            <p>
+              Jacob led design for Ario’s industrial AR platform across mobile
+              and web. He is named as a co-inventor on Ario’s{" "}
+              <a href="https://patents.google.com/patent/US20200042793A1/en">published U.S. patent application</a>.
+            </p>
+            <p><a href="https://www.lavosbit.com/ario">View the Ario case study</a></p>
+          </article>
+          <article {...reveal("card", 80)} className={styles.card}>
+            <h3>Zacapa Rum: Enchanting Moments</h3>
+            <p><strong>Senior Designer at Grow</strong></p>
+            <p>
+              Jacob designed responsive layouts, prototypes, and scene assets for
+              Zacapa’s real-time 3D marketing site, which received FWA of the Day.
+            </p>
+            <p><a href="https://www.lavosbit.com/zacapa">View the Zacapa case study</a></p>
+          </article>
+          <article {...reveal("card", 115)} className={styles.card}>
             <h3>Old Dominion University’s Barry Art Museum</h3>
             <p>
               Created an augmented reality experience supporting digital
               engagement with the museum during the mask-mandate period.
             </p>
           </article>
-          <article {...reveal("card", 80)} className={styles.card}>
+          <article {...reveal("card", 150)} className={styles.card}>
             <h3>White House Historical Association</h3>
             <p>
               Created two augmented reality experiences connecting historical
@@ -179,8 +201,10 @@ export default function AboutPage() {
             Independent. Founder-led. Rooted in lived experience.
           </h2>
           <p {...reveal("copy", 85)}>
-            Based in Richmond, Virginia, TopoStitch is a disabled veteran-owned,
-            minority-owned, Asian American-owned and LGBTQ+-owned business.
+            TopoStitch LLC is a small business based in Richmond, Virginia. We
+            create and prepare 3D product assets for brands, retailers, and
+            agencies. You work directly with founder Jacob Galito from the first
+            conversation through delivery.
           </p>
         </div>
         <div className={`${styles.grid} ${styles.two}`}>
@@ -217,9 +241,9 @@ export default function AboutPage() {
           </article>
         </div>
         <p {...reveal("copy", 60)} className={styles.note}>
-          TopoStitch participated in Startup Virginia’s Idea Factory, helping
-          sharpen the business through customer discovery, positioning and
-          early-stage validation.
+          <strong>Startup Virginia Idea Factory.</strong> TopoStitch interviewed
+          and surveyed prospective customers to learn where 3D work slows down
+          and which problems to tackle first.
         </p>
       </section>
 
