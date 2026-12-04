@@ -115,12 +115,19 @@ export default function AboutPage() {
         </div>
         <div className={`${styles.grid} ${styles.two}`}>
           <article {...reveal("card", 45)} className={styles.card}>
+            <h3>12 years as a U.S. Navy Mass Communication Specialist</h3>
+            <p>
+              Across active duty and reserve service, Jacob spent 12 years
+              working in videography, photography, and print and layout design.
+              His work included art direction for a monthly Navy magazine.
+            </p>
+          </article>
+          <article {...reveal("card", 80)} className={styles.card}>
             <h3>Government contracting and 3D capture</h3>
             <p>
-              Jacob spent 12 years in the U.S. Navy before moving from visual
-              storytelling into digital product design. On multiple contracts
-              supporting the U.S. Navy and Air Force, he worked across product
-              design, front-end development, 3D production, and quality assurance.
+              On multiple contracts supporting the U.S. Navy and Air Force,
+              Jacob worked across product design, front-end development, 3D
+              production, and quality assurance.
             </p>
             <p>
               He used on-site photography, 360° imagery, and LiDAR, along with
@@ -128,7 +135,7 @@ export default function AboutPage() {
               prepare 3D assets for interactive experiences.
             </p>
           </article>
-          <article {...reveal("card", 80)} className={styles.card}>
+          <article {...reveal("card", 115)} className={styles.card}>
             <h3>The problem that kept coming back</h3>
             <p>
               Capture and presentation tools improved, but the knowledge around
