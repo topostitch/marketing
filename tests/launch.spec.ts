@@ -194,7 +194,7 @@ test("hero items use distinct 400ms fades with a 64px rise", async ({ page }) =>
     await expect(item).toHaveCSS("opacity", "0");
     await expect(item).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 64)");
   }
-  await hold.evaluate((style) => style.remove());
+  await hold.evaluate((style) => { style.parentNode?.removeChild(style); });
   for (const { item } of items) {
     await expect(item).toHaveCSS("opacity", "1");
     await expect(item).toHaveCSS("transform", "none");
