@@ -17,11 +17,11 @@ export default function HomePage() {
     <main id="main-content" className={`${styles.page} ${contentMotionRoot}`}>
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <p {...reveal("eyebrow", 45, true)} className={styles.salesLabel}>FOR PRODUCTS WORTH A CLOSER LOOK.</p>
-          <h1 {...reveal("heading", 0, true)}>Your products deserve more than pictures.</h1>
+          <p {...reveal("eyebrow", 45, true)} className={styles.salesLabel}>3D PRODUCT MODELS</p>
+          <h1 {...reveal("heading", 0, true)}>Know before you buy.</h1>
           <p {...reveal("copy", 90, true)}>
-            TopoStitch creates and prepares 3D product models for online stores,
-            digital catalogs, and augmented reality.
+            TopoStitch creates and prepares interactive 3D product models for brands and
+            agencies, so shoppers can inspect shape, finish, and details before they decide.
           </p>
           <div {...reveal("action", 150, true)} className={styles.actionLinks}>
             <Link className={styles.button} href="/contact">Discuss a project</Link>
@@ -46,8 +46,8 @@ export default function HomePage() {
       </section>
       <section className={styles.section} aria-labelledby="what-we-do">
         <div className={styles.sectionIntro}>
-          <h2 {...reveal("heading")} id="what-we-do">From product to usable 3D</h2>
-          <p {...reveal("copy", 65)}>Send a suitable product sample, share your capture images, or bring an existing 3D file. We’ll review what you have and agree on what the asset needs to do.</p>
+          <h2 {...reveal("heading")} id="what-we-do">Start with what you have</h2>
+          <p {...reveal("copy", 65)}>Have a product sample, photos, or an existing 3D file? We’ll help you figure out what’s usable and what else you’ll need for the places you want to show it.</p>
           <Link {...reveal("action", 120)} className={`${styles.button} ${styles.buttonSecondary}`} href="/services#production">Learn more about production</Link>
         </div>
       </section>
@@ -65,7 +65,7 @@ export default function HomePage() {
       </section>
       <section className={`${styles.section} ${styles.action}`}>
         <h2 {...reveal("heading")}>Start with one product</h2>
-        <p {...reveal("copy", 65)}>Tell us what you need to show and where customers will see it.</p>
+        <p {...reveal("copy", 65)}>Tell us what shoppers need to see and where they’ll see it. We’ll help scope one product before you commit to more.</p>
         <div {...reveal("action", 115)} className={styles.actionLinks}>
           <Link className={styles.button} href="/contact">Discuss a project</Link>
           <Link className={`${styles.button} ${styles.buttonSecondary}`} href="/about">Meet the founder</Link>

@@ -21,7 +21,7 @@ export default async function ContactPage({
       <div className={styles.requestLayout}>
         <header className={styles.requestIntro}>
           <h1>Tell us about your project</h1>
-          <p>Share what you have, what you need to show, and where the asset needs to work. We’ll reply by email to discuss the next step.</p>
+          <p>Tell us what you sell, what shoppers need to see, and where the model will go. A short description is enough, even if you don’t have 3D files. We’ll reply by email to discuss what you can use and what you might need next.</p>
           <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
         </header>
         <div>

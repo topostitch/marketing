@@ -48,8 +48,8 @@ export default function AboutPage() {
           <p {...reveal("eyebrow", 45, true)} className={styles.salesLabel}>ABOUT TOPOSTITCH</p>
           <h1 {...reveal("heading", 0, true)}>Built for people who make real things.</h1>
           <p {...reveal("copy", 90, true)}>
-            TopoStitch helps sellers, manufacturers, and the teams that support
-            them create, improve, and publish 3D product models.
+            We help brands and their production partners give shoppers a closer look
+            at physical products, and prepare models teams can use beyond one listing.
           </p>
         </div>
         <figure className={styles.figure}>
@@ -82,10 +82,9 @@ export default function AboutPage() {
           <article {...reveal("card", 45)} className={styles.card}>
             <h3>The model is a starting point</h3>
             <p>
-              TopoStitch brings capture, reconstruction, preparation and handoff
-              into a defined production workflow. The aim is to make an asset
-              useful beyond the project that created it, with the context a team
-              needs to understand and reuse it.
+              We agree on what the model should show and where it needs to work.
+              That gives your team a clearer handoff and a starting point for
+              adapting the model to another listing or catalog.
             </p>
           </article>
           <article {...reveal("card", 80)} className={styles.card}>

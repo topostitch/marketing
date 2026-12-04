@@ -16,26 +16,26 @@ export default function ServicesPage() {
     <main id="main-content" className={`${styles.page} ${contentMotionRoot}`}>
       <header className={styles.salesIntro}>
         <h1 {...reveal("heading", 0, true)}>3D product services</h1>
-        <p {...reveal("copy", 75, true)}>Get a product model made, prepare a file you already have, or work with us to improve how your team produces and delivers 3D.</p>
+        <p {...reveal("copy", 75, true)}>Get a 3D model shoppers can explore, prepare a file you already have for a new sales channel, or hand off part of your team’s production work.</p>
         <Link {...reveal("action", 135, true)} className={styles.button} href="/contact">Discuss a project</Link>
       </header>
       <section className={styles.section} id="production" aria-labelledby="production-heading">
-        <div className={styles.sectionIntro}><h2 {...reveal("heading")} id="production-heading">Production and workflow support</h2></div>
+        <div className={styles.sectionIntro}><h2 {...reveal("heading")} id="production-heading">Choose the help you need</h2></div>
         <div className={styles.grid}>
           <article {...reveal("card", 45)} className={styles.card}>
             <h3>Form · Create a model</h3>
-            <p>Capture a suitable physical sample or assess your photos and video as source material for a 3D model.</p>
+            <p>Help shoppers see the shape and details that still photos can miss. We can work from a suitable sample or review your photos and video first.</p>
           </article>
           <article {...reveal("card", 85)} className={styles.card}>
             <h3>Format · Prepare an asset for delivery</h3>
-            <p>Review an existing model or CAD export and prepare it for the intended storefront, catalog, or viewer.</p>
+            <p>Use the work you already have. We review your model or CAD export and prepare it for the storefront, catalog, or viewer where it needs to work.</p>
           </article>
           <article {...reveal("card", 125)} className={styles.card}>
             <h3>Assembly · Specialized 3D production</h3>
-            <p>Discuss a production approach for complex materials, geometry, or multiple components.</p>
+            <p>Know what it will take before committing to production. We’ll discuss how to represent complex materials, shapes, or parts shoppers need to see.</p>
           </article>
         </div>
-        <p {...reveal("copy", 60)} className={styles.note}>Need help with your 3D workflow? We can help plan product photography or scanning, set file requirements, and get assets into your storefront or catalog.</p>
+        <p {...reveal("copy", 60)} className={styles.note}>Not sure what to capture or send? We can help plan photography or scanning, define file requirements, and prepare assets for your storefront or catalog.</p>
       </section>
       <section className={styles.section} aria-labelledby="teams-heading">
         <div className={styles.sectionIntro}><h2 {...reveal("heading")} id="teams-heading">How we can help your team</h2></div>
