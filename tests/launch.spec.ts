@@ -82,3 +82,21 @@ test("reduced-motion visitors see sections without animation", async ({ page }) 
   await expect(section).toHaveCSS("animation-name", "none");
   await expect(section).toHaveCSS("opacity", "1");
 });
+
+test("homepage closing actions sit side by side", async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const section = page.getByRole("heading", { name: "Start with one product" }).locator("..");
+    const primary = section.getByRole("link", { name: "Discuss a project" });
+    const secondary = section.getByRole("link", { name: "Meet the founder" });
+    await expect(primary).toHaveAttribute("href", "/contact");
+    await expect(secondary).toHaveAttribute("href", "/about");
+    const a = await primary.boundingBox();
+    const b = await secondary.boundingBox();
+    expect(a).not.toBeNull();
+    expect(b).not.toBeNull();
+    expect(b!.x).toBeGreaterThan(a!.x + a!.width);
+    expect(Math.abs(a!.y + a!.height / 2 - b!.y - b!.height / 2)).toBeLessThan(2);
+  }
+});

@@ -62,8 +62,10 @@ export default function HomePage() {
       <SectionReveal className={`${styles.section} ${styles.action}`}>
         <h2>Start with one product</h2>
         <p>Tell us what you need to show and where customers will see it.</p>
-        <Link className={styles.button} href="/contact">Discuss a project</Link>
-        <Link href="/about">Meet the founder</Link>
+        <div className={styles.actionLinks}>
+          <Link className={styles.button} href="/contact">Discuss a project</Link>
+          <Link href="/about">Meet the founder</Link>
+        </div>
       </SectionReveal>
     </main>
   );

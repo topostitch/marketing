@@ -1019,3 +1019,17 @@
     gap: 1.5rem;
   }
 }
+
+.actionLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.actionLinks > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
