@@ -1,6 +1,7 @@
 import ContentMotion from "@/components/motion/content-motion";
 import { contentMotionRoot, reveal } from "@/components/motion/reveal-props";
 import Link from "next/link";
+import ServicesContactLink from "@/components/services-contact-link";
 import { audiences } from "@/lib/contact-options";
 import { pageMetadata } from "@/lib/seo";
 import styles from "../marketing-layout.module.css";
@@ -55,9 +56,12 @@ export default function ServicesPage() {
             >
               <h3 id={`${id}-title`} data-audience-part="title">{title}</h3>
               <p data-audience-part="copy">{details}</p>
-              <Link className={styles.button} data-audience-part="action" href={`/contact?category=${id}`} aria-label={`Discuss a project for ${title.toLowerCase()}`}>Discuss your project</Link>
+              <Link className={`${styles.button} ${styles.audienceMobileAction}`} data-audience-part="action" href={`/contact?category=${id}`} aria-label={`Discuss a project for ${title.toLowerCase()}`}>Discuss your project</Link>
             </article>
           ))}
+        </div>
+        <div {...reveal("action", 80)} className={styles.audienceDesktopAction}>
+          <ServicesContactLink className={styles.button} />
         </div>
       </section>
       <ContentMotion />

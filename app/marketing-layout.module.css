@@ -1096,7 +1096,7 @@
 
 .audienceRow {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) auto;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
   align-items: start;
   gap: 1rem clamp(1rem, 3vw, 2rem);
   padding: clamp(1rem, 2.4vw, 1.75rem);
@@ -1110,8 +1110,15 @@
   max-width: 56ch;
 }
 
-.audienceRow > a {
+.audienceRow > .audienceMobileAction {
+  display: none;
   justify-self: start;
+}
+
+.audienceDesktopAction {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
 }
 
 .audienceSection .audienceRow:is(:target, [data-audience-current]) {
@@ -1127,13 +1134,18 @@
   outline-offset: -2px;
 }
 
-@media (max-width: 925px) {
+@media (max-width: 850px) {
   .audienceRow {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   }
 
-  .audienceRow > a {
+  .audienceRow > .audienceMobileAction {
+    display: inline-flex;
     grid-column: 2;
+  }
+
+  .audienceDesktopAction {
+    display: none;
   }
 }
 
@@ -1143,7 +1155,7 @@
     gap: 0.65rem;
   }
 
-  .audienceRow > a {
+  .audienceRow > .audienceMobileAction {
     grid-column: 1;
   }
 }

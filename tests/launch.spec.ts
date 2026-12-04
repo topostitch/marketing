@@ -10,7 +10,15 @@ for (const width of [390, 768, 1440]) {
     if (width < 851) await page.getByRole("button", { name: "Open navigation" }).click();
     await expect(nav.getByRole("link")).toHaveText(["Home", "Services", "About", "Contact"]);
     await nav.getByRole("link", { name: "Services" }).click();
-    await page.getByRole("link", { name: "Discuss a project for manufacturers and enterprise" }).click();
+    if (width >= 851) {
+      await page.goto("/services#manufacturers");
+      const cta = page.getByRole("region", { name: "How we can help your team" })
+        .getByRole("link", { name: "Discuss your project", exact: true });
+      await expect(cta).toHaveAttribute("href", "/contact?category=manufacturers");
+      await cta.click();
+    } else {
+      await page.getByRole("link", { name: "Discuss a project for manufacturers and enterprise" }).click();
+    }
     await expect(page.getByLabel("Inquiry category")).toHaveValue("manufacturers");
     for (const route of ["/", "/services", "/about", "/contact", "/privacy"]) {
       // WebKit can report a valid revalidation as 304 after client navigation.
@@ -326,4 +334,24 @@ test("a direct Services link stays highlighted with reduced motion", async ({ pa
   await expect(target).toHaveAttribute("data-audience-current", "");
   await expect(target.getByRole("heading")).toBeVisible();
   await expect(target.getByRole("heading")).toHaveCSS("animation-name", "none");
+});
+
+test("Services by team uses one desktop CTA and keeps mobile row CTAs", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/services");
+  const teams = page.getByRole("region", { name: "How we can help your team" });
+  const links = teams.getByRole("link");
+  await expect(links).toHaveCount(1);
+  await expect(links.first()).toHaveAttribute("href", "/contact");
+  await page.goto("/");
+  await page.getByRole("link", { name: "Learn more about services for brands and ecommerce sellers" }).click();
+  await expect(page).toHaveURL(/\/services#brands$/);
+  await expect(links).toHaveCount(1);
+  await expect(links.first()).toHaveAttribute("href", "/contact?category=brands");
+  await page.setViewportSize({ width: 850, height: 900 });
+  await expect(links).toHaveCount(4);
+  await page.setViewportSize({ width: 851, height: 900 });
+  await expect(links).toHaveCount(1);
+  await links.first().click();
+  await expect(page.getByLabel("Inquiry category")).toHaveValue("brands");
 });
