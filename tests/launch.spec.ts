@@ -227,7 +227,7 @@ test("homepage cards reveal independently instead of animating the grid", async 
 test("services describes workflow support without a separate brand", async ({ page }) => {
   await page.goto("/services");
   await expect(page.getByRole("main")).not.toContainText("TopoStitch Practice");
-  await expect(page.getByText(/Need help with your 3D workflow/)).toBeVisible();
+  await expect(page.getByText(/Not sure what to capture or send\?/)).toBeVisible();
 });
 
 test("CTA buttons have no underline and inline email links keep it", async ({ page }) => {
