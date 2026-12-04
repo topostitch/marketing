@@ -115,7 +115,7 @@ export default function AboutPage() {
         </div>
         <div className={`${styles.grid} ${styles.two}`}>
           <article {...reveal("card", 45)} className={styles.card}>
-            <h3>From visual storytelling to spatial products</h3>
+            <h3>Government contracting and 3D capture</h3>
             <p>
               Jacob spent 12 years in the U.S. Navy before moving from visual
               storytelling into digital product design. On multiple contracts
@@ -123,8 +123,9 @@ export default function AboutPage() {
               design, front-end development, 3D production, and quality assurance.
             </p>
             <p>
-              That work took him from capturing real objects and spaces on site
-              to preparing and testing the 3D assets people used in digital experiences.
+              He used on-site photography, 360° imagery, and LiDAR, along with
+              photogrammetry and Gaussian splatting, to capture real spaces and
+              prepare 3D assets for interactive experiences.
             </p>
           </article>
           <article {...reveal("card", 80)} className={styles.card}>
