@@ -4,7 +4,8 @@ for (const width of [390, 768, 1440]) {
   test(`launch pages and navigation at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your products deserve more than pictures.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Know before you buy.");
+    await expect(page.getByText("3D PRODUCT MODELS", { exact: true })).toBeVisible();
     const nav = page.getByRole("navigation", { name: width < 851 ? "Mobile navigation" : "Main navigation" });
     if (width < 851) await page.getByRole("button", { name: "Open navigation" }).click();
     await expect(nav.getByRole("link")).toHaveText(["Home", "Services", "About", "Contact"]);
@@ -122,7 +123,7 @@ test("homepage hero actions sit side by side", async ({ page }) => {
   }
 });
 
-const headingName = "From product to usable 3D";
+const headingName = "Start with what you have";
 
 for (const width of [390, 1440]) {
   test(`homepage content reveals individually after entering the viewport at ${width}px`, async ({ page }) => {
