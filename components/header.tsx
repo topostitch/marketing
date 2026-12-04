@@ -7,13 +7,10 @@ import { usePathname } from "next/navigation";
 import styles from "@/app/marketing-layout.module.css";
 
 const links = [
+  ["Home", "/"],
   ["Services", "/services"],
-  ["Compare", "/compare"],
-  ["Learn", "/learn"],
-  ["Insights", "/insights"],
-  ["Partnerships", "/partnerships"],
   ["About", "/about"],
-  ["Cart", "/cart"],
+  ["Contact", "/contact"],
 ];
 
 export default function Header() {

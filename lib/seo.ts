@@ -93,12 +93,12 @@ export const siteSchema = {
       logo: canonical("/brand/topostitch-mark-dark.svg"),
       description:
         "Supported 3D production services for ecommerce, augmented reality and interactive experiences.",
-      email: "hello@topostitch.dev",
+      email: "info@topostitch.dev",
       founder: { "@id": founderId },
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
-        email: "hello@topostitch.dev",
+        email: "info@topostitch.dev",
       },
     },
     {

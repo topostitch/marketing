@@ -1,9 +1,7 @@
-import BrandDisciplines from "@/components/brand-disciplines";
 import Breadcrumbs from "@/components/breadcrumbs";
 import JsonLd from "@/components/json-ld";
 import { canonical, organizationId, websiteId, founderId } from "@/lib/seo";
 import { pageMetadata } from "@/lib/seo";
-import FutureDirection from "@/components/future-direction";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -230,60 +228,15 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className={styles.section} aria-labelledby="working-together">
-        <div className={styles.sectionIntro}>
-          <h2 id="working-together">
-            A clear scope. A useful handoff. A person you can talk to.
-          </h2>
-          <p>
-            You’ll work directly with the founder during the pilot. We start
-            with what you have, what you need to show and where the asset needs
-            to work.
-          </p>
-        </div>
-        <div className={styles.grid}>
-          <article className={styles.card}>
-            <h3>Choose the right starting point</h3>
-            <p>
-              Send an eligible physical product for capture, or discuss
-              customer-provided imagery, an existing asset or a specialized
-              production need.
-            </p>
-            <Link href="/services">Explore services</Link>
-          </article>
-          <article className={styles.card}>
-            <h3>Understand the requirements</h3>
-            <p>
-              Review suitability, preparation, deliverables and fulfillment
-              terms before ordering. Uncertain products get an assessment, not a
-              promise we cannot support.
-            </p>
-            <Link href="/learn/product-suitability">
-              Check product suitability
-            </Link>
-          </article>
-          <article className={styles.card}>
-            <h3>Build with your team</h3>
-            <p>
-              Agencies and developers can discuss production support, asset
-              standards and integration as part of a scoped project.
-            </p>
-            <Link href="/partnerships">Partner with us</Link>
-          </article>
-        </div>
-      </section>
-      <BrandDisciplines />
-      <FutureDirection />
       <section className={`${styles.section} ${styles.action}`}>
         <h2>Show us what you’re working on.</h2>
         <p>
           Bring a product, an existing asset or a workflow question. We’ll help
           you identify the next step.
         </p>
-        <Link className={styles.button} href="/request">
+        <Link className={styles.button} href="/contact">
           Talk about your project
         </Link>
-        <Link href="/compare">Compare services and pricing</Link>
       </section>
     </main>
   );

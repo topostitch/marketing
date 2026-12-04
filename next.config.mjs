@@ -39,8 +39,16 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: "/platform", destination: "/developers", permanent: true },
-      { source: "/stories", destination: "/insights", permanent: true },
+      ...["/cart/:path*", "/checkout/:path*", "/order/:path*", "/request", "/updates", "/partnerships"].map((source) => ({
+        source,
+        destination: "/contact",
+        permanent: false,
+      })),
+      ...["/compare", "/learn/:path*", "/insights/:path*", "/stories", "/platform", "/developers", "/services/:service"].map((source) => ({
+        source,
+        destination: "/services",
+        permanent: false,
+      })),
     ];
   },
   images: {

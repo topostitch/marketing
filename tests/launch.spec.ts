@@ -1,0 +1,60 @@
+import { test, expect } from "@playwright/test";
+
+for (const width of [390, 768, 1440]) {
+  test(`launch pages and navigation at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your products deserve more than pictures.");
+    const nav = page.getByRole("navigation", { name: width < 851 ? "Mobile navigation" : "Main navigation" });
+    if (width < 851) await page.getByRole("button", { name: "Open navigation" }).click();
+    await expect(nav.getByRole("link")).toHaveText(["Home", "Services", "About", "Contact"]);
+    await nav.getByRole("link", { name: "Services" }).click();
+    await page.getByRole("link", { name: "Discuss a project for manufacturers and enterprise" }).click();
+    await expect(page.getByLabel("Inquiry category")).toHaveValue("manufacturers");
+    for (const route of ["/", "/services", "/about", "/contact", "/privacy"]) {
+      expect((await page.goto(route))?.status()).toBe(200);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  });
+}
+
+test("inquiry form retains inputs on failure and confirms a successful retry", async ({ page }) => {
+  let attempts = 0;
+  await page.route("**/api/contact", async (route) => {
+    attempts++;
+    expect(route.request().postDataJSON()).toMatchObject({
+      name: "Test Visitor",
+      email: "test@example.com",
+      category: "agencies",
+      description: "Please help us prepare a lamp model for our catalog.",
+    });
+    await route.fulfill(attempts === 1
+      ? { status: 502, json: { error: "Please try again." } }
+      : { status: 200, json: { success: true } });
+  });
+  await page.goto("/contact");
+  await page.getByLabel("Name", { exact: true }).fill("Test Visitor");
+  await page.getByLabel("Email", { exact: true }).fill("test@example.com");
+  await page.getByLabel("Inquiry category").selectOption("agencies");
+  const description = page.getByLabel("Project description");
+  await description.fill("Please help us prepare a lamp model for our catalog.");
+  const send = page.getByRole("button", { name: "Send inquiry" });
+  await send.click();
+  await expect(page.getByRole("alert")).toHaveText("Please try again.");
+  await expect(description).toHaveValue("Please help us prepare a lamp model for our catalog.");
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Thanks for reaching out" })).toBeFocused();
+  expect(attempts).toBe(2);
+});
+
+test("legacy purchase pages redirect and commerce handlers return 404", async ({ request }) => {
+  for (const route of ["/cart", "/checkout/basic", "/order", "/order/status"]) {
+    const response = await request.get(route, { maxRedirects: 0 });
+    expect(response.status()).toBe(307);
+    expect(response.headers().location).toBe("/contact");
+  }
+  for (const route of ["/api/cart/checkout", "/api/stripe/webhook", "/api/order/intake", "/api/interests"]) {
+    expect((await request.post(route, { data: {} })).status()).toBe(404);
+  }
+});

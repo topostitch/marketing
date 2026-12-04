@@ -19,7 +19,7 @@ const apiFetch = async (url, options) => {
   return { ok: true, json: async () => ({ records: existingCustomer ? [{ id: 'recCustomer' }] : [] }) };
 };
 const { saveInquiry } = compile('lib/inquiries.ts', {}, env, apiFetch);
-const { POST } = compile('app/api/contact/route.ts', {
+const { POST } = compile('lib/legacy-contact.ts', {
   'next/server': { NextResponse: { json: (data, options = {}) => ({ status: options.status || 200, data }) } },
   '@/lib/inquiries': { saveInquiry },
   resend: { Resend: class { emails = { send: async () => { calls.push({ email: true }); if (emailFails) throw new Error('email failed'); return {}; } } } },

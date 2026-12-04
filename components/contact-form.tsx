@@ -1,0 +1,91 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { audiences } from "@/lib/contact-options";
+import styles from "@/app/marketing-layout.module.css";
+
+export default function ContactForm({ initialCategory }: { initialCategory: string }) {
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [error, setError] = useState("");
+  const successHeading = useRef<HTMLHeadingElement>(null);
+  const sending = useRef(false);
+  const previous = useRef<{ values: string; id: string } | null>(null);
+
+  useEffect(() => {
+    if (status === "success") successHeading.current?.focus();
+  }, [status]);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending.current) return;
+    const values = Object.fromEntries(new FormData(event.currentTarget));
+    const serialized = JSON.stringify(values);
+    sending.current = true;
+    setStatus("sending");
+    setError("");
+    try {
+      if (previous.current?.values !== serialized) {
+        previous.current = { values: serialized, id: crypto.randomUUID() };
+      }
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, inquiryId: previous.current.id }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await response.json().catch(() => null);
+      if (response.ok && result?.success === true) {
+        setStatus("success");
+      } else {
+        setError(result?.error || "We couldn’t send your message. Try again or email us directly.");
+        setStatus("error");
+      }
+    } catch {
+      setError("We couldn’t confirm your message was sent. Try again or email us directly.");
+      setStatus("error");
+    } finally {
+      sending.current = false;
+    }
+  }
+
+  if (status === "success") {
+    return (
+      <div className={`${styles.card} ${styles.requestSuccess}`}>
+        <h2 ref={successHeading} tabIndex={-1}>Thanks for reaching out</h2>
+        <p>Your inquiry was sent. We’ll reply to the email address you provided.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form className={`${styles.form} ${styles.requestForm}`} onSubmit={submit} method="post" aria-label="Project inquiry">
+      <p>All fields are required unless marked optional.</p>
+      <div className={styles.requestContact}>
+        <label>Name<input name="name" autoComplete="name" maxLength={120} required /></label>
+        <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
+      </div>
+      <label>Inquiry category
+        <select name="category" defaultValue={initialCategory} required>
+          <option value="">Choose a category</option>
+          {audiences.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
+          <option value="other">Other inquiry</option>
+        </select>
+      </label>
+      <div className={styles.requestContact}>
+        <label>Company (optional)<input name="company" autoComplete="organization" maxLength={200} /></label>
+        <label>Website (optional)<input name="website" type="url" autoComplete="url" maxLength={1000} placeholder="https://example.com" /></label>
+      </div>
+      <label>Project description<textarea name="description" maxLength={5000} rows={6} required /></label>
+      <div hidden><label>Leave this field blank<input name="companyFax" tabIndex={-1} autoComplete="off" /></label></div>
+      {status === "error" && <p role="alert">{error}</p>}
+      <div className={styles.requestActions}>
+        <button className={styles.button} disabled={status === "sending"} type="submit">
+          {status === "sending" ? "Sending…" : "Send inquiry"}
+        </button>
+        <Link href="/privacy">Privacy notice</Link>
+      </div>
+      <span className="sr-only" role="status">{status === "sending" ? "Sending your inquiry." : ""}</span>
+    </form>
+  );
+}
