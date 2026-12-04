@@ -6,6 +6,7 @@ type Inquiry = {
   storeUrl: string;
   interest: string;
   message: string;
+  intake?: { category: string };
 };
 
 export async function saveInquiry(inquiry: Inquiry) {
@@ -15,6 +16,15 @@ export async function saveInquiry(inquiry: Inquiry) {
   const inquiries = process.env.AIRTABLE_INQUIRIES_TABLE_ID;
   if (!token || !base || !customers || !inquiries)
     throw new Error("Inquiry storage is not configured");
+
+  const websiteIntake = Boolean(inquiry.intake);
+  // This public route must never write to a database used for research or another workspace.
+  if (websiteIntake && (base !== "app3kh9i89U3V3RBI" ||
+      customers !== "tblkDkAg01iePPy9G" || inquiries !== "tblN5JikBjJqZ9pyT")) {
+    throw new Error("Website intake requires the commercial operations base");
+  }
+  const deadline = websiteIntake ? AbortSignal.timeout(7500) : undefined;
+  const signal = () => deadline ?? AbortSignal.timeout(12000);
 
   async function upsert(
     table: string,
@@ -33,7 +43,7 @@ export async function saveInquiry(inquiry: Inquiry) {
           performUpsert: { fieldsToMergeOn: [field] },
           records: [{ fields }],
         }),
-        signal: AbortSignal.timeout(12000),
+        signal: signal(),
       },
     );
     if (!response.ok)
@@ -43,6 +53,21 @@ export async function saveInquiry(inquiry: Inquiry) {
     if (typeof id !== "string")
       throw new Error("Inquiry storage returned no record");
     return id;
+  }
+
+  if (websiteIntake) {
+    // A retry following a mail failure should not reset an already-triaged inquiry to New.
+    const lookup = new URL(`https://api.airtable.com/v0/${encodeURIComponent(base)}/${encodeURIComponent(inquiries)}`);
+    lookup.searchParams.set("filterByFormula", `{Inquiry ID}="${inquiry.id}"`);
+    lookup.searchParams.set("maxRecords", "1");
+    const existing = await fetch(lookup, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: signal(),
+      cache: "no-store",
+    });
+    if (!existing.ok) throw new Error("Inquiry lookup failed");
+    const found = await existing.json();
+    if (typeof found.records?.[0]?.id === "string") return;
   }
 
   const customerFields: Record<string, unknown> = {
@@ -65,13 +90,15 @@ export async function saveInquiry(inquiry: Inquiry) {
   lookup.searchParams.set("maxRecords", "1");
   const existing = await fetch(lookup, {
     headers: { Authorization: `Bearer ${token}` },
-    signal: AbortSignal.timeout(12000),
+    signal: signal(),
     cache: "no-store",
   });
   if (!existing.ok) throw new Error("Customer lookup failed");
   const found = await existing.json();
   let customerId = found.records?.[0]?.id;
-  if (!customerId) {
+  if (!customerId && websiteIntake) {
+    customerId = await upsert(customers, "Email", customerFields);
+  } else if (!customerId) {
     const created = await fetch(
       `https://api.airtable.com/v0/${encodeURIComponent(base)}/${encodeURIComponent(customers)}`,
       {
@@ -81,7 +108,7 @@ export async function saveInquiry(inquiry: Inquiry) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ records: [{ fields: customerFields }] }),
-        signal: AbortSignal.timeout(12000),
+        signal: signal(),
       },
     );
     if (!created.ok) throw new Error("Customer creation failed");
@@ -100,10 +127,11 @@ export async function saveInquiry(inquiry: Inquiry) {
           : "Other";
   await upsert(inquiries, "Inquiry ID", {
     "Inquiry ID": inquiry.id,
-    Service: service,
+    ...(websiteIntake ? {} : { Service: service }),
     Status: "New",
     "Project Description": inquiry.message,
-    Source:
+    ...(inquiry.intake ? { "Additional Notes": `Inquiry category: ${inquiry.intake.category}` } : {}),
+    Source: inquiry.intake ? "Website · contact form" :
       inquiry.interest === "partnership"
         ? "Website · partnership inquiry"
         : "Website · commerce MVP",

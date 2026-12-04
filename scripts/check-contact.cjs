@@ -20,9 +20,15 @@ function load(path, dependencies = {}) {
 }
 
 const calls = [];
+const stored = [];
+let storageFailure = false;
 let providerFailure = false;
 const { POST } = load("app/api/contact/route.ts", {
   "next/server": { NextResponse: Response },
+  "@/lib/inquiries": { saveInquiry: async (inquiry) => {
+    if (storageFailure) throw new Error("storage down");
+    stored.push(inquiry);
+  } },
   "@/lib/contact-options": load("lib/contact-options.ts"),
   "@/lib/submission-guard": load("lib/submission-guard.ts"),
   resend: { Resend: class {
@@ -54,8 +60,15 @@ const submit = (data, referrer = origin, ip = "192.0.2.1") => POST(new Request(o
   assert.equal((await submit(body, "https://other.example")).status, 400);
   assert.equal((await submit("x".repeat(20001))).status, 413);
   assert.equal(calls.length, 0);
+  assert.equal(stored.length, 0);
 
-  assert.equal((await submit(body)).status, 200);
+  storageFailure = true;
+  assert.equal((await submit(body, origin, "192.0.2.10")).status, 503);
+  assert.equal(calls.length, 0);
+  storageFailure = false;
+  assert.equal((await submit(body, origin, "192.0.2.10")).status, 200);
+  assert.equal(stored[0].id, body.inquiryId);
+  assert.equal(stored[0].intake.category, "Brands and ecommerce sellers");
   const [email, options] = calls[0];
   assert.equal(email.to, "info@topostitch.dev");
   assert.equal(email.replyTo, body.email);
@@ -63,13 +76,13 @@ const submit = (data, referrer = origin, ip = "192.0.2.1") => POST(new Request(o
   assert.equal(options.idempotencyKey, "website-contact/" + body.inquiryId);
 
   providerFailure = true;
-  assert.equal((await submit(body)).status, 502);
+  assert.equal((await submit(body, origin, "192.0.2.10")).status, 502);
   delete env.RESEND_API_KEY;
-  assert.equal((await submit(body)).status, 503);
+  assert.equal((await submit(body, origin, "192.0.2.10")).status, 503);
 
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 6; i++) {
     assert.equal((await submit({}, origin, "192.0.2.2")).status, 400);
   }
   assert.equal((await submit(body, origin, "192.0.2.2")).status, 429);
-  console.log("Contact checks passed: validation, spam filter, rate limit, recipient, Reply-To, and provider failure.");
+  console.log("Contact checks passed: validation, spam filter, rate limit, storage before email, recipient, Reply-To, and provider failure.");
 })().catch((error) => { console.error(error); process.exitCode = 1; });

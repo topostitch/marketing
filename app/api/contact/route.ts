@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { audiences, contactEmail } from "@/lib/contact-options";
+import { saveInquiry } from "@/lib/inquiries";
 import { guardedBody } from "@/lib/submission-guard";
 
 function fail(error: string, status: number) {
@@ -14,7 +15,7 @@ categories.set("other", "Other inquiry");
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
-    body = await guardedBody(request);
+    body = await guardedBody(request, { limit: 6, namespace: "website-contact" });
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
     if (message === "Please wait a minute before trying again." || message === "Please try again later.") {
@@ -55,6 +56,22 @@ export async function POST(request: Request) {
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!apiKey || !from) {
     console.error("Contact mail sender is missing configuration.");
+    return fail(unavailable, 503);
+  }
+
+  try {
+    await saveInquiry({
+      id: inquiryId,
+      name,
+      email,
+      organization: company,
+      storeUrl: website,
+      interest: "website-contact",
+      message: description,
+      intake: { category },
+    });
+  } catch {
+    console.error("Website inquiry storage failed.", { inquiryId });
     return fail(unavailable, 503);
   }
 

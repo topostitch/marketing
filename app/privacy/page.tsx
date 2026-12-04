@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2>How the site handles your inquiry</h2>
-          <p>Vercel hosts the site and Resend delivers inquiries to our business inbox. We retain inquiry correspondence as needed to respond, manage the business relationship, and meet applicable obligations. We do not sell inquiry information.</p>
+          <p>Vercel hosts the site, Airtable stores contact and project details so we can manage your inquiry, and Resend delivers inquiries to our business inbox. We retain inquiry records and correspondence as needed to respond, manage the business relationship, and meet applicable obligations. We do not sell inquiry information.</p>
         </section>
         <section>
           <h2>Questions and requests</h2>
