@@ -41,7 +41,7 @@ test("inquiry form retains inputs on failure and confirms a successful retry", a
   await description.fill("Please help us prepare a lamp model for our catalog.");
   const send = page.getByRole("button", { name: "Send inquiry" });
   await send.click();
-  await expect(page.getByRole("alert")).toHaveText("Please try again.");
+  await expect(page.getByRole("form", { name: "Project inquiry" }).getByRole("alert")).toHaveText("Please try again.");
   await expect(description).toHaveValue("Please help us prepare a lamp model for our catalog.");
   await send.click();
   await expect(page.getByRole("heading", { name: "Thanks for reaching out" })).toBeFocused();
