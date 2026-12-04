@@ -1,4 +1,5 @@
-import SectionReveal from "@/components/motion/section-reveal";
+import ContentMotion from "@/components/motion/content-motion";
+import { contentMotionRoot, reveal } from "@/components/motion/reveal-props";
 import JsonLd from "@/components/json-ld";
 import { canonical, organizationId, websiteId, founderId } from "@/lib/seo";
 import { pageMetadata } from "@/lib/seo";
@@ -16,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <main id="main-content" className={styles.page}>
+    <main id="main-content" className={`${styles.page} ${contentMotionRoot}`}>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -44,15 +45,16 @@ export default function AboutPage() {
       />
       <section className={styles.hero}>
         <div className={styles.heroCopy}>
-          <p className={styles.salesLabel}>ABOUT TOPOSTITCH</p>
-          <h1>Built for people who make real things.</h1>
-          <p>
+          <p {...reveal("eyebrow", 45, true)} className={styles.salesLabel}>ABOUT TOPOSTITCH</p>
+          <h1 {...reveal("heading", 0, true)}>Built for people who make real things.</h1>
+          <p {...reveal("copy", 90, true)}>
             TopoStitch helps sellers, manufacturers, and the teams that support
             them create, improve, and publish 3D product models.
           </p>
         </div>
         <figure className={styles.figure}>
           <Image
+            {...reveal("image", 85)}
             className={styles.aboutImage}
             src="/cup.webp"
             alt="Ceramic mug with a textured glaze and a visible handle"
@@ -62,13 +64,13 @@ export default function AboutPage() {
           />
         </figure>
       </section>
-      <SectionReveal className={styles.section} aria-labelledby="why-topostitch">
+      <section className={styles.section} aria-labelledby="why-topostitch">
         <div className={styles.sectionIntro}>
-          <p className={styles.salesLabel}>WHY WE EXIST</p>
-          <h2 id="why-topostitch">
+          <p {...reveal("eyebrow")} className={styles.salesLabel}>WHY WE EXIST</p>
+          <h2 {...reveal("heading", 40)} id="why-topostitch">
             A product’s digital life shouldn’t start over with every project.
           </h2>
-          <p>
+          <p {...reveal("copy", 85)}>
             A physical product can become a storefront model, an augmented
             reality experience or part of an interactive story. But getting
             there often means rebuilding the same work: finding source files,
@@ -77,7 +79,7 @@ export default function AboutPage() {
           </p>
         </div>
         <div className={`${styles.grid} ${styles.two}`}>
-          <article className={styles.card}>
+          <article {...reveal("card", 45)} className={styles.card}>
             <h3>The model is a starting point</h3>
             <p>
               TopoStitch brings capture, reconstruction, preparation and handoff
@@ -86,7 +88,7 @@ export default function AboutPage() {
               needs to understand and reuse it.
             </p>
           </article>
-          <article className={styles.card}>
+          <article {...reveal("card", 80)} className={styles.card}>
             <h3>Start with the work people need done</h3>
             <p>
               Today, that means supported 3D production for merchants,
@@ -96,20 +98,20 @@ export default function AboutPage() {
             </p>
           </article>
         </div>
-      </SectionReveal>
+      </section>
 
-      <SectionReveal className={styles.section} aria-labelledby="founder-story">
+      <section className={styles.section} aria-labelledby="founder-story">
         <div className={styles.sectionIntro}>
-          <p className={styles.salesLabel}>JACOB GALITO · FOUNDER</p>
-          <h2 id="founder-story">Designer. Builder. Founder.</h2>
-          <p>
+          <p {...reveal("eyebrow")} className={styles.salesLabel}>JACOB GALITO · FOUNDER</p>
+          <h2 {...reveal("heading", 40)} id="founder-story">Designer. Builder. Founder.</h2>
+          <p {...reveal("copy", 85)}>
             TopoStitch grows out of nearly two decades of Jacob’s work across
             product design, 3D, augmented and virtual reality, spatial computing
             and immersive technology.
           </p>
         </div>
         <div className={`${styles.grid} ${styles.two}`}>
-          <article className={styles.card}>
+          <article {...reveal("card", 45)} className={styles.card}>
             <h3>From visual storytelling to spatial products</h3>
             <p>
               Jacob spent 12 years in the U.S. Navy and worked in visual
@@ -123,7 +125,7 @@ export default function AboutPage() {
               make information useful in the context of the physical world.
             </p>
           </article>
-          <article className={styles.card}>
+          <article {...reveal("card", 80)} className={styles.card}>
             <h3>The problem that kept coming back</h3>
             <p>
               Capture and presentation tools improved, but the knowledge around
@@ -139,29 +141,29 @@ export default function AboutPage() {
             </p>
           </article>
         </div>
-      </SectionReveal>
+      </section>
 
-      <SectionReveal className={styles.section} aria-labelledby="prior-experience">
+      <section className={styles.section} aria-labelledby="prior-experience">
         <div className={styles.sectionIntro}>
-          <p className={styles.salesLabel}>SELECTED PRIOR EXPERIENCE</p>
-          <h2 id="prior-experience">
+          <p {...reveal("eyebrow")} className={styles.salesLabel}>SELECTED PRIOR EXPERIENCE</p>
+          <h2 {...reveal("heading", 40)} id="prior-experience">
             Experience connecting objects, places and stories.
           </h2>
-          <p>
+          <p {...reveal("copy", 85)}>
             These projects are part of Jacob’s professional history before
             TopoStitch. They are not a TopoStitch customer list or an
             endorsement of this company.
           </p>
         </div>
         <div className={`${styles.grid} ${styles.two}`}>
-          <article className={styles.card}>
+          <article {...reveal("card", 45)} className={styles.card}>
             <h3>Old Dominion University’s Barry Art Museum</h3>
             <p>
               Created an augmented reality experience supporting digital
               engagement with the museum during the mask-mandate period.
             </p>
           </article>
-          <article className={styles.card}>
+          <article {...reveal("card", 80)} className={styles.card}>
             <h3>White House Historical Association</h3>
             <p>
               Created two augmented reality experiences connecting historical
@@ -169,21 +171,21 @@ export default function AboutPage() {
             </p>
           </article>
         </div>
-      </SectionReveal>
+      </section>
 
-      <SectionReveal className={styles.section} aria-labelledby="ownership">
+      <section className={styles.section} aria-labelledby="ownership">
         <div className={styles.sectionIntro}>
-          <p className={styles.salesLabel}>WHO WE ARE</p>
-          <h2 id="ownership">
+          <p {...reveal("eyebrow")} className={styles.salesLabel}>WHO WE ARE</p>
+          <h2 {...reveal("heading", 40)} id="ownership">
             Independent. Founder-led. Rooted in lived experience.
           </h2>
-          <p>
+          <p {...reveal("copy", 85)}>
             Based in Richmond, Virginia, TopoStitch is a disabled veteran-owned,
             minority-owned, Asian American-owned and LGBTQ+-owned business.
           </p>
         </div>
         <div className={`${styles.grid} ${styles.two}`}>
-          <article className={styles.card}>
+          <article {...reveal("card", 45)} className={styles.card}>
             <h3>Disabled veteran-owned</h3>
             <p>
               Founded and led by Jacob Galito, a disabled U.S. Navy veteran
@@ -191,7 +193,7 @@ export default function AboutPage() {
               technology.
             </p>
           </article>
-          <article className={styles.card}>
+          <article {...reveal("card", 80)} className={styles.card}>
             <h3>Minority-owned</h3>
             <p>
               An independent, minority-owned company bringing a
@@ -199,14 +201,14 @@ export default function AboutPage() {
               entrepreneurship.
             </p>
           </article>
-          <article className={styles.card}>
+          <article {...reveal("card", 115)} className={styles.card}>
             <h3>Asian American-owned</h3>
             <p>
               Jacob is Filipino American. That heritage is part of the founder’s
               story and the identity of the company he is building.
             </p>
           </article>
-          <article className={styles.card}>
+          <article {...reveal("card", 150)} className={styles.card}>
             <h3>LGBTQ+-owned</h3>
             <p>
               TopoStitch is LGBTQ+-owned and founder-led, with a commitment to
@@ -215,23 +217,24 @@ export default function AboutPage() {
             </p>
           </article>
         </div>
-        <p className={styles.note}>
+        <p {...reveal("copy", 60)} className={styles.note}>
           TopoStitch participated in Startup Virginia’s Idea Factory, helping
           sharpen the business through customer discovery, positioning and
           early-stage validation.
         </p>
-      </SectionReveal>
+      </section>
 
-      <SectionReveal className={`${styles.section} ${styles.action}`}>
-        <h2>Show us what you’re working on.</h2>
-        <p>
+      <section className={`${styles.section} ${styles.action}`}>
+        <h2 {...reveal("heading")}>Show us what you’re working on.</h2>
+        <p {...reveal("copy", 60)}>
           Bring a product, an existing asset or a workflow question. We’ll help
           you identify the next step.
         </p>
-        <Link className={styles.button} href="/contact">
+        <Link {...reveal("action", 105)} className={styles.button} href="/contact">
           Talk about your project
         </Link>
-      </SectionReveal>
+      </section>
+      <ContentMotion />
     </main>
   );
 }

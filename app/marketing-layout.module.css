@@ -1059,6 +1059,11 @@
   }
 }
 
+/* The contact form uses a light card in either system color scheme. */
+.contactControls {
+  color-scheme: light;
+}
+
 /* Normalize native text, email, URL and select controls on the inquiry form. */
 .contactFieldRow {
   align-items: start;
@@ -1070,6 +1075,7 @@
   font-size: inherit;
 }
 .contactControls :global(.ts-field) label {
+  color: var(--ink);
   line-height: 1.5;
 }
 .contactControls :is(input.contactInput, select) {
