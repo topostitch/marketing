@@ -291,3 +291,39 @@ test("contact labels stay legible on the light form in system dark mode", async 
     await expect(page.getByLabel(labelText, { exact: true })).toHaveAttribute("id", id);
   }
 });
+
+test("Home Learn more reveals and highlights the selected Services row", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.addInitScript(() => {
+    document.addEventListener("animationstart", (event) => {
+      const target = event.target;
+      if (target instanceof HTMLElement && event.animationName.includes("audience-arrive")) {
+        target.dataset.arrivalAnimationStarted = "true";
+      }
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Learn more about services for agencies and 3d providers" }).click();
+  await expect(page).toHaveURL(/\/services#agencies$/);
+  const target = page.getByRole("article", { name: "Agencies and 3D providers" });
+  await expect(target).toBeInViewport({ ratio: 0.65 });
+  await expect(target).toHaveAttribute("data-audience-current", "");
+  await expect(page.locator("[data-audience-current]")).toHaveCount(1);
+  for (const part of ["title", "copy", "action"]) {
+    const element = target.locator(`[data-audience-part="${part}"]`);
+    await expect(element).toHaveCSS("animation-duration", "0.4s");
+    await expect(element).toHaveAttribute("data-arrival-animation-started", "true");
+  }
+  await target.getByRole("link", { name: "Discuss a project for agencies and 3d providers" }).click();
+  await expect(page.getByLabel("Inquiry category")).toHaveValue("agencies");
+});
+
+test("a direct Services link stays highlighted with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/services#developers");
+  const target = page.getByRole("article", { name: "Developers and integrators" });
+  await expect(target).toHaveAttribute("data-audience-current", "");
+  await expect(target.getByRole("heading")).toBeVisible();
+  await expect(target.getByRole("heading")).toHaveCSS("animation-name", "none");
+});

@@ -37,14 +37,25 @@ export default function ServicesPage() {
         </div>
         <p {...reveal("copy", 60)} className={styles.note}>Not sure what to capture or send? We can help plan photography or scanning, define file requirements, and prepare assets for your storefront or catalog.</p>
       </section>
-      <section className={styles.section} aria-labelledby="teams-heading">
-        <div className={styles.sectionIntro}><h2 {...reveal("heading")} id="teams-heading">How we can help your team</h2></div>
-        <div className={`${styles.grid} ${styles.two}`}>
+      <section className={`${styles.section} ${styles.audienceSection}`} aria-labelledby="teams-heading">
+        <div className={styles.sectionIntro}>
+          <p {...reveal("eyebrow")} className={styles.salesLabel}>SERVICES BY TEAM</p>
+          <h2 {...reveal("heading", 40)} id="teams-heading">How we can help your team</h2>
+        </div>
+        <div className={styles.audienceList}>
           {audiences.map(({ id, title, details }, index) => (
-            <article {...reveal("card", 45 + index * 35)} className={styles.card} key={id} id={id}>
-              <h3>{title}</h3>
-              <p>{details}</p>
-              <Link className={`${styles.button} ${styles.buttonSecondary}`} href={`/contact?category=${id}`} aria-label={`Discuss a project for ${title.toLowerCase()}`}>Discuss your project</Link>
+            <article
+              {...reveal("card", 45 + index * 35)}
+              className={styles.audienceRow}
+              data-audience-destination=""
+              key={id}
+              id={id}
+              aria-labelledby={`${id}-title`}
+              tabIndex={-1}
+            >
+              <h3 id={`${id}-title`} data-audience-part="title">{title}</h3>
+              <p data-audience-part="copy">{details}</p>
+              <Link className={styles.button} data-audience-part="action" href={`/contact?category=${id}`} aria-label={`Discuss a project for ${title.toLowerCase()}`}>Discuss your project</Link>
             </article>
           ))}
         </div>

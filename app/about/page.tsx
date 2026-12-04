@@ -136,6 +136,14 @@ export default function AboutPage() {
             </p>
           </article>
           <article {...reveal("card", 115)} className={styles.card}>
+            <h3>Ario co-founder and design lead</h3>
+            <p>
+              As a co-founder and Creative Director at Ario, Jacob led product
+              design for an industrial AR platform that connected digital
+              information to real objects and spaces.
+            </p>
+          </article>
+          <article {...reveal("card", 150)} className={styles.card}>
             <h3>The problem that kept coming back</h3>
             <p>
               Capture and presentation tools improved, but the knowledge around

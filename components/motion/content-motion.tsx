@@ -15,7 +15,19 @@ export default function ContentMotion() {
     const rise = parseFloat(getComputedStyle(root).getPropertyValue("--reveal-rise")) || 0;
     const items = [...root.querySelectorAll<HTMLElement>("[data-content-reveal]")];
     const pending = new Set<HTMLElement>();
+    const audienceDestinations = [...root.querySelectorAll<HTMLElement>("[data-audience-destination]")];
     let frame = 0;
+
+    // Client-side navigation can restore scroll before the reveal observer runs.
+    // Give linked Services rows a separate arrival state without moving scroll.
+    function syncAudienceDestination() {
+      const id = window.location.hash.slice(1);
+      for (const destination of audienceDestinations) {
+        destination.toggleAttribute("data-audience-current", destination.id === id);
+      }
+    }
+
+    if (audienceDestinations.length) syncAudienceDestination();
 
     function viewportEdges() {
       const top = viewport?.offsetTop ?? 0;
@@ -76,6 +88,10 @@ export default function ContentMotion() {
       pending.clear();
     }
 
+    if (audienceDestinations.length) {
+      window.addEventListener("hashchange", syncAudienceDestination);
+      window.addEventListener("popstate", syncAudienceDestination);
+    }
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     viewport?.addEventListener("scroll", schedule);
@@ -84,6 +100,10 @@ export default function ContentMotion() {
     root.addEventListener("focusin", showForKeyboard);
     return () => {
       window.cancelAnimationFrame(frame);
+      if (audienceDestinations.length) {
+        window.removeEventListener("hashchange", syncAudienceDestination);
+        window.removeEventListener("popstate", syncAudienceDestination);
+      }
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       viewport?.removeEventListener("scroll", schedule);
