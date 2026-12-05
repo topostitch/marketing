@@ -10,15 +10,11 @@ for (const width of [390, 768, 1440]) {
     if (width < 851) await page.getByRole("button", { name: "Open navigation" }).click();
     await expect(nav.getByRole("link")).toHaveText(["Home", "Services", "About", "Contact"]);
     await nav.getByRole("link", { name: "Services" }).click();
-    if (width >= 851) {
-      await page.goto("/services#manufacturers");
-      const cta = page.getByRole("region", { name: "How we can help your team" })
-        .getByRole("link", { name: "Discuss your project", exact: true });
-      await expect(cta).toHaveAttribute("href", "/contact?category=manufacturers");
-      await cta.click();
-    } else {
-      await page.getByRole("link", { name: "Discuss a project for manufacturers and enterprise" }).click();
-    }
+    await page.goto("/services#manufacturers");
+    const cta = page.getByRole("region", { name: "How we can help your team" })
+      .getByRole("link", { name: "Discuss your project", exact: true });
+    await expect(cta).toHaveAttribute("href", "/contact?category=manufacturers");
+    await cta.click();
     await expect(page.getByLabel("Inquiry category")).toHaveValue("manufacturers");
     for (const route of ["/", "/services", "/about", "/contact", "/privacy"]) {
       // WebKit can report a valid revalidation as 304 after client navigation.
@@ -257,7 +253,7 @@ test("CTA buttons have no underline and inline email links keep it", async ({ pa
   await expect(teams.getByRole("link", { name: "Discuss your project", exact: true }))
     .toHaveCSS("text-decoration-line", "none");
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(teams.getByRole("link", { name: "Discuss a project for manufacturers and enterprise" }))
+  await expect(teams.getByRole("link", { name: "Discuss your project", exact: true }))
     .toHaveCSS("text-decoration-line", "none");
   await page.goto("/privacy");
   await expect(page.getByRole("main").getByRole("link", { name: "info@topostitch.dev" }))
@@ -323,12 +319,15 @@ test("Home Learn more reveals and highlights the selected Services row", async (
   await expect(target).toBeInViewport({ ratio: 0.65 });
   await expect(target).toHaveAttribute("data-audience-current", "");
   await expect(page.locator("[data-audience-current]")).toHaveCount(1);
-  for (const part of ["title", "copy", "action"]) {
+  for (const part of ["title", "copy"]) {
     const element = target.locator(`[data-audience-part="${part}"]`);
     await expect(element).toHaveCSS("animation-duration", "0.4s");
     await expect(element).toHaveAttribute("data-arrival-animation-started", "true");
   }
-  await target.getByRole("link", { name: "Discuss a project for agencies and 3d providers" }).click();
+  const cta = page.getByRole("region", { name: "How we can help your team" })
+    .getByRole("link", { name: "Discuss your project", exact: true });
+  await expect(cta).toHaveAttribute("href", "/contact?category=agencies");
+  await cta.click();
   await expect(page.getByLabel("Inquiry category")).toHaveValue("agencies");
 });
 
@@ -341,7 +340,7 @@ test("a direct Services link stays highlighted with reduced motion", async ({ pa
   await expect(target.getByRole("heading")).toHaveCSS("animation-name", "none");
 });
 
-test("Services by team uses one desktop CTA and keeps mobile row CTAs", async ({ page }) => {
+test("Services by team uses one left-aligned CTA on mobile and desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/services");
   const teams = page.getByRole("region", { name: "How we can help your team" });
@@ -353,10 +352,15 @@ test("Services by team uses one desktop CTA and keeps mobile row CTAs", async ({
   await expect(page).toHaveURL(/\/services#brands$/);
   await expect(links).toHaveCount(1);
   await expect(links.first()).toHaveAttribute("href", "/contact?category=brands");
-  await page.setViewportSize({ width: 850, height: 900 });
-  await expect(links).toHaveCount(4);
-  await page.setViewportSize({ width: 851, height: 900 });
-  await expect(links).toHaveCount(1);
+  for (const [width, height] of [[320, 640], [390, 844], [620, 900], [768, 1024], [820, 1180], [850, 900], [851, 900], [1024, 768], [1180, 820], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await expect(links).toHaveCount(1);
+    await expect(teams.getByRole("article").getByRole("link")).toHaveCount(0);
+    const cta = await links.first().boundingBox();
+    const section = await teams.boundingBox();
+    expect(cta?.x).toBe(section?.x);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   await links.first().click();
   await expect(page.getByLabel("Inquiry category")).toHaveValue("brands");
 });

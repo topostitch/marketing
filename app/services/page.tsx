@@ -56,11 +56,10 @@ export default function ServicesPage() {
             >
               <h3 id={`${id}-title`} data-audience-part="title">{title}</h3>
               <p data-audience-part="copy">{details}</p>
-              <Link className={`${styles.button} ${styles.audienceMobileAction}`} data-audience-part="action" href={`/contact?category=${id}`} aria-label={`Discuss a project for ${title.toLowerCase()}`}>Discuss your project</Link>
             </article>
           ))}
         </div>
-        <div {...reveal("action", 80)} className={styles.audienceDesktopAction}>
+        <div {...reveal("action", 80)} className={styles.audienceAction}>
           <ServicesContactLink className={styles.button} />
         </div>
       </section>

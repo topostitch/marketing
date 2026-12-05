@@ -1114,12 +1114,7 @@
   max-width: 56ch;
 }
 
-.audienceRow > .audienceMobileAction {
-  display: none;
-  justify-self: start;
-}
-
-.audienceDesktopAction {
+.audienceAction {
   display: flex;
   justify-content: flex-start;
   margin-top: 1.25rem;
@@ -1144,25 +1139,12 @@
   .audienceRow {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   }
-
-  .audienceRow > .audienceMobileAction {
-    display: inline-flex;
-    grid-column: 2;
-  }
-
-  .audienceDesktopAction {
-    display: none;
-  }
 }
 
 @media (max-width: 620px) {
   .audienceRow {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.65rem;
-  }
-
-  .audienceRow > .audienceMobileAction {
-    grid-column: 1;
   }
 }
 
@@ -1174,10 +1156,6 @@
 
   .audienceRow[data-audience-arrival] > [data-audience-part="copy"] {
     --audience-delay: 65ms;
-  }
-
-  .audienceRow[data-audience-arrival] > [data-audience-part="action"] {
-    --audience-delay: 130ms;
   }
 
   .audienceRow[data-audience-arrival] > :focus-visible {
