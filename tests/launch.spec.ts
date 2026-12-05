@@ -251,8 +251,13 @@ test("CTA buttons have no underline and inline email links keep it", async ({ pa
   }
   const secondary = main.getByRole("link", { name: "Explore services", exact: true });
   await expect(secondary).not.toHaveCSS("box-shadow", "none");
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/services");
-  await expect(page.getByRole("link", { name: "Discuss a project for manufacturers and enterprise" }))
+  const teams = page.getByRole("region", { name: "How we can help your team" });
+  await expect(teams.getByRole("link", { name: "Discuss your project", exact: true }))
+    .toHaveCSS("text-decoration-line", "none");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(teams.getByRole("link", { name: "Discuss a project for manufacturers and enterprise" }))
     .toHaveCSS("text-decoration-line", "none");
   await page.goto("/privacy");
   await expect(page.getByRole("main").getByRole("link", { name: "info@topostitch.dev" }))
@@ -354,4 +359,26 @@ test("Services by team uses one desktop CTA and keeps mobile row CTAs", async ({
   await expect(links).toHaveCount(1);
   await links.first().click();
   await expect(page.getByLabel("Inquiry category")).toHaveValue("brands");
+});
+
+test("Contact uses staggered reveals and keeps reduced-motion fields usable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/contact?category=brands");
+  const heading = page.getByRole("heading", { level: 1 });
+  const intro = page.getByText(/A short description is enough/);
+  const emailLink = page.getByRole("main").getByRole("link", { name: "info@topostitch.dev" });
+  const fields = page.getByLabel("Name", { exact: true }).locator("xpath=ancestor::*[@data-content-reveal][1]");
+  await expect(heading).toHaveCSS("animation-duration", "0.4s");
+  await expect(intro).toHaveCSS("animation-delay", "0.065s");
+  await expect(emailLink).toHaveCSS("animation-delay", "0.125s");
+  await expect(fields).toHaveCSS("animation-delay", "0.115s");
+  await expect(page.getByLabel("Inquiry category")).toHaveValue("brands");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(heading).toHaveCSS("animation-name", "none");
+  await expect(fields).toHaveCSS("opacity", "1");
+  await page.getByLabel("Name", { exact: true }).fill("QA Visitor");
+  await expect(page.getByLabel("Name", { exact: true })).toHaveValue("QA Visitor");
 });

@@ -1044,6 +1044,10 @@
   min-height: 44px;
 }
 
+.action .actionLinks > .button {
+  padding-inline: clamp(0.75rem, 3vw, 1.1rem);
+}
+
 .heroCopy .actionLinks {
   flex-wrap: nowrap;
   column-gap: clamp(0.625rem, 2.5vw, 1rem);
