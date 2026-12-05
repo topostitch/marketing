@@ -8,7 +8,7 @@ import styles from "./marketing-layout.module.css";
 
 export const metadata = pageMetadata({
   title: "3D Product Models for Ecommerce",
-  description: "TopoStitch creates and prepares 3D product models for online stores, digital catalogs, and augmented reality.",
+  description: "Interactive 3D product models for online stores and catalogs. Help shoppers judge size, shape, and finish so they can buy with more confidence.",
   path: "/",
 });
 
