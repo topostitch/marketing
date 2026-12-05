@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "TopoStitch",
   icons: {
-    icon: { url: "/favicon.svg?v=3", type: "image/svg+xml", sizes: "any" },
+    icon: { url: "/topostitch-favicon.png", type: "image/png", sizes: "96x96" },
     apple: "/apple-icon.png",
   },
   ...(process.env.GOOGLE_SITE_VERIFICATION || process.env.BING_SITE_VERIFICATION
