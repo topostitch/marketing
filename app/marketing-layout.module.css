@@ -1122,8 +1122,7 @@
 }
 
 .audienceSection .audienceRow:is(:target, [data-audience-current]) {
-  background: #e8ece0;
-  border-inline-start-color: #465642;
+  border-inline-start-color: var(--ink);
   animation: none;
   opacity: 1;
   transform: none;
