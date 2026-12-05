@@ -1,11 +1,19 @@
 import Link from "next/link";
 import Image from "next/image";
+import FooterUpdatesForm from "@/components/footer-updates-form";
 import styles from "@/app/marketing-layout.module.css";
 
 export default function Footer() {
   return (
     <footer className={styles.siteFooter}>
       <div className={styles.footerInner}>
+        <section className={styles.footerSignup} aria-labelledby="footer-updates-heading">
+          <div>
+            <h2 id="footer-updates-heading">Get TopoStitch updates</h2>
+            <p>Occasional updates on new 3D examples, services, and pilot openings.</p>
+          </div>
+          <FooterUpdatesForm />
+        </section>
         <div className={styles.footerBar}>
           <div className={styles.footerIdentity}>
             <Link href="/" aria-label="TopoStitch home">

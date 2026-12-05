@@ -412,3 +412,62 @@ test("Home audience links reveal the visible Services heading, other rows and sh
     await expect(row.locator('[data-audience-part="copy"]')).toHaveAttribute("data-arrival-animation-started", "true");
   }
 });
+
+test("footer updates signup aligns at phone, tablet and desktop widths", async ({ page }) => {
+  await page.goto("/");
+  const region = page.getByRole("region", { name: "Get TopoStitch updates" });
+  const form = region.getByRole("form", { name: "Get TopoStitch updates" });
+  const heading = region.getByRole("heading");
+  const field = form.getByRole("textbox", { name: "Email address" });
+  const button = form.getByRole("button", { name: "Sign up" });
+  for (const [width, height] of [[320, 640], [390, 844], [420, 900], [421, 900], [650, 900], [651, 900], [768, 1024], [820, 1180], [1024, 768], [1180, 820], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await expect(heading).toBeVisible();
+    const [f, c, h, section] = await Promise.all([field.boundingBox(), button.boundingBox(), heading.boundingBox(), region.boundingBox()]);
+    expect(f).not.toBeNull();
+    expect(c).not.toBeNull();
+    if (!f || !c || !h || !section) throw new Error("Signup controls are missing");
+    expect(f.height).toBeGreaterThanOrEqual(44);
+    expect(c.height).toBeGreaterThanOrEqual(44);
+    expect(h.x).toBe(section.x);
+    expect(c.x + c.width).toBeLessThanOrEqual(section.x + section.width + 1);
+    if (width <= 420) {
+      expect(c.x).toBe(f.x);
+      expect(c.y).toBeGreaterThanOrEqual(f.y + f.height);
+    } else {
+      expect(c.x).toBeGreaterThan(f.x);
+      expect(c.y).toBeCloseTo(f.y);
+      expect(c.height).toBeCloseTo(f.height);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test("footer signup preserves the email on error and confirms only after storage", async ({ page, request }) => {
+  let count = 0;
+  await page.route("**/api/updates-signup", async (route) => {
+    expect(route.request().postDataJSON()).toEqual({ email: "opt-in@example.com", consent: true, companyFax: "" });
+    count++;
+    await route.fulfill(count === 1 ? { status: 503, json: { error: "Offline" } } : { status: 200, json: { saved: true } });
+  });
+  await page.goto("/");
+  const form = page.getByRole("form", { name: "Get TopoStitch updates" });
+  const field = form.getByRole("textbox", { name: "Email address" });
+  await field.fill("opt-in@example.com");
+  await form.getByRole("button", { name: "Sign up" }).click();
+  await expect(form.getByRole("alert")).toHaveText("We couldn’t save your request. Please try again.");
+  await expect(field).toHaveValue("opt-in@example.com");
+  await form.getByRole("button", { name: "Sign up" }).click();
+  await expect(form.getByRole("status")).toHaveText("Thanks for requesting TopoStitch updates.");
+  await expect(field).toHaveValue("");
+  const rejected = await request.post("/api/updates-signup", {
+    headers: { Origin: "http://127.0.0.1:3100" },
+    data: { email: "opt-in@example.com", consent: false },
+  });
+  expect(rejected.status()).toBe(400);
+  const unexpected = await request.post("/api/updates-signup", {
+    headers: { Origin: "http://127.0.0.1:3100" },
+    data: { email: "opt-in@example.com", consent: true, extra: "not part of this form" },
+  });
+  expect(unexpected.status()).toBe(400);
+});

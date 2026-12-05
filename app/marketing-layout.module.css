@@ -728,21 +728,40 @@
 }
 .footerSignup p {
   color: var(--muted);
+  max-width: 45ch;
 }
 .footerForm.form {
   background: transparent;
   border: 0;
   padding: 0;
-  gap: 0.55rem;
+  min-width: 0;
+  align-content: start;
+  gap: 0.45rem;
+}
+.footerForm > label {
+  font-size: 0.9rem;
 }
 .signupFields {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: stretch;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
-.signupFields label {
-  flex: 1;
-  min-width: 0;
+.signupFields button {
+  white-space: nowrap;
+}
+.footerForm > p,
+.signupFeedback {
+  font-size: 0.875rem;
+}
+.signupFeedback:has(> p:only-child:empty) {
+  margin-block-start: -0.45rem;
+}
+@media (max-width: 420px) {
+  .signupFields {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
 }
 .footerBar,
 .footerBar nav,

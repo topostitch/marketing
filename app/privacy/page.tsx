@@ -23,6 +23,10 @@ export default function PrivacyPage() {
           <p>Vercel hosts the site, Airtable stores contact and project details so we can manage your inquiry, and Resend delivers inquiries to our business inbox. We retain inquiry records and correspondence as needed to respond, manage the business relationship, and meet applicable obligations. We do not sell inquiry information.</p>
         </section>
         <section>
+          <h2>Optional email updates</h2>
+          <p>If you sign up for updates, we store your email address and a record of your signup in Airtable to manage the mailing list. Sending a project inquiry does not sign you up. To stop receiving updates, use the unsubscribe link in an update or email <a href="mailto:info@topostitch.dev">info@topostitch.dev</a>.</p>
+        </section>
+        <section>
           <h2>Questions and requests</h2>
           <p>Email <a href="mailto:info@topostitch.dev">info@topostitch.dev</a> to ask about, correct, or request deletion of your information.</p>
         </section>
