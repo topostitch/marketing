@@ -382,3 +382,29 @@ test("Contact uses staggered reveals and keeps reduced-motion fields usable", as
   await page.getByLabel("Name", { exact: true }).fill("QA Visitor");
   await expect(page.getByLabel("Name", { exact: true })).toHaveValue("QA Visitor");
 });
+
+test("Home audience links reveal the visible Services heading, other rows and shared CTA", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1024 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    document.addEventListener("animationstart", (event) => {
+      if (event.target instanceof HTMLElement && /audience-arrive|content-fade-up/.test(event.animationName)) {
+        event.target.dataset.arrivalAnimationStarted = "true";
+      }
+    });
+  });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Learn more about services for manufacturers and enterprise" }).click();
+  await expect(page).toHaveURL(/\/services#manufacturers$/);
+  const teams = page.getByRole("region", { name: "How we can help your team" });
+  const selected = teams.getByRole("article", { name: "Manufacturers and enterprise" });
+  await expect(selected).toHaveAttribute("data-audience-current", "");
+  await expect(teams.locator("[data-audience-current]")).toHaveCount(1);
+  await expect(teams.getByRole("heading", { level: 2 })).toHaveAttribute("data-arrival-animation-started", "true");
+  await expect(teams.getByRole("link", { name: "Discuss your project", exact: true }).locator(".."))
+    .toHaveAttribute("data-arrival-animation-started", "true");
+  for (const row of await teams.getByRole("article").all()) {
+    await expect(row.getByRole("heading")).toHaveAttribute("data-arrival-animation-started", "true");
+    await expect(row.locator('[data-audience-part="copy"]')).toHaveAttribute("data-arrival-animation-started", "true");
+  }
+});

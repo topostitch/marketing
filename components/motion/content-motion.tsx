@@ -16,10 +16,12 @@ export default function ContentMotion() {
     const items = [...root.querySelectorAll<HTMLElement>("[data-content-reveal]")];
     const pending = new Set<HTMLElement>();
     const audienceDestinations = [...root.querySelectorAll<HTMLElement>("[data-audience-destination]")];
+    const audienceTarget = audienceDestinations.find((el) => el.id === window.location.hash.slice(1));
+    const audienceSection = audienceTarget?.closest("[data-audience-section]");
+    let audienceArrivalStarted = false;
     let frame = 0;
 
-    // Client-side navigation can restore scroll before the reveal observer runs.
-    // Give linked Services rows a separate arrival state without moving scroll.
+    // Preserve the native anchor and selected-row marker independently of motion.
     function syncAudienceDestination() {
       const id = window.location.hash.slice(1);
       for (const destination of audienceDestinations) {
@@ -42,7 +44,13 @@ export default function ContentMotion() {
     });
 
     for (const { el, visible, passed } of visibleOnLoad) {
-      if (reduced.matches || (restored && (visible || passed))) {
+      if (!reduced.matches && audienceSection?.contains(el)) {
+        // A Services deep link is an entrance, not a scroll position to restore.
+        // Hold the destination content for its viewport reveal after the jump.
+        el.dataset.revealState = "pending";
+        if (el.hasAttribute("data-audience-destination")) el.setAttribute("data-audience-arrival", "");
+        pending.add(el);
+      } else if (reduced.matches || (restored && (visible || passed))) {
         el.dataset.revealState = "visible";
       } else if (el.dataset.revealState === "arrival") {
         continue; // The hero text starts at first paint, rather than waiting for hydration.
@@ -57,11 +65,17 @@ export default function ContentMotion() {
     function revealInView() {
       frame = 0;
       const { top, bottom } = viewportEdges();
+      if (audienceTarget && !audienceArrivalStarted) {
+        const bounds = audienceTarget.getBoundingClientRect();
+        audienceArrivalStarted = bounds.top < bottom && bounds.bottom > top;
+      }
       const ready: HTMLElement[] = [];
       for (const el of pending) {
+        if (audienceSection?.contains(el) && !audienceArrivalStarted) continue;
         const bounds = el.getBoundingClientRect();
-        // Use the item's resting position, not the temporary offset used for the fade.
-        if (bounds.top - rise <= bottom - entryInset && bounds.bottom - rise > top) ready.push(el);
+        // The anchor row stays at its resting position so native scroll is accurate.
+        const offset = el === audienceTarget ? 0 : rise;
+        if (bounds.top - offset <= bottom - entryInset && bounds.bottom - offset > top) ready.push(el);
       }
       for (const el of ready) {
         el.dataset.revealState = "entered";
@@ -98,6 +112,7 @@ export default function ContentMotion() {
     viewport?.addEventListener("resize", schedule);
     reduced.addEventListener("change", showForReducedMotion);
     root.addEventListener("focusin", showForKeyboard);
+    if (audienceTarget) schedule();
     return () => {
       window.cancelAnimationFrame(frame);
       if (audienceDestinations.length) {

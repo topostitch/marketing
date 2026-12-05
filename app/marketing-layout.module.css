@@ -1127,6 +1127,9 @@
 
 .audienceSection .audienceRow:is(:target, [data-audience-current]) {
   border-inline-start-color: var(--ink);
+}
+
+.audienceSection .audienceRow:is(:target, [data-audience-current], [data-audience-arrival][data-reveal-state="entered"]) {
   animation: none;
   opacity: 1;
   transform: none;
@@ -1164,19 +1167,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .audienceRow[data-audience-current] > [data-audience-part] {
-    animation: audience-arrive 400ms cubic-bezier(0.22, 0.65, 0.36, 1) var(--audience-delay, 0ms) backwards;
+  .audienceRow[data-audience-arrival][data-reveal-state="entered"] > [data-audience-part] {
+    animation: audience-arrive 400ms cubic-bezier(0.22, 0.65, 0.36, 1)
+      calc(var(--reveal-delay, 0ms) + var(--audience-delay, 0ms)) backwards;
   }
 
-  .audienceRow[data-audience-current] > [data-audience-part="copy"] {
+  .audienceRow[data-audience-arrival] > [data-audience-part="copy"] {
     --audience-delay: 65ms;
   }
 
-  .audienceRow[data-audience-current] > [data-audience-part="action"] {
+  .audienceRow[data-audience-arrival] > [data-audience-part="action"] {
     --audience-delay: 130ms;
   }
 
-  .audienceRow[data-audience-current] > :focus-visible {
+  .audienceRow[data-audience-arrival] > :focus-visible {
     animation: none;
   }
 }

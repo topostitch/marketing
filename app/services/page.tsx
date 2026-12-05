@@ -38,7 +38,7 @@ export default function ServicesPage() {
         </div>
         <p {...reveal("copy", 60)} className={styles.note}>Not sure what to capture or send? We can help plan photography or scanning, define file requirements, and prepare assets for your storefront or catalog.</p>
       </section>
-      <section className={`${styles.section} ${styles.audienceSection}`} aria-labelledby="teams-heading">
+      <section className={`${styles.section} ${styles.audienceSection}`} data-audience-section="" aria-labelledby="teams-heading">
         <div className={styles.sectionIntro}>
           <p {...reveal("eyebrow")} className={styles.salesLabel}>SERVICES BY TEAM</p>
           <h2 {...reveal("heading", 40)} id="teams-heading">How we can help your team</h2>
