@@ -24,7 +24,7 @@ export default function PrivacyPage() {
         </section>
         <section>
           <h2>Optional email updates</h2>
-          <p>If you sign up for updates, we store your email address and a record of your signup in Airtable to manage the mailing list. Sending a project inquiry does not sign you up. To stop receiving updates, use the unsubscribe link in an update or email <a href="mailto:info@topostitch.dev">info@topostitch.dev</a>.</p>
+          <p>If you sign up for updates, we store your email address and a record of your signup in Airtable to manage the mailing list. Sending a project inquiry does not sign you up. To stop receiving updates, use the unsubscribe link in an update or contact us at the address below.</p>
         </section>
         <section>
           <h2>Questions and requests</h2>
