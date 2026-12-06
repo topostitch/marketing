@@ -1,5 +1,6 @@
 "use client";
 
+import { captureSiteEvent } from "@/lib/site-analytics";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import styles from "@/app/marketing-layout.module.css";
@@ -27,6 +28,7 @@ export default function FooterUpdatesForm() {
       }
       setEmail("");
       setState("saved");
+      captureSiteEvent("updates_signup_submitted");
     } catch (cause) {
       const known = cause instanceof Error && [
         "Please wait a minute before trying again.",

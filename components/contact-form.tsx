@@ -1,5 +1,6 @@
 "use client";
 
+import { captureSiteEvent } from "@/lib/site-analytics";
 import { Field } from "@topostitch/design-system";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -39,6 +40,7 @@ export default function ContactForm({ initialCategory }: { initialCategory: stri
       const result = await response.json().catch(() => null);
       if (response.ok && result?.success === true) {
         setStatus("success");
+        captureSiteEvent("project_inquiry_submitted");
       } else {
         setError(result?.error || "We couldn’t send your message. Try again or email us directly.");
         setStatus("error");
