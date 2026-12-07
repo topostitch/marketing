@@ -355,11 +355,24 @@ test("a direct Services link stays highlighted with reduced motion", async ({ pa
   await expect(target.getByRole("heading")).toHaveCSS("animation-name", "none");
 });
 
-test("Services by team uses one left-aligned CTA on mobile and desktop", async ({ page }) => {
+test("Services by team rows link to each team page", async ({ page }) => {
+  await page.goto("/services");
+  const teams = page.getByRole("region", { name: "How we can help your team" });
+  for (const [name, id] of [["Brands and ecommerce sellers", "brands"], ["Agencies and 3D providers", "agencies"], ["Manufacturers and enterprise", "manufacturers"], ["Developers and integrators", "developers"]]) {
+    const rowLinks = teams.getByRole("article", { name }).getByRole("link");
+    await expect(rowLinks).toHaveCount(1);
+    await expect(rowLinks).toHaveAttribute("href", `/for/${id}`);
+  }
+  await teams.getByRole("link", { name: "See services for agencies" }).click();
+  await expect(page).toHaveURL(/\/for\/agencies$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("Services by team uses one left-aligned contact CTA on mobile and desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/services");
   const teams = page.getByRole("region", { name: "How we can help your team" });
-  const links = teams.getByRole("link");
+  const links = teams.getByRole("link", { name: "Discuss your project", exact: true });
   await expect(links).toHaveCount(1);
   await expect(links.first()).toHaveAttribute("href", "/contact");
   await page.goto("/services#brands");
@@ -368,7 +381,7 @@ test("Services by team uses one left-aligned CTA on mobile and desktop", async (
   for (const [width, height] of [[320, 640], [390, 844], [620, 900], [768, 1024], [820, 1180], [850, 900], [851, 900], [1024, 768], [1180, 820], [1440, 900]]) {
     await page.setViewportSize({ width, height });
     await expect(links).toHaveCount(1);
-    await expect(teams.getByRole("article").getByRole("link")).toHaveCount(0);
+    await expect(teams.getByRole("article").getByRole("link")).toHaveCount(4);
     const cta = await links.first().boundingBox();
     const section = await teams.boundingBox();
     expect(cta?.x).toBe(section?.x);
