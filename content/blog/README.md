@@ -1,0 +1,19 @@
+# Blog posts
+
+Each `.mdx` file in this folder (except files starting with `_`) is a post at `/blog/<filename>`.
+
+## Write a post
+1. Copy `_template.mdx` to `<slug>.mdx` (lowercase, hyphens, e.g. `cad-to-glb.mdx`).
+2. Fill in the frontmatter and write in Markdown. Tables, code blocks and `<Callout>` boxes are supported.
+3. Put images in `public/blog/<slug>/` and reference them as `/blog/<slug>/image.webp`.
+4. Preview with `npm run dev` at http://localhost:3000/blog. Drafts are labeled.
+
+## Publish
+Drafts (`draft: true`) are visible locally and on Vercel preview deployments, and are hidden in production, the sitemap, RSS (`/blog/feed.xml`) and `llms.txt`.
+To publish, set `draft: false` and merge to the production branch.
+
+## Content rules
+Match the visible site: no public prices, turnaround promises, or capabilities not on offer. Link claims about third-party platforms to their official documentation.
+
+## Cross-posting
+Publish here first. When reposting to LinkedIn, Medium or Substack, link back to `https://www.topostitch.dev/blog/<slug>`. On Medium, use "Import a story" so the canonical URL is set automatically.

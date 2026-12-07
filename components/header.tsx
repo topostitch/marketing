@@ -10,6 +10,7 @@ const links = [
   ["Home", "/"],
   ["Services", "/services"],
   ["About", "/about"],
+  ["Blog", "/blog"],
   ["Contact", "/contact"],
 ];
 
@@ -55,7 +56,7 @@ export default function Header() {
               <Link
                 key={href}
                 href={href}
-                aria-current={pathname === href ? "page" : undefined}
+                aria-current={pathname === href ? "page" : href === "/blog" && pathname.startsWith("/blog/") ? "true" : undefined}
               >
                 {label}
               </Link>
@@ -83,7 +84,7 @@ export default function Header() {
             <Link
               key={href}
               href={href}
-              aria-current={pathname === href ? "page" : undefined}
+              aria-current={pathname === href ? "page" : href === "/blog" && pathname.startsWith("/blog/") ? "true" : undefined}
               onClick={close}
             >
               {label}

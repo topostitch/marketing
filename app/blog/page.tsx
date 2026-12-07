@@ -1,0 +1,75 @@
+import Breadcrumbs from "@/components/breadcrumbs";
+import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
+import type { Metadata } from "next";
+import styles from "@/app/marketing-layout.module.css";
+import blog from "./blog.module.css";
+import { formatDate, getAllPosts } from "@/lib/blog";
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Blog: 3D Product Models, Formats & AR",
+    description:
+      "Practical notes from TopoStitch on 3D product models, GLB and USDZ, AR on product pages, and preparing assets for ecommerce.",
+    path: "/blog",
+  }),
+  alternates: {
+    canonical: "https://www.topostitch.dev/blog",
+    types: { "application/rss+xml": "https://www.topostitch.dev/blog/feed.xml" },
+  },
+};
+
+export default function BlogIndex() {
+  const posts = getAllPosts();
+  return (
+    <main id="main-content" className={styles.page}>
+      <Breadcrumbs
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+        ]}
+      />
+      <section className={styles.salesIntro} aria-labelledby="blog-title">
+        <p className={styles.salesLabel}>TOPOSTITCH BLOG</p>
+        <h1 id="blog-title">Notes on making products easier to see online.</h1>
+        <p>
+          Practical writing on 3D product models, file formats, AR, and getting
+          assets ready for the places you sell, from the TopoStitch studio in
+          Richmond, Virginia.
+        </p>
+      </section>
+      <section className={styles.section} aria-labelledby="latest-posts">
+        <div className={styles.sectionIntro}>
+          <h2 id="latest-posts">Latest posts</h2>
+        </div>
+        {posts.length === 0 ? (
+          <p>The first posts are on the way.</p>
+        ) : (
+          <div className={`${styles.grid} ${styles.two}`}>
+            {posts.map((post) => (
+              <article className={styles.card} key={post.slug}>
+                <p className={styles.articleCategory}>
+                  {post.category ? `${post.category} · ` : ""}
+                  {formatDate(post.date)} · {post.readMinutes} min read
+                  {post.draft && (
+                    <>
+                      {" "}
+                      <span className={blog.draftBadge}>Draft</span>
+                    </>
+                  )}
+                </p>
+                <h3>
+                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                </h3>
+                <p>{post.description}</p>
+                <Link href={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}>
+                  Read post
+                </Link>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
