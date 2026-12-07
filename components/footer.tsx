@@ -17,6 +17,7 @@ export default function Footer() {
               <Link href="/platform" className="block text-sm text-muted-foreground hover:text-foreground">Platform</Link>
               <Link href="/stories" className="block text-sm text-muted-foreground hover:text-foreground">Stories</Link>
               <Link href="/learn" className="block text-sm text-muted-foreground hover:text-foreground">Learn</Link>
+              <Link href="/blog" className="block text-sm text-muted-foreground hover:text-foreground">Blog</Link>
             </div>
             <div className="space-y-3">
               <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Connect</p>

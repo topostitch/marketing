@@ -14,6 +14,7 @@ export default function Header() {
     { label: 'Platform', href: '/platform' },
     { label: 'Stories', href: '/stories' },
     { label: 'Learn', href: '/learn' },
+    { label: 'Blog', href: '/blog' },
   ]
 
   return (
@@ -40,7 +41,7 @@ export default function Header() {
                 key={link.label}
                 href={link.href}
                 className={`text-sm transition-colors ${
-                  pathname === link.href ? 'text-foreground font-medium' : 'text-muted-foreground hover:text-foreground'
+                  (link.href === '/' ? pathname === '/' : pathname.startsWith(link.href)) ? 'text-foreground font-medium' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {link.label}

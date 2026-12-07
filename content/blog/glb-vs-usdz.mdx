@@ -1,0 +1,88 @@
+---
+title: "GLB vs USDZ: Which 3D Format Should You Publish?"
+description: "GLB powers 3D on the web and Android. USDZ opens AR on iPhone and iPad. Here's when you need each and how to prepare them."
+date: 2026-12-07
+author: "Jacob Galito"
+category: "Publishing"
+tags: ["GLB", "USDZ", "glTF", "OpenUSD", "AR", "3D publishing", "model-viewer"]
+draft: true
+---
+
+Once an object has been captured and reconstructed, someone has to decide what file people will actually open. For most web and AR publishing, there are only two that matter: **GLB** and **USDZ**. They aren't competitors. Each one opens a different set of doors, and most projects end up shipping both.
+
+<Callout title="Short answer">
+Publish a **GLB** as your main file, because it works in web viewers, on desktop, and in Android AR. Add a **USDZ** for people on iPhone and iPad, because Apple's built-in AR viewer, AR Quick Look, opens USDZ rather than GLB. Keep both of them tied to the same source record so they never drift apart.
+</Callout>
+
+## What each format is
+
+**GLB** is the single-file, binary form of [glTF 2.0](https://www.khronos.org/gltf/), an open, royalty-free standard from the Khronos Group, the same organization behind OpenGL and Vulkan. A GLB packs the scene description, geometry, materials, and textures into one file. It is often called "the JPEG of 3D" because it was designed for efficient delivery and loading, not editing.
+
+**USDZ** is a packaged form of [Universal Scene Description (OpenUSD)](https://openusd.org/), the scene format created by Pixar. Apple adopted it for augmented reality. A USDZ is an uncompressed zip archive that holds a USD scene and its texture images. It is the format [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/) uses on iPhone, iPad, and Apple Vision Pro.
+
+## Side-by-side
+
+| | GLB | USDZ |
+|---|---|---|
+| Based on | glTF 2.0 (Khronos) | OpenUSD (Pixar) |
+| Packaging | One binary file | Uncompressed zip of USD + images |
+| Best at | Web viewers, desktop, Android AR | AR on iPhone, iPad, Vision Pro |
+| Opens in | three.js, Babylon.js, `<model-viewer>`, Blender, most 3D tools | AR Quick Look, Apple apps, Safari on iOS |
+| Materials | Metallic-roughness PBR | UsdPreviewSurface PBR |
+| Compression | Draco or meshopt geometry, KTX2 textures (via extensions) | None inside the package |
+| Units | Always meters | Set per file |
+
+## Where each one shows up
+
+**On a web page,** GLB is the default. Libraries like three.js and Babylon.js, and Google's [`<model-viewer>`](https://modelviewer.dev/) component, all load it directly. If you only need an interactive 3D view in the browser, a GLB is all you need.
+
+**In AR on Android,** GLB again. Google's Scene Viewer and WebXR in Chrome both read it.
+
+**In AR on iPhone and iPad,** you need USDZ. Safari on iOS hands AR off to AR Quick Look, which opens `.usdz` (and Apple's `.reality`) files, not glTF.
+
+That last point is why the "which one?" question usually resolves to "both."
+
+## Do you really need to make a USDZ yourself?
+
+Not always. `<model-viewer>` can [generate a USDZ on the fly](https://modelviewer.dev/examples/augmentedreality/) from your GLB when an iPhone user taps the AR button. For a simple static object, that may be enough.
+
+The tradeoff is control. The model-viewer documentation notes that auto-generated USDZ files don't yet support animations, and complex materials don't always convert cleanly. If the object matters, such as a collection piece, a reconstruction you'll cite, or anything with animation, export your own USDZ, check it on a real device, and point to it with the `ios-src` attribute:
+
+```html
+<model-viewer
+  src="/models/pocket-watch.glb"
+  ios-src="/models/pocket-watch.usdz"
+  alt="Vintage pocket watch, front view"
+  ar
+  camera-controls>
+</model-viewer>
+```
+
+## Preparing a model that works in both
+
+Most "it looks wrong in AR" problems come from a handful of issues that are cheaper to fix once, at export time:
+
+1. **Scale and units.** GLB is always in meters. Scans and CAD exports often arrive in millimeters, which makes an object appear 1,000 times too large. Check real-world dimensions before you export.
+2. **Orientation and origin.** Convert Z-up sources to Y-up, and place the origin at the base of the object so it sits on the floor in AR instead of floating or sinking.
+3. **Materials.** Stick to standard PBR maps (base color, metallic-roughness, normal, occlusion). Exotic material setups are the first thing to break when converting to USDZ.
+4. **Texture size.** Textures dominate file size. 2048 px is a sensible ceiling for most mobile AR. Use compression extensions on the GLB where your viewer supports them.
+5. **Polygon budget.** Photogrammetry meshes are often far denser than a phone needs. Decimate the delivery copy and keep the full-resolution mesh as your archival master.
+6. **Server MIME types.** Serve GLB as `model/gltf-binary` and USDZ as `model/vnd.usdz+zip`. A wrong USDZ MIME type is a common reason iPhones download the file instead of opening AR.
+7. **Test on hardware.** Open both files on an actual iPhone and Android device before you publish. Emulators won't show you scale or lighting problems.
+
+## The part file formats don't solve
+
+GLB and USDZ are **delivery copies**. They're excellent at getting an object onto a screen or into a room. They're not designed to carry the story of where that object came from: the source photos, who captured it and when, how it was processed, what rights apply, and where it sits in the world.
+
+That's the gap we care about at TopoStitch. Treat the model file as one representation of a richer record, not as the record itself. When the GLB and USDZ are both generated from the same documented source, you can regenerate them as formats evolve without losing the context that makes them trustworthy.
+
+## Quick checklist
+
+- Publish a **GLB** as the primary file for web and Android.
+- Add a **USDZ** for iPhone and iPad AR, and export it yourself for anything animated or important.
+- Fix **scale, orientation, and origin** before export.
+- Keep a **full-resolution master** and publish lighter delivery copies.
+- Serve the **right MIME types**, and **test on real devices**.
+- Keep both files **linked to their source record** so neither one becomes an orphan.
+
+Questions about publishing a capture project? Email us at [hello@topostitch.dev](mailto:hello@topostitch.dev).
