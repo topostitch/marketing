@@ -1,0 +1,153 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
+import JsonLd from "@/components/json-ld";
+import ArticleEngagement from "@/components/insights/article-engagement";
+import TrackedLink from "@/components/insights/tracked-link";
+import { mdxComponents } from "@/components/blog/mdx-components";
+import { breadcrumbSchema, canonical, founderId, organizationId, pageMetadata } from "@/lib/seo";
+import { formatDate, getAllPosts, getPost, getPublishedPosts } from "@/lib/blog";
+import styles from "@/app/marketing-layout.module.css";
+import blog from "../blog.module.css";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getAllPosts().map((post) => ({ slug: post.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return {};
+  return pageMetadata({
+    title: post.title,
+    description: post.description,
+    path: `/blog/${post.slug}`,
+    article: { published: post.date, modified: post.updated ?? post.date },
+    noindex: post.draft,
+  });
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) notFound();
+
+  const url = canonical(`/blog/${post.slug}`);
+  const isFounder = post.author === "Jacob Galito";
+  const related = getPublishedPosts()
+    .filter((item) => item.slug !== post.slug)
+    .slice(0, 3);
+  const cta = post.cta ?? { label: "Discuss a project", href: "/contact" };
+
+  return (
+    <main id="main-content" className={styles.page}>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "@id": `${url}#article`,
+          headline: post.title,
+          description: post.description,
+          url,
+          mainEntityOfPage: url,
+          datePublished: post.date,
+          dateModified: post.updated ?? post.date,
+          author: isFounder
+            ? { "@id": founderId }
+            : { "@id": organizationId },
+          publisher: { "@id": organizationId },
+          inLanguage: "en-US",
+          ...(post.category ? { articleSection: post.category } : {}),
+          ...(post.tags?.length ? { keywords: post.tags } : {}),
+        }}
+      />
+      <article className={`${styles.editorial} ${styles.article}`}>
+        <ArticleEngagement slug={`blog/${post.slug}`} />
+        <JsonLd
+          data={breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ])}
+        />
+        <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link href="/blog">Blog</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{post.title}</span>
+        </nav>
+        <header className={styles.editorialHeader}>
+          <p className={styles.articleCategory}>
+            {post.category ? `${post.category} · ` : ""}
+            {post.readMinutes} min read
+            {post.draft && (
+              <>
+                {" "}
+                <span className={blog.draftBadge}>Draft · hidden in production</span>
+              </>
+            )}
+          </p>
+          <h1>{post.title}</h1>
+          <p className={styles.articleIntro}>{post.description}</p>
+          <p className={styles.articleByline}>
+            By{" "}
+            {isFounder ? <Link href="/about">{post.author}</Link> : post.author}
+            {" · "}Published <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.updated && (
+              <>
+                {" · "}Updated{" "}
+                <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+              </>
+            )}
+          </p>
+        </header>
+        {post.summary && (
+          <aside className={styles.answerBox} aria-label="Short answer">
+            <strong>In brief</strong>
+            <p>{post.summary}</p>
+          </aside>
+        )}
+        <div className={blog.prose}>
+          <MDXRemote
+            source={post.content}
+            components={mdxComponents}
+            options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+          />
+        </div>
+        <section className={styles.articleCta} aria-labelledby="post-cta-heading">
+          <h2 id="post-cta-heading">Have a product in mind?</h2>
+          <p>
+            Start with one product. Tell us what you have and where the model
+            needs to work, and we&apos;ll scope it from there.
+          </p>
+          <TrackedLink
+            className={styles.button}
+            href={cta.href}
+            eventLabel={`blog:${post.slug}`}
+          >
+            {cta.label}
+          </TrackedLink>
+        </section>
+        {related.length > 0 && (
+          <nav className={styles.relatedArticles} aria-labelledby="related-heading">
+            <h2 id="related-heading">More from the blog</h2>
+            <ul>
+              {related.map((item) => (
+                <li key={item.slug}>
+                  <Link href={`/blog/${item.slug}`}>{item.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </article>
+    </main>
+  );
+}

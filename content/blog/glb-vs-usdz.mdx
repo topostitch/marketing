@@ -1,0 +1,88 @@
+---
+title: "GLB vs USDZ: Which 3D Format Does Your Product Need?"
+description: "GLB powers 3D viewers on the web and AR on Android. USDZ opens AR on iPhone and iPad. Here's when you need each and how to prepare them."
+summary: "Use GLB as your main 3D product file for web viewers, Android AR and most platforms. Add a USDZ for shoppers on iPhone and iPad, because Apple's built-in AR viewer opens USDZ, not GLB."
+date: 2026-12-07
+author: "Jacob Galito"
+category: "Formats"
+tags: ["GLB", "USDZ", "glTF", "AR Quick Look", "3D product models", "model-viewer", "Shopify"]
+cta:
+  label: "Discuss your product"
+  href: "/contact"
+draft: false
+---
+
+If you're adding 3D or "view in your room" AR to a product page, you'll run into two file types almost immediately: **GLB** and **USDZ**. They aren't competing options. Each one reaches a different set of shoppers, and most product pages that offer AR on every phone end up using both.
+
+## What each format is
+
+**GLB** is the single-file, binary version of [glTF 2.0](https://www.khronos.org/gltf/), an open, royalty-free standard from the Khronos Group, the organization behind OpenGL and Vulkan. A GLB packs geometry, materials and textures into one file built for fast loading, which is why it's often called "the JPEG of 3D."
+
+**USDZ** is a packaged version of [OpenUSD](https://openusd.org/), the scene format created by Pixar and adopted by Apple for augmented reality. A USDZ is an uncompressed zip archive containing a USD scene and its texture images. It's the format [AR Quick Look](https://developer.apple.com/augmented-reality/quick-look/), Apple's built-in AR viewer, opens on iPhone, iPad and Apple Vision Pro.
+
+## Side by side
+
+| | GLB | USDZ |
+|---|---|---|
+| Based on | glTF 2.0 (Khronos) | OpenUSD (Pixar) |
+| Packaging | One binary file | Uncompressed zip of USD + images |
+| Best for | Web 3D viewers, desktop, Android AR | AR on iPhone, iPad and Vision Pro |
+| Opens in | Most web viewers, three.js, Google's model-viewer, Blender | AR Quick Look, Safari on iOS, Apple apps |
+| Materials | Metallic-roughness PBR | UsdPreviewSurface PBR |
+| Compression | Draco or meshopt geometry, KTX2 textures (via extensions) | None inside the package |
+| Units | Always meters | Set per file |
+
+## Where shoppers see each one
+
+**In a 3D viewer on your product page,** it's GLB. Web viewers, including Google's open-source [`<model-viewer>`](https://modelviewer.dev/), load it directly on desktop and mobile.
+
+**In AR on Android,** it's GLB again. Google's Scene Viewer and WebXR in Chrome both read it.
+
+**In AR on iPhone and iPad,** it's USDZ. Safari hands AR off to AR Quick Look, which opens `.usdz` (and Apple's `.reality`) files, not glTF.
+
+**On ecommerce platforms,** check each platform's current requirements. Shopify, for example, [lists both GLB and USDZ](https://help.shopify.com/en/manual/products/product-media/product-media-types) as supported 3D model types. Marketplace programs often have their own technical specifications and eligibility rules, so confirm them for your listing before you commission production.
+
+## Do you need to make a USDZ yourself?
+
+Not always. `<model-viewer>` can [generate a USDZ on the fly](https://modelviewer.dev/examples/augmentedreality/) from your GLB when an iPhone shopper taps the AR button. For a simple, static product, that may be enough.
+
+The tradeoff is control. The model-viewer documentation notes that auto-generated USDZ files don't yet support animations, and complex materials such as glass, fabric or brushed metal don't always convert cleanly. If the product's finish is the reason someone buys it, export a USDZ deliberately, check it on a real iPhone, and point to it with the `ios-src` attribute:
+
+```html
+<model-viewer
+  src="/models/table-lamp.glb"
+  ios-src="/models/table-lamp.usdz"
+  alt="Stone table lamp with linen shade"
+  ar
+  camera-controls>
+</model-viewer>
+```
+
+## Preparing a model that works in both
+
+Most "it looks wrong in AR" problems come from a short list of issues that are cheaper to fix once, before export:
+
+1. **Scale and units.** GLB is always in meters. CAD exports often arrive in millimeters, which makes a lamp appear 1,000 times too large in someone's living room. Check real-world dimensions before you export.
+2. **Orientation and origin.** Convert Z-up sources to Y-up, and place the origin at the base of the product so it sits on the floor or table in AR instead of floating or sinking.
+3. **Materials.** Stick to standard PBR maps: base color, metallic-roughness, normal and occlusion. Unusual material setups are the first thing to break when converting to USDZ.
+4. **Texture size.** Textures usually dominate file size. Around 2048 px is a sensible ceiling for most mobile viewing. Use compression extensions on the GLB where your viewer and platform support them.
+5. **Polygon budget.** Scans and CAD exports are often far denser than a phone needs. Reduce the delivery copy and keep the full-detail file as your master.
+6. **Server MIME types.** If you host files yourself, serve GLB as `model/gltf-binary` and USDZ as `model/vnd.usdz+zip`. A wrong USDZ type is a common reason an iPhone downloads the file instead of opening AR.
+7. **Test on real phones.** Open both files on an actual iPhone and Android device before you publish. Scale, lighting and material problems rarely show up in a desktop preview.
+
+## Keep one source, export both
+
+The easiest way to keep a GLB and a USDZ consistent is to export both from the same reviewed master model, with dimensions, materials and file-size targets agreed before production. When a platform's requirements change, or you add a new sales channel, you re-export instead of starting over.
+
+That's how we approach delivery at TopoStitch: we agree on scale, materials, file size and export formats up front, prepare GLB or USDZ as needed, and document the handoff so your team or developer knows exactly what they're integrating. If you're building the viewer yourself, [our page for developers and integrators](/for/developers) covers what we hand over.
+
+## Quick checklist
+
+- Use **GLB** as the main file for web viewers, Android AR and most platforms.
+- Add a **USDZ** for iPhone and iPad AR, and export it yourself when materials or animation matter.
+- Fix **scale, orientation and origin** before export.
+- Keep a **full-detail master** and publish lighter delivery copies.
+- Confirm each **platform's current requirements** before production.
+- Serve the **right MIME types** and **test on real devices**.
+
+Questions about a specific product or platform? [Get in touch](/contact) or email [info@topostitch.dev](mailto:info@topostitch.dev).

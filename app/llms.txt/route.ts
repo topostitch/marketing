@@ -1,5 +1,6 @@
 import { segmentPages, servicesFaqs } from "@/lib/segment-pages";
 import { canonical } from "@/lib/seo";
+import { getPublishedPosts } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
@@ -31,6 +32,10 @@ export function GET() {
     `- [About TopoStitch and founder Jacob Galito](${canonical("/about")}): Background, U.S. Navy service and prior 3D, AR and spatial computing work`,
     `- [Contact](${canonical("/contact")}): Project inquiries; email info@topostitch.dev`,
     `- [Privacy](${canonical("/privacy")})`,
+    `- [Blog](${canonical("/blog")}): Articles on 3D product models, GLB and USDZ, and AR`,
+    ...getPublishedPosts().map(
+      (post) => `  - [${post.title}](${canonical(`/blog/${post.slug}`)}): ${post.description}`,
+    ),
     "",
     "## Frequently asked questions",
     ...servicesFaqs.flatMap(({ question, answer }) => [`### ${question}`, answer, ""]),
