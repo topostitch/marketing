@@ -117,3 +117,8 @@
   font-size: 0.8rem;
   font-weight: 650;
 }
+
+/* Blog posts get a slightly wider column than other editorial pages. */
+article.postColumn {
+  width: min(46rem, var(--measure));
+}
