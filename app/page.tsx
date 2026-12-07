@@ -12,6 +12,13 @@ export const metadata = pageMetadata({
   path: "/",
 });
 
+const linkLabels: Record<string, string> = {
+  brands: "3D models for online stores",
+  agencies: "Outsourcing for agencies",
+  manufacturers: "CAD to web-ready 3D",
+  developers: "GLB and USDZ for your viewer",
+};
+
 export default function HomePage() {
   return (
     <main id="main-content" className={`${styles.page} ${contentMotionRoot}`}>
@@ -49,7 +56,7 @@ export default function HomePage() {
         <div className={styles.sectionIntro}>
           <h2 {...reveal("heading")} id="what-we-do">Start with what you have</h2>
           <p {...reveal("copy", 65)}>Have a product sample, photos, or an existing 3D file? We’ll help you figure out what’s usable and what else you’ll need for the places you want to show it.</p>
-          <Link {...reveal("action", 120)} className={`${styles.button} ${styles.buttonSecondary}`} href="/services#production">Learn more about production</Link>
+          <Link {...reveal("action", 120)} className={`${styles.button} ${styles.buttonSecondary}`} href="/services#production">See production services</Link>
         </div>
       </section>
       <section className={styles.section} aria-labelledby="who-we-help">
@@ -59,7 +66,7 @@ export default function HomePage() {
             <article {...reveal("card", 45 + index * 35)} key={id} className={styles.card}>
               <h3>{title}</h3>
               <p>{summary}</p>
-              <Link className={`${styles.button} ${styles.buttonSecondary}`} href={`/services#${id}`} aria-label={`Learn more about services for ${title.toLowerCase()}`}>Learn more</Link>
+              <Link className={`${styles.button} ${styles.buttonSecondary}`} href={`/for/${id}`}>{linkLabels[id]}</Link>
             </article>
           ))}
         </div>

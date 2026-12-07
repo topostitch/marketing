@@ -2,7 +2,10 @@
 
 import type { CaptureResult } from "posthog-js";
 
-const allowedPages = new Set(["/", "/services", "/about", "/contact", "/privacy"]);
+const allowedPages = new Set([
+  "/", "/services", "/about", "/contact", "/privacy",
+  "/for/brands", "/for/agencies", "/for/manufacturers", "/for/developers",
+]);
 const campaignKeys = ["utm_source", "utm_medium", "utm_campaign"] as const;
 type EventName = "$pageview" | "project_inquiry_submitted" | "updates_signup_submitted";
 const events = new Set<EventName>(["$pageview", "project_inquiry_submitted", "updates_signup_submitted"]);

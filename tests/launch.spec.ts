@@ -16,7 +16,7 @@ for (const width of [390, 768, 1440]) {
     await expect(cta).toHaveAttribute("href", "/contact?category=manufacturers");
     await cta.click();
     await expect(page.getByLabel("Inquiry category")).toHaveValue("manufacturers");
-    for (const route of ["/", "/services", "/about", "/contact", "/privacy"]) {
+    for (const route of ["/", "/services", "/for/brands", "/for/agencies", "/for/manufacturers", "/for/developers", "/about", "/contact", "/privacy"]) {
       // WebKit can report a valid revalidation as 304 after client navigation.
       expect([200, 304]).toContain((await page.goto(route))?.status());
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
@@ -137,7 +137,7 @@ for (const width of [390, 1440]) {
     const heading = page.getByRole("heading", { name: headingName });
     const section = page.getByRole("region", { name: headingName });
     const copy = section.locator('[data-content-reveal="copy"]');
-    const action = section.getByRole("link", { name: "Learn more about production" });
+    const action = section.getByRole("link", { name: "See production services" });
     await expect(heading).toHaveAttribute("data-reveal-state", "pending");
     await expect(copy).toHaveAttribute("data-reveal-state", "pending");
     await expect(heading).toHaveCSS("opacity", "0");
@@ -238,7 +238,7 @@ test("CTA buttons have no underline and inline email links keep it", async ({ pa
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const main = page.getByRole("main");
-  for (const label of ["Discuss a project", "Explore services", "Meet the founder", "Learn more about production"]) {
+  for (const label of ["Discuss a project", "Explore services", "Meet the founder", "See production services"]) {
     const ctas = main.getByRole("link", { name: label, exact: true });
     for (const cta of await ctas.all()) {
       await expect(cta).toHaveCSS("text-decoration-line", "none");
@@ -301,7 +301,24 @@ test("contact labels stay legible on the light form in system dark mode", async 
   }
 });
 
-test("Home Learn more reveals and highlights the selected Services row", async ({ page }) => {
+test("Home audience links open the matching team page", async ({ page }) => {
+  await page.goto("/");
+  for (const [name, path, heading] of [
+    ["3D models for online stores", "/for/brands", "3D product models for your online store"],
+    ["Outsourcing for agencies", "/for/agencies", "Outsourced 3D production for agencies"],
+    ["CAD to web-ready 3D", "/for/manufacturers", "Web-ready 3D models from your CAD files and products"],
+    ["GLB and USDZ for your viewer", "/for/developers", "3D models prepared for your viewer and file size limits"],
+  ]) {
+    await page.goto("/");
+    await page.getByRole("link", { name, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+    const cta = page.getByRole("main").getByRole("link", { name: "Discuss a project" }).first();
+    await expect(cta).toHaveAttribute("href", `/contact?category=${path.split("/").pop()}`);
+  }
+});
+
+test("a Services team deep link reveals and highlights the selected row", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 390, height: 760 });
   await page.addInitScript(() => {
@@ -312,9 +329,7 @@ test("Home Learn more reveals and highlights the selected Services row", async (
       }
     });
   });
-  await page.goto("/");
-  await page.getByRole("link", { name: "Learn more about services for agencies and 3d providers" }).click();
-  await expect(page).toHaveURL(/\/services#agencies$/);
+  await page.goto("/services#agencies");
   const target = page.getByRole("article", { name: "Agencies and 3D providers" });
   await expect(target).toBeInViewport({ ratio: 0.65 });
   await expect(target).toHaveAttribute("data-audience-current", "");
@@ -347,9 +362,7 @@ test("Services by team uses one left-aligned CTA on mobile and desktop", async (
   const links = teams.getByRole("link");
   await expect(links).toHaveCount(1);
   await expect(links.first()).toHaveAttribute("href", "/contact");
-  await page.goto("/");
-  await page.getByRole("link", { name: "Learn more about services for brands and ecommerce sellers" }).click();
-  await expect(page).toHaveURL(/\/services#brands$/);
+  await page.goto("/services#brands");
   await expect(links).toHaveCount(1);
   await expect(links.first()).toHaveAttribute("href", "/contact?category=brands");
   for (const [width, height] of [[320, 640], [390, 844], [620, 900], [768, 1024], [820, 1180], [850, 900], [851, 900], [1024, 768], [1180, 820], [1440, 900]]) {
@@ -387,7 +400,7 @@ test("Contact uses staggered reveals and keeps reduced-motion fields usable", as
   await expect(page.getByLabel("Name", { exact: true })).toHaveValue("QA Visitor");
 });
 
-test("Home audience links reveal the visible Services heading, other rows and shared CTA", async ({ page }) => {
+test("Services team deep links reveal the visible Services heading, other rows and shared CTA", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1024 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.addInitScript(() => {
@@ -397,9 +410,7 @@ test("Home audience links reveal the visible Services heading, other rows and sh
       }
     });
   });
-  await page.goto("/");
-  await page.getByRole("link", { name: "Learn more about services for manufacturers and enterprise" }).click();
-  await expect(page).toHaveURL(/\/services#manufacturers$/);
+  await page.goto("/services#manufacturers");
   const teams = page.getByRole("region", { name: "How we can help your team" });
   const selected = teams.getByRole("article", { name: "Manufacturers and enterprise" });
   await expect(selected).toHaveAttribute("data-audience-current", "");
