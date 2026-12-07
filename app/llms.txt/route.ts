@@ -1,38 +1,39 @@
-import { guides } from "@/content/learn";
-import { insightArticles } from "@/content/insights";
+import { segmentPages, servicesFaqs } from "@/lib/segment-pages";
 import { canonical } from "@/lib/seo";
+
 export const dynamic = "force-static";
+
+// Plain-text summary for AI assistants and answer engines. Keep it in sync with
+// the visible site: no prices, turnaround promises or capabilities not on offer.
 export function GET() {
   const lines = [
     "# TopoStitch",
     "",
-    "> Supported 3D production services for ecommerce, augmented reality and interactive experiences.",
+    "> TopoStitch (TopoStitch LLC) is a 3D production studio in Richmond, Virginia, USA. It creates interactive, AR-ready 3D product models and prepares existing models and CAD exports for the web, delivered as GLB and USDZ, for ecommerce brands, agencies, manufacturers and developers.",
     "",
-    "Physical-product digitization and ecommerce preparation are service offerings. Eligibility and fulfillment terms apply. Preview payments are sandbox-only. Customer-provided captures are inquiry-only. Future CLI, automation, API and deployment capabilities are not currently purchasable software.",
+    "Not to be confused with topoStitch, an image-stitching software product for microscopy by Image Metrology. TopoStitch at topostitch.dev is an independent, disabled veteran-owned, minority-owned, Asian American-owned and LGBTQ+-owned company founded by Jacob Galito.",
     "",
-    "## Company and services",
-    ...[
-      ["/about", "About TopoStitch and founder Jacob Galito"],
-      ["/services", "Capture methods and production services"],
-      ["/compare", "Deliverables and approved starting prices"],
-      ["/partnerships", "Agency and developer partnerships"],
-      ["/developers", "Future capabilities and their availability states"],
-      ["/privacy", "Privacy and consent"],
-    ].map(([path, label]) => `- [${label}](${canonical(path)})`),
+    "## Services",
+    "- Create a model: interactive 3D product models from a product sample, photos or video.",
+    "- Prepare an asset for delivery: review and prepare existing 3D models or CAD exports for a storefront, catalog, viewer or AR.",
+    "- Specialized 3D production: complex materials, shapes or parts that shoppers need to see.",
+    "- Capture planning: help planning photography or scanning and defining file requirements.",
+    "- Common formats: GLB (web 3D viewers, Android AR) and USDZ (Apple AR Quick Look).",
+    "- Projects are scoped individually, starting with one product. No public price list.",
     "",
-    "## Learn: practical production guidance",
-    ...guides.map(
-      (g) =>
-        `- [${g.title}](${canonical(`/learn/${g.slug}`)}): ${g.description}`,
+    "## Pages by audience",
+    ...segmentPages.map(
+      (page) => `- [${page.metaTitle}](${canonical(`/for/${page.id}`)}): ${page.metaDescription}`,
     ),
     "",
-    "## Insights: business and industry",
-    ...insightArticles.map(
-      (a) =>
-        `- [${a.title}](${canonical(`/insights/${a.slug}`)}): ${a.description}`,
-    ),
+    "## Company",
+    `- [Services](${canonical("/services")}): Overview of all 3D production services`,
+    `- [About TopoStitch and founder Jacob Galito](${canonical("/about")}): Background, U.S. Navy service and prior 3D, AR and spatial computing work`,
+    `- [Contact](${canonical("/contact")}): Project inquiries; email info@topostitch.dev`,
+    `- [Privacy](${canonical("/privacy")})`,
     "",
-    "Official platform and case-study sources are linked from the relevant articles. Retailer examples are not TopoStitch partnerships or endorsements. This index is a navigation aid; linked pages contain the current scope and limitations.",
+    "## Frequently asked questions",
+    ...servicesFaqs.flatMap(({ question, answer }) => [`### ${question}`, answer, ""]),
   ];
   return new Response(lines.join("\n"), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },

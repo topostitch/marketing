@@ -53,7 +53,7 @@ export function pageMetadata({
           url: canonical("/og-image.png"),
           width: 1200,
           height: 630,
-          alt: "TopoStitch — 3D production services",
+          alt: "TopoStitch — interactive 3D product models for ecommerce",
         },
       ],
     },
@@ -88,12 +88,31 @@ export const siteSchema = {
       "@type": "Organization",
       "@id": organizationId,
       name: "TopoStitch",
+      alternateName: ["TopoStitch 3D", "TopoStitch LLC"],
       legalName: "TopoStitch LLC",
       url: siteUrl,
-      logo: canonical("/brand/topostitch-mark-dark.svg"),
+      logo: canonical("/apple-icon.png"),
+      image: canonical("/og-image.png"),
       description:
-        "Supported 3D production services for ecommerce, augmented reality and interactive experiences.",
+        "TopoStitch is a 3D production studio in Richmond, Virginia that creates interactive, AR-ready 3D product models (GLB and USDZ) for ecommerce brands, agencies, manufacturers and developers.",
       email: "info@topostitch.dev",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Richmond",
+        addressRegion: "VA",
+        addressCountry: "US",
+      },
+      areaServed: { "@type": "Country", name: "United States" },
+      knowsAbout: [
+        "3D product modeling",
+        "Photogrammetry",
+        "CAD to GLB conversion",
+        "USDZ and AR Quick Look",
+        "3D models for Shopify",
+        "3D models for Amazon",
+        "Augmented reality for ecommerce",
+      ],
+      sameAs: ["https://github.com/topostitch"],
       founder: { "@id": founderId },
       contactPoint: {
         "@type": "ContactPoint",
@@ -111,3 +130,41 @@ export const siteSchema = {
     },
   ],
 };
+
+export function faqSchema(items: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+}
+export function serviceSchema({
+  name,
+  serviceType,
+  description,
+  audienceType,
+  path,
+}: {
+  name: string;
+  serviceType: string;
+  description: string;
+  audienceType: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${canonical(path)}#service`,
+    name,
+    serviceType,
+    description,
+    url: canonical(path),
+    provider: { "@id": organizationId },
+    areaServed: { "@type": "Country", name: "United States" },
+    audience: { "@type": "BusinessAudience", audienceType },
+  };
+}

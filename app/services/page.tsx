@@ -3,12 +3,14 @@ import { contentMotionRoot, reveal } from "@/components/motion/reveal-props";
 import Link from "next/link";
 import ServicesContactLink from "@/components/services-contact-link";
 import { audiences } from "@/lib/contact-options";
-import { pageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/json-ld";
+import { servicesFaqs } from "@/lib/segment-pages";
+import { faqSchema, pageMetadata } from "@/lib/seo";
 import styles from "../marketing-layout.module.css";
 
 export const metadata = pageMetadata({
-  title: "3D Production and Workflow Services",
-  description: "Create product models, prepare existing assets for the web, or get help with your 3D production workflow.",
+  title: "3D Product Modeling, CAD to GLB and USDZ Services",
+  description: "3D product modeling for ecommerce, CAD to GLB and USDZ preparation, and specialized 3D production for brands, agencies, manufacturers and developers.",
   path: "/services",
 });
 
@@ -24,15 +26,18 @@ export default function ServicesPage() {
         <div className={styles.sectionIntro}><h2 {...reveal("heading")} id="production-heading">Choose the help you need</h2></div>
         <div className={styles.grid}>
           <article {...reveal("card", 45)} className={styles.card}>
-            <h3>Form · Create a model</h3>
+            <p className={styles.salesLabel}>FORM</p>
+            <h3>Create a model</h3>
             <p>Help shoppers see the shape and details that still photos can miss. We can work from a suitable sample or review your photos and video first.</p>
           </article>
           <article {...reveal("card", 85)} className={styles.card}>
-            <h3>Format · Prepare an asset for delivery</h3>
+            <p className={styles.salesLabel}>FORMAT</p>
+            <h3>Prepare an asset for delivery</h3>
             <p>Use the work you already have. We review your model or CAD export and prepare it for the storefront, catalog, or viewer where it needs to work.</p>
           </article>
           <article {...reveal("card", 125)} className={styles.card}>
-            <h3>Assembly · Specialized 3D production</h3>
+            <p className={styles.salesLabel}>ASSEMBLY</p>
+            <h3>Specialized 3D production</h3>
             <p>Know what it will take before committing to production. We’ll discuss how to represent complex materials, shapes, or parts shoppers need to see.</p>
           </article>
         </div>
@@ -61,6 +66,18 @@ export default function ServicesPage() {
         </div>
         <div {...reveal("action", 80)} className={styles.audienceAction}>
           <ServicesContactLink className={styles.button} />
+        </div>
+      </section>
+      <section className={styles.section} id="questions" aria-labelledby="services-questions">
+        <JsonLd data={faqSchema(servicesFaqs)} />
+        <div className={styles.sectionIntro}><h2 {...reveal("heading")} id="services-questions">Common questions</h2></div>
+        <div {...reveal("copy", 60)} className={styles.faqList}>
+          {servicesFaqs.map(({ question, answer }) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
         </div>
       </section>
       <ContentMotion />

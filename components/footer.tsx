@@ -21,6 +21,12 @@ export default function Footer() {
             </Link>
             <p>TopoStitch LLC · Richmond, Virginia</p>
           </div>
+          <nav aria-label="Services by team">
+            <Link href="/for/brands">For brands</Link>
+            <Link href="/for/agencies">For agencies</Link>
+            <Link href="/for/manufacturers">For manufacturers</Link>
+            <Link href="/for/developers">For developers</Link>
+          </nav>
           <nav aria-label="Footer navigation">
             <Link href="/services">Services</Link>
             <Link href="/about">About</Link>

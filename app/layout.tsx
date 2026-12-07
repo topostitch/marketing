@@ -7,9 +7,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "3D Production Services",
+    title: "3D Product Models for Ecommerce",
     description:
-      "Create, optimize and deploy 3D product assets for ecommerce, augmented reality and interactive experiences.",
+      "Interactive, AR-ready 3D product models (GLB and USDZ) for ecommerce brands, agencies, manufacturers and developers.",
     path: "/",
   }),
   metadataBase: new URL(siteUrl),

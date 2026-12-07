@@ -5,5 +5,5 @@ export function proxy() {
 }
 
 export const config = {
-  matcher: ["/api/cart/:path*", "/api/stripe/:path*", "/api/order/:path*", "/api/interests", "/llms.txt"],
+  matcher: ["/api/cart/:path*", "/api/stripe/:path*", "/api/order/:path*", "/api/interests"],
 };
