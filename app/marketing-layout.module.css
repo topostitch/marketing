@@ -1129,7 +1129,13 @@
   scroll-margin-block-start: 1.5rem;
 }
 
-.audienceRow > p {
+.audienceCopy {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.audienceCopy > p {
   color: var(--muted);
   max-width: 56ch;
 }

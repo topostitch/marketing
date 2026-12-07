@@ -14,6 +14,13 @@ export const metadata = pageMetadata({
   path: "/services",
 });
 
+const teamLinkLabels: Record<string, string> = {
+  brands: "See services for brands",
+  agencies: "See services for agencies",
+  manufacturers: "See services for manufacturers",
+  developers: "See services for developers",
+};
+
 export default function ServicesPage() {
   return (
     <main id="main-content" className={`${styles.page} ${contentMotionRoot}`}>
@@ -60,7 +67,10 @@ export default function ServicesPage() {
               tabIndex={-1}
             >
               <h3 id={`${id}-title`} data-audience-part="title">{title}</h3>
-              <p data-audience-part="copy">{details}</p>
+              <div className={styles.audienceCopy} data-audience-part="copy">
+                <p>{details}</p>
+                <Link className={`${styles.button} ${styles.buttonSecondary}`} href={`/for/${id}`}>{teamLinkLabels[id]}</Link>
+              </div>
             </article>
           ))}
         </div>
