@@ -69,3 +69,26 @@ test("Global Privacy Control suppresses analytics", async ({ page }) => {
   expect(events).toHaveLength(0);
   expect(requests).toHaveLength(0);
 });
+
+test("privacy opt-out persists and suppresses pageviews and form analytics without blocking forms", async ({ page }) => {
+  const { events, requests } = await observe(page);
+  await page.route("**/api/updates-signup", (route) => route.fulfill({ status: 200, json: { saved: true } }));
+  await page.goto("/privacy");
+  await expect.poll(() => events.length).toBe(1);
+  await page.getByRole("button", { name: "Opt out of analytics on this browser" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Analytics are off in this browser" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Remove analytics opt-out" })).toBeVisible();
+  await page.goto("/");
+  const signup = page.getByRole("form", { name: "Get TopoStitch updates" });
+  await signup.getByRole("textbox", { name: "Email address" }).fill("do-not-send@example.com");
+  const sent = page.waitForResponse("**/api/updates-signup");
+  await signup.getByRole("button", { name: "Sign up" }).click();
+  expect((await sent).ok()).toBeTruthy();
+  expect(requests).toHaveLength(1);
+  await page.goto("/privacy");
+  await page.getByRole("button", { name: "Remove analytics opt-out" }).click();
+  await page.goto("/services");
+  await expect.poll(() => events.length).toBe(2);
+  expect(events[1].properties.$pathname).toBe("/services");
+});

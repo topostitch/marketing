@@ -1,3 +1,4 @@
+import { AnalyticsPrivacyControl } from "@/components/analytics-privacy-control";
 import { pageMetadata } from "@/lib/seo";
 import styles from "../marketing-layout.module.css";
 
@@ -29,6 +30,7 @@ export default function PrivacyPage() {
         <section>
           <h2>Website analytics</h2>
           <p>We use PostHog to count page visits, understand where visits come from, and count completed inquiries and email signups. We do not send form contents to PostHog, use tracking cookies for analytics, or record browsing sessions. The site honors Global Privacy Control and Do Not Track browser signals for analytics.</p>
+          <AnalyticsPrivacyControl />
         </section>
         <section>
           <h2>Questions and requests</h2>

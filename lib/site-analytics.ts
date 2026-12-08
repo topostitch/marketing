@@ -1,6 +1,7 @@
 "use client";
 
 import type { CaptureResult } from "posthog-js";
+import { analyticsPrivacyRequested } from "./analytics-privacy";
 
 const allowedPages = new Set([
   "/", "/services", "/about", "/contact", "/privacy",
@@ -12,11 +13,6 @@ const events = new Set<EventName>(["$pageview", "project_inquiry_submitted", "up
 let client: Promise<typeof import("posthog-js/no-external").default> | undefined;
 let lastPage: string | undefined;
 let attribution: Record<string, string> | undefined;
-
-function privacyRequested() {
-  return navigator.doNotTrack === "1" ||
-    (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
-}
 
 function getAttribution() {
   if (attribution) return attribution;
@@ -41,7 +37,7 @@ function getAttribution() {
 }
 
 function finalEvent(event: CaptureResult | null) {
-  if (!event || privacyRequested() || !events.has(event.event as EventName)) return null;
+  if (!event || analyticsPrivacyRequested() || !events.has(event.event as EventName)) return null;
   const input = event.properties;
   const keep = ["token", "distinct_id", "$lib", "$lib_version", "$session_id", "$window_id", "$current_url", "$pathname", "$host", "$referrer", "$referring_domain", ...campaignKeys];
   return {
@@ -61,7 +57,7 @@ export function captureSiteEvent(event: EventName, pathname?: string) {
   pathname ??= window.location.pathname;
   const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
   const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
-  if (!key || !host || !allowedPages.has(pathname) || privacyRequested()) return;
+  if (!key || !host || !allowedPages.has(pathname) || analyticsPrivacyRequested()) return;
   if (event === "$pageview") {
     if (lastPage === pathname) return;
     lastPage = pathname;

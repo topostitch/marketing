@@ -1,5 +1,7 @@
 "use client";
 
+import { analyticsPrivacyRequested } from "./analytics-privacy";
+
 let anonymousId: string | undefined;
 let sessionId: string | undefined;
 
@@ -24,13 +26,7 @@ export function capturePostHogEvent(
   properties: Record<string, string | number | boolean> = {},
 ) {
   if (typeof window === "undefined") return;
-  if (
-    typeof navigator !== "undefined" &&
-    (navigator.doNotTrack === "1" ||
-      (navigator as Navigator & { globalPrivacyControl?: boolean })
-        .globalPrivacyControl)
-  )
-    return;
+  if (analyticsPrivacyRequested()) return;
   const apiKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
   if (!apiKey) return;
 

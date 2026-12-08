@@ -7,19 +7,37 @@ const root = path.resolve(__dirname, '..');
 const calls = [];
 const exportsObject = {};
 const env = { NEXT_PUBLIC_POSTHOG_KEY: 'phc_test_project', NEXT_PUBLIC_POSTHOG_HOST: 'https://eu.i.posthog.com' };
-const code = ts.transpileModule(fs.readFileSync(path.join(root, 'lib/posthog-events.ts'), 'utf8'), {
+const compile = (filename) => ts.transpileModule(fs.readFileSync(path.join(root, filename), 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
-vm.runInNewContext(code, {
-  exports: exportsObject,
+const privacy = {};
+const storage = new Map();
+const globals = {
   process: { env },
-  window: { location: { pathname: '/insights/article', search: '?email=private@example.com' } },
+  navigator: {},
+  window: {
+    location: { pathname: '/insights/article', search: '?email=private@example.com' },
+    localStorage: { getItem: (key) => storage.get(key), setItem: (key, value) => storage.set(key, value), removeItem: (key) => storage.delete(key) },
+  },
   crypto: require('node:crypto').webcrypto,
   URL,
   fetch: async (url, options) => { calls.push({ url, ...options }); return { ok: true }; },
+};
+vm.runInNewContext(compile('lib/analytics-privacy.ts'), { ...globals, exports: privacy }, { filename: 'lib/analytics-privacy.ts' });
+vm.runInNewContext(compile('lib/posthog-events.ts'), {
+  ...globals, exports: exportsObject, require: (id) => {
+    assert.equal(id, './analytics-privacy');
+    return privacy;
+  },
 }, { filename: 'lib/posthog-events.ts' });
 const { capturePostHogEvent } = exportsObject;
 (async () => {
+  assert.equal(privacy.setAnalyticsOptOut(true), true);
+  capturePostHogEvent('insight_article_viewed', { article_slug: 'article' });
+  assert.equal(calls.length, 0);
+  assert.equal(storage.get('topostitch.analytics.opt-out'), '1');
+  assert.equal(privacy.setAnalyticsOptOut(false), true);
+  assert.equal(storage.has('topostitch.analytics.opt-out'), false);
   capturePostHogEvent('insight_article_viewed', { article_slug: 'article' });
   await Promise.resolve();
   assert.equal(calls.length, 1);
