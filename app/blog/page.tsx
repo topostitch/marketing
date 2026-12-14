@@ -58,11 +58,13 @@ export default function BlogIndex() {
                     </>
                   )}
                 </p>
-                <h3>
-                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                </h3>
+                <h3>{post.title}</h3>
                 <p>{post.description}</p>
-                <Link href={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}>
+                <Link
+                  className={`${styles.button} ${styles.buttonSecondary}`}
+                  href={`/blog/${post.slug}`}
+                  aria-label={`Read post: ${post.title}`}
+                >
                   Read post
                 </Link>
               </article>
