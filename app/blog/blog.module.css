@@ -117,3 +117,35 @@
   font-size: 0.8rem;
   font-weight: 650;
 }
+
+article nav.relatedReading {
+  display: block;
+  margin-block-start: clamp(2rem, 5vw, 3.5rem);
+  border-block-start: 1px solid var(--line);
+  padding-block: 1.5rem;
+}
+.relatedReading h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+.relatedReading ul {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+nav.relatedReading li a {
+  display: flex;
+  min-block-size: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-block-end: 1px solid var(--line);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+.relatedReading a:hover span:first-child,
+.relatedReading a:focus-visible span:first-child {
+  text-decoration: underline;
+}
