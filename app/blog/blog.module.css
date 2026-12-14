@@ -132,7 +132,7 @@ article nav.relatedReading {
   padding: 0;
   list-style: none;
 }
-nav.relatedReading li a {
+nav.relatedReading li a[href] {
   display: flex;
   min-block-size: 3rem;
   align-items: center;
@@ -145,7 +145,7 @@ nav.relatedReading li a {
   text-decoration: none;
   text-underline-offset: 0.2em;
 }
-.relatedReading a:hover span:first-child,
-.relatedReading a:focus-visible span:first-child {
+.relatedReading a span:first-child {
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
