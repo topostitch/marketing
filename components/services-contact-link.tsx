@@ -26,5 +26,5 @@ function defaultHref() {
 
 export default function ServicesContactLink({ className }: { className: string }) {
   const href = useSyncExternalStore(subscribe, contactHref, defaultHref);
-  return <Link className={className} href={href}>Discuss your project</Link>;
+  return <Link className={className} href={href}>Discuss a project</Link>;
 }
