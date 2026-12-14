@@ -136,12 +136,15 @@ export default async function BlogPostPage({ params }: Props) {
           </TrackedLink>
         </section>
         {related.length > 0 && (
-          <nav className={styles.relatedArticles} aria-labelledby="related-heading">
+          <nav className={blog.relatedReading} aria-labelledby="related-heading">
             <h2 id="related-heading">More from the blog</h2>
             <ul>
               {related.map((item) => (
                 <li key={item.slug}>
-                  <Link href={`/blog/${item.slug}`}>{item.title}</Link>
+                  <Link href={`/blog/${item.slug}`}>
+                    <span>{item.title}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
                 </li>
               ))}
             </ul>
