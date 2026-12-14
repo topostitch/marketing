@@ -74,7 +74,8 @@ export default function ServicesPage() {
             </article>
           ))}
         </div>
-        <div {...reveal("action", 80)} className={styles.audienceAction}>
+        <div {...reveal("action", 80)} className={`${styles.audienceAction} flex-col items-start gap-3`}>
+          <p>Don’t see your industry here? Tell us what you’re working on.</p>
           <ServicesContactLink className={styles.button} />
         </div>
       </section>
