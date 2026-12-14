@@ -1,4 +1,7 @@
 /* Long-form Markdown styles for /blog posts. Uses the site's design tokens. */
+article.articleLayout {
+  width: min(46rem, var(--measure));
+}
 .prose {
   display: grid;
   gap: 1rem;
