@@ -149,3 +149,8 @@ nav.relatedReading li a[href] {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+article.postCard {
+  grid-template-rows: auto auto 1fr auto;
+  align-content: stretch;
+}
