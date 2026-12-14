@@ -67,7 +67,7 @@ export default async function BlogPostPage({ params }: Props) {
           ...(post.tags?.length ? { keywords: post.tags } : {}),
         }}
       />
-      <article className={`${styles.editorial} ${styles.article}`}>
+      <article className={`${styles.editorial} ${styles.article} ${blog.postColumn}`}>
         <ArticleEngagement slug={`blog/${post.slug}`} />
         <JsonLd
           data={breadcrumbSchema([
