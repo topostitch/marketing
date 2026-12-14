@@ -47,7 +47,7 @@ export default function BlogIndex() {
         ) : (
           <div className={`${styles.grid} ${styles.two}`}>
             {posts.map((post) => (
-              <article className={styles.card} key={post.slug}>
+              <article className={`${styles.card} ${blog.postCard}`} key={post.slug}>
                 <p className={styles.articleCategory}>
                   {post.category ? `${post.category} · ` : ""}
                   {formatDate(post.date)} · {post.readMinutes} min read
