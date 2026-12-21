@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
@@ -31,15 +32,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     article: post.draft ? undefined : { published: post.date, modified: post.updated ?? post.date },
     noindex: post.draft,
   });
-  if (!post.image) return metadata;
-  const url = post.draft && process.env.VERCEL_URL
-    ? new URL(post.image.path, `https://${process.env.VERCEL_URL}`).href
-    : canonical(post.image.path);
-  const images = [{ url, alt: post.image.alt, width: post.image.width, height: post.image.height }];
+  const share = post.images?.og ?? post.image ?? post.images?.hero;
+  if (!share) return metadata;
+  const url = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
+    ? new URL(share.path, `https://${process.env.VERCEL_URL}`).href
+    : canonical(share.path);
+  const images = [{ url, alt: share.alt, width: share.width, height: share.height }];
   return {
     ...metadata,
     openGraph: { ...metadata.openGraph, images },
-    twitter: { ...metadata.twitter, images: [url] },
+    twitter: { ...metadata.twitter, images },
   };
 }
 
@@ -50,6 +52,10 @@ export default async function BlogPostPage({ params }: Props) {
 
   const url = canonical(`/blog/${post.slug}`);
   const isFounder = post.author === "Jacob Galito";
+  const hero = post.images?.hero;
+  const schemaImages = [...new Set([post.images?.og, hero, post.image]
+    .filter((asset) => asset !== undefined)
+    .map((asset) => canonical(asset.path)))];
   const related = getPublishedPosts()
     .filter((item) => item.slug !== post.slug)
     .slice(0, 3);
@@ -73,7 +79,7 @@ export default async function BlogPostPage({ params }: Props) {
             : { "@id": organizationId },
           publisher: { "@id": organizationId },
           inLanguage: "en-US",
-          ...(post.image ? { image: [canonical(post.image.path)] } : {}),
+          ...(schemaImages.length ? { image: schemaImages } : {}),
           ...(post.category ? { articleSection: post.category } : {}),
           ...(post.tags?.length ? { keywords: post.tags } : {}),
         }}
@@ -119,6 +125,17 @@ export default async function BlogPostPage({ params }: Props) {
             )}
           </p>
         </header>
+        {hero && (
+          <div className={blog.articleHero}>
+            <Image
+              src={hero.path}
+              alt={hero.alt}
+              width={hero.width}
+              height={hero.height}
+              sizes="(max-width: 48rem) calc(100vw - 2rem), 46rem"
+            />
+          </div>
+        )}
         {post.summary && (
           <aside className={styles.answerBox} aria-label="Short answer">
             <strong>In brief</strong>

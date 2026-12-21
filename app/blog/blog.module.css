@@ -184,3 +184,22 @@ article.postCard {
   font-size: .9rem;
   margin: .5rem 0 0;
 }
+
+/* Editorial images use their own crop; body figures remain independent. */
+.articleHero {
+  margin-block: clamp(1rem, 3vw, 1.75rem) .25rem;
+}
+.articleHero img,
+.cardImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .5rem;
+}
+.cardImage {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+article.postCard:has(.cardImage) {
+  grid-template-rows: auto auto auto 1fr auto;
+}

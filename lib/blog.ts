@@ -4,6 +4,8 @@ import matter from "gray-matter";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 
+export type BlogImage = { path: string; alt: string; width: number; height: number };
+
 export type PostFrontmatter = {
   title: string;
   description: string;
@@ -21,7 +23,9 @@ export type PostFrontmatter = {
   seoTitle?: string;
   ctaHeading?: string;
   ctaCopy?: string;
-  image?: { path: string; alt: string; width: number; height: number };
+  images?: { hero?: BlogImage; card?: BlogImage; og?: BlogImage };
+  /** Legacy share image, retained for posts written before variants. */
+  image?: BlogImage;
   draft?: boolean;
 };
 

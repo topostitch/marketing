@@ -1,6 +1,7 @@
 import Breadcrumbs from "@/components/breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import styles from "@/app/marketing-layout.module.css";
 import blog from "./blog.module.css";
@@ -46,29 +47,42 @@ export default function BlogIndex() {
           <p>The first posts are on the way.</p>
         ) : (
           <div className={`${styles.grid} ${styles.two}`}>
-            {posts.map((post) => (
-              <article className={`${styles.card} ${blog.postCard}`} key={post.slug}>
-                <p className={styles.articleCategory}>
-                  {post.category ? `${post.category} · ` : ""}
-                  {formatDate(post.date)} · {post.readMinutes} min read
-                  {post.draft && (
-                    <>
-                      {" "}
-                      <span className={blog.draftBadge}>Draft</span>
-                    </>
+            {posts.map((post) => {
+              const thumbnail = post.images?.card ?? post.images?.hero;
+              return (
+                <article className={`${styles.card} ${blog.postCard}`} key={post.slug}>
+                  {thumbnail && (
+                    <Image
+                      className={blog.cardImage}
+                      src={thumbnail.path}
+                      alt={thumbnail.alt}
+                      width={thumbnail.width}
+                      height={thumbnail.height}
+                      sizes="(max-width: 48rem) calc(100vw - 4rem), 36rem"
+                    />
                   )}
-                </p>
-                <h3>{post.title}</h3>
-                <p>{post.description}</p>
-                <Link
-                  className={`${styles.button} ${styles.buttonSecondary}`}
-                  href={`/blog/${post.slug}`}
-                  aria-label={`Read post: ${post.title}`}
-                >
-                  Read post
-                </Link>
-              </article>
-            ))}
+                  <p className={styles.articleCategory}>
+                    {post.category ? `${post.category} · ` : ""}
+                    {formatDate(post.date)} · {post.readMinutes} min read
+                    {post.draft && (
+                      <>
+                        {" "}
+                        <span className={blog.draftBadge}>Draft</span>
+                      </>
+                    )}
+                  </p>
+                  <h3>{post.title}</h3>
+                  <p>{post.description}</p>
+                  <Link
+                    className={`${styles.button} ${styles.buttonSecondary}`}
+                    href={`/blog/${post.slug}`}
+                    aria-label={`Read post: ${post.title}`}
+                  >
+                    Read post
+                  </Link>
+                </article>
+              );
+            })}
           </div>
         )}
       </section>
