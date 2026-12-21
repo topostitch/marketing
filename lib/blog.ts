@@ -95,10 +95,7 @@ export function getPost(slug: string): Post | null {
 }
 
 export function formatDate(date: string) {
-  return new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+  const [year, month, day] = date.split("-");
+  const months = ["Jan.", "Feb.", "March", "April", "May", "June", "July", "Aug.", "Sept.", "Oct.", "Nov.", "Dec."];
+  return `${months[Number(month) - 1]} ${Number(day)}, ${year}`;
 }

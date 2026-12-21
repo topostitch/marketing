@@ -1,7 +1,6 @@
 ---
-title: "How to Add a 3D Model to a Shopify Product Page"
-description: "Add a GLB or USDZ to Shopify, check what happens when shoppers switch variants, and test product rotation and phone AR separately."
-summary: "In Shopify admin, open Products, choose one product, and upload a GLB or USDZ in Media. On the storefront, test that the model rotates and, separately, that a supported phone can place it in the room."
+title: "How to add a 3D model to a Shopify product page"
+description: "Learn how to upload a GLB or USDZ file to Shopify, check product variants and test 3D rotation and augmented reality on real devices."
 date: 2026-12-14
 author: "Jacob Galito"
 category: "Shopify guides"
@@ -31,48 +30,139 @@ images:
     source: "Unsplash"
     href: "https://unsplash.com/photos/ceramic-vases-on-wooden-surface-R0qthXq3jec"
     caption: "Ceramic vases with varied shapes and glazes sit on a wooden surface."
+seoTitle: "How to add a 3D model to Shopify"
+updated: 2026-12-21
+ctaCopy: "Tell us what you sell, what files you have and where shoppers need to view the model."
 ---
 
-## 1. Pick one product someone needs to see from another angle
+In Shopify admin, open **Products**, select a product and choose **Upload new** in the Media section. Upload a GLB or USDZ file. Once Shopify finishes processing it, open the product page and check that shoppers can find and rotate the model.
 
-Choose a product where customers keep asking about something photos don’t show well: the underside of a chair, the back of a speaker, or how the legs attach to a table. Write down one question you want the model to answer. If shoppers mostly need dimensions or a better view of the finish, a dimension diagram or close-up photo might be the simpler fix.
+If you also want shoppers to see the product in their room, test augmented reality (AR) on a supported phone. A rotating model alone doesn’t tell you whether AR works.
 
-### When is 3D worth testing?
+## 1. Choose a product that benefits from another view
 
-Size was a real problem for Gunner Kennels: customers struggled to choose the right kennel online. The company let shoppers place a digital kennel next to their dog, and [Shopify’s case study](https://www.shopify.com/case-studies/gunner-kennels) reports a **5% reduction in the return rate**. That’s one merchant’s result, not a forecast or a controlled estimate of what the AR feature alone changed.
+Start with a question customers already ask.
 
-Pick a measure that matches your own problem. If shoppers keep asking whether a chair will clear their table, count clearance questions and track returns marked “didn’t fit” for that SKU. For returns, use units sold as the denominator and allow the same return window before comparing. Keep the ordinary photos and measurements on the page. If the model rotates but still doesn’t help shoppers answer their question, don’t scale it across the catalog.
+How do the legs attach to the table? What does the back of the speaker look like? Is there enough room beneath the chair for a storage basket?
 
-## 2. Prepare the model and keep your photos
+Choose a product where another viewing angle could help someone make a decision.
 
-Start with a correctly scaled model and a clear product photo. Check the dimensions against the physical item or approved drawings. Open the model from multiple angles and check small features, labels, and surfaces. For an overview of what each file is for, see [GLB vs. USDZ](https://www.topostitch.dev/blog/glb-vs-usdz).
+Sometimes a dimension diagram or a better photograph will do the job. If customers mainly want to compare wood grain or upholstery, start with [a closer look at the finish](/blog/furniture-finish-product-photos).
 
-[Shopify’s product media documentation](https://help.shopify.com/en/manual/products/product-media/product-media-types#3d-models) lists both GLB and USDZ and says it converts supported uploads so both versions are available. It also says uploads over 15 MB are automatically optimized. The upload limit isn’t a performance target: keep the source file and judge the processed model on the actual storefront, especially on a phone.
+Write down the question you want the model to answer. You’ll use it again when you test the page.
 
-## 3. Upload the model to product media
+## 2. Prepare the model and check its dimensions
 
-1. In Shopify admin, go to **Products** and open the product you want to test.
-2. In **Media**, select **Upload new** and choose your GLB or USDZ. Save the product after the model finishes processing.
-3. Keep a clear still image as the featured media. Let shoppers choose the model from the gallery, so they can still use the ordinary product photos and see the details they came for.
+Before uploading the file, compare the model with the physical product or approved drawings.
 
-Shopify supports 3D models as native product media in [compatible themes](https://help.shopify.com/en/manual/products/product-media/product-media-types#supported-themes-for-3d-models-or-videos). If your product template already supports them, a separate viewer app isn’t required just to display the model. For a third-party or customized theme, check the exact template you use. An upload showing up in the admin doesn’t tell you what the theme will show to shoppers.
+Check the following details.
 
-**One product page isn’t always one SKU.** Shopify’s standard variant media lets you assign images to variants, but [it doesn’t assign 3D models or videos to them](https://help.shopify.com/en/manual/products/product-media/add-images-variants). If the same page includes an armchair and a narrower side chair, don’t assume the model changes when shoppers switch options. Start with one named configuration. Clearly label what the model depicts, and check that the page never implies it shows a different size, shape, or finish.
+- **Dimensions.** Confirm the width, height and depth.
+- **Orientation.** Make sure the product faces the intended direction and sits on the correct surface.
+- **Materials.** Compare colors, textures and finishes with an approved reference.
+- **Details.** Look at the seams, hardware, labels and other features shoppers may want to inspect.
 
-**Shopify help:** [Upload product media](https://help.shopify.com/en/manual/products/product-media/add-media) · [Scan a suitable product with the Shopify app on a compatible iPhone or iPad](https://help.shopify.com/en/manual/products/product-media/3d-scanner) · [Adjust the starting angle and lighting](https://help.shopify.com/en/manual/online-store/images/3d-images).
+Keep the original model so you can make changes or prepare another version later.
 
-## 4. Test rotation and AR separately
+[Shopify accepts GLB and USDZ files](https://help.shopify.com/en/manual/products/product-media/product-media-types#3d-models) up to 500 MB. It converts supported uploads so both formats are available and automatically optimizes files larger than 15 MB.
 
-| Check | What counts as a pass |
+Treat 500 MB as an upload limit. A smaller file may be more practical for shoppers using a phone, so check how the processed model loads and looks on your storefront.
+
+If you’re deciding which file to request from a designer, see [how GLB and USDZ differ](/blog/glb-vs-usdz).
+
+## 3. Upload the model to Shopify
+
+On a desktop computer, follow these steps.
+
+1. Open **Products** in Shopify admin.
+2. Select the product you want to edit.
+3. In the **Media** section, select **Upload new**.
+4. Choose your GLB or USDZ file.
+5. Wait for Shopify to finish processing the model.
+6. Save any pending changes and preview the product page.
+
+You can also drag the file into the product’s media section or select an existing file. [Shopify’s product media guide](https://help.shopify.com/en/manual/products/product-media/add-media) covers the available options.
+
+Keep a clear product photo as the featured image. Give shoppers the option to open the model alongside the other photos.
+
+### Do you need a Shopify app to display a 3D model?
+
+A separate viewer app isn’t required if your theme and product template already support Shopify’s native 3D product media.
+
+Check the [theme requirements](https://help.shopify.com/en/manual/products/product-media/product-media-types#supported-themes-for-3d-models-or-videos), especially if you use a customized template.
+
+A model can appear in Shopify admin even when the storefront doesn’t display it correctly. Always check the page shoppers will use.
+
+### Can you assign a different 3D model to each Shopify variant?
+
+Shopify’s standard variant media feature supports images. It doesn’t let you assign a 3D model or video directly to a variant.
+
+That matters when a single listing includes products with different dimensions or shapes.
+
+Imagine a dining chair available with and without arms. A shopper selects the version without arms, but the gallery still shows a 3D model of the armchair.
+
+Label the configuration the model represents. Switch through every relevant option and check what remains visible. If you need the model to change with the selection, investigate how your theme or a custom implementation handles that interaction.
+
+[Shopify explains its variant image options](https://help.shopify.com/en/manual/products/product-media/add-images-variants).
+
+## 4. Test the product gallery, rotation and AR
+
+Open the storefront on a computer and a phone. Test each part of the experience separately.
+
+| What to test | What to look for |
 |---|---|
-| Product gallery | The model appears as selectable media, and the product photos are still available. |
-| On-page 3D | The model opens, rotates, and looks right on desktop and on a phone. Check load time on a typical mobile connection, along with scale cues, materials, and the starting angle. |
-| AR placement, if you plan to offer it | Start from the product page on an actual supported phone. The AR control opens the placement view, and the object lands at the right scale and orientation. Test iPhone and Android separately if you intend to support both. |
+| Product gallery | Shoppers can find the model and return to the photos. |
+| Model rotation | The model opens and rotates as expected. Shoppers can inspect the details that matter. |
+| Mobile loading | The model loads on a typical mobile connection without preventing access to the rest of the page. |
+| Product variants | The model’s appearance and label accurately describe the configuration shown. |
+| AR placement | A supported phone opens the placement view and displays the product at the intended scale and orientation. |
 
-In our private Shopify test, a synthetic spacer rotated in the storefront on desktop after we uploaded a GLB. On the iPhone we tested, the AR control didn’t appear in Chrome or Safari. That test confirmed on-page 3D, not AR placement. It didn’t establish why the control was missing.
+Check that people can use the gallery controls with a keyboard, see which control has focus and leave the viewer without getting stuck.
 
-If you hit the same issue, check the theme’s product media and AR support, then test a known-good USDZ directly on the same phone using [Apple Quick Look](https://developer.apple.com/augmented-reality/quick-look/). If a direct test works but the storefront still doesn’t offer AR, you’ve narrowed the problem to the storefront path rather than assuming the phone can’t open an AR model. A preview of another supported theme can help isolate that difference. Don’t replace a working product image or promise AR placement until you’ve seen it work from the actual product page.
+Keep important dimensions and product details available as text. Shoppers should be able to find that information even if they can’t use the model.
 
-## Start with one SKU
+If you plan to offer AR on both iPhone and Android devices, test each separately.
 
-Before rolling 3D out to a catalog, ask someone unfamiliar with the product to use the page to answer your original question. Could they find the model? Did it show what they needed? Would another photo have answered it faster?
+### What if the model rotates but AR doesn’t appear?
+
+In a private Shopify test, we uploaded a GLB file of a synthetic spacer. The model rotated on the desktop storefront.
+
+On the iPhone we tested, the AR control didn’t appear in Safari or Chrome.
+
+The test confirmed that the storefront could display the model in 3D. We couldn’t determine why the AR control was missing.
+
+If you encounter the same problem, try these checks.
+
+1. Confirm that your theme and product template support AR.
+2. Check the product page on a supported phone.
+3. On an iPhone, open a known working USDZ example from [Apple’s Quick Look gallery](https://developer.apple.com/augmented-reality/quick-look/).
+4. If the example works, compare your product page with a preview using another supported Shopify theme.
+5. Check the processed model and the way your storefront launches AR.
+
+A successful Quick Look test helps narrow down the issue. You’ll still need to verify that shoppers can launch AR from your product page.
+
+## 5. Find out whether the model helps shoppers
+
+Return to the question you wrote down before uploading the model.
+
+Ask someone unfamiliar with the product to answer it using the page. Watch whether they find the model, understand how to move it and see the detail they need.
+
+Would another photo have answered the question faster?
+
+Choose a measure that reflects the problem you’re trying to solve. For a chair, you might track questions about seat height or returns attributed to fit.
+
+If you compare return rates, use units sold as the denominator and allow the same return window for each group. Consider other changes that could affect the result, including pricing, promotions and product descriptions.
+
+### What happened when Gunner Kennels added 3D and AR?
+
+Gunner Kennels wanted to help customers choose the right kennel size. Shoppers could place a digital kennel next to their dog to compare the fit.
+
+[Shopify’s case study](https://www.shopify.com/case-studies/gunner-kennels) reports a 5% reduction in the company’s return rate.
+
+That figure describes one merchant’s experience. The case study doesn’t establish how much of the change came from AR alone or what another store should expect.
+
+## Start with one product
+
+Choose a product, identify a customer question and test whether the model helps answer it.
+
+Keep the photos and measurements available. Expand to more products once you understand where the model helps and what it takes to maintain.

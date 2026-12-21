@@ -75,8 +75,8 @@ export default async function BlogPostPage({ params }: Props) {
           datePublished: post.date,
           dateModified: post.updated ?? post.date,
           author: isFounder
-            ? { "@id": founderId }
-            : { "@id": organizationId },
+            ? { "@type": "Person", "@id": founderId, name: post.author, url: canonical("/about") }
+            : { "@type": "Organization", "@id": organizationId, name: post.author, url: canonical("/") },
           publisher: { "@id": organizationId },
           inLanguage: "en-US",
           ...(schemaImages.length ? { image: schemaImages } : {}),
