@@ -52,14 +52,23 @@ export default function BlogIndex() {
               return (
                 <article className={`${styles.card} ${blog.postCard}`} key={post.slug}>
                   {thumbnail && (
-                    <Image
-                      className={blog.cardImage}
-                      src={thumbnail.path}
-                      alt={thumbnail.alt}
-                      width={thumbnail.width}
-                      height={thumbnail.height}
-                      sizes="(max-width: 48rem) calc(100vw - 4rem), 36rem"
-                    />
+                    <div>
+                      <Image
+                        className={blog.cardImage}
+                        src={thumbnail.path}
+                        alt={thumbnail.alt}
+                        width={thumbnail.width}
+                        height={thumbnail.height}
+                        sizes="(max-width: 48rem) calc(100vw - 4rem), 36rem"
+                      />
+                      {post.images?.credit && (
+                        <p className={blog.photoCredit}>
+                          <a href={post.images.credit.href}>
+                            ({post.images.credit.name}/{post.images.credit.source})
+                          </a>
+                        </p>
+                      )}
+                    </div>
                   )}
                   <p className={styles.articleCategory}>
                     {post.category ? `${post.category} · ` : ""}

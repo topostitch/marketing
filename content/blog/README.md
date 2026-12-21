@@ -22,6 +22,12 @@ is a local image URL with `alt`, `width` and `height` matching the file.
   independently. Use rights-cleared files, don’t put essential information only
   in an image, and use a new filename when replacing art already cached by social platforms.
 
+Use `images.credit` for the common source photo. Write the hero caption in
+sentence case and present tense, then let the template add the linked
+parenthetical credit: `(Photographer Name/Unsplash)`. The card uses the same
+credit. Add individual credits in the article body when an inline image has a
+different source. Don’t infer where or when a photo was taken.
+
 ## Publish
 Drafts (`draft: true`) are visible locally and on Vercel preview deployments, and are hidden in production, the sitemap, RSS (`/blog/feed.xml`) and `llms.txt`.
 To publish, set `draft: false` and merge to the production branch.

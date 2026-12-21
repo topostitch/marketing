@@ -203,3 +203,15 @@ article.postCard {
 article.postCard:has(.cardImage) {
   grid-template-rows: auto auto auto 1fr auto;
 }
+
+.photoCredit {
+  margin: .4rem 0 0;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.photoCredit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}

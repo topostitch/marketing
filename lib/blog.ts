@@ -23,7 +23,12 @@ export type PostFrontmatter = {
   seoTitle?: string;
   ctaHeading?: string;
   ctaCopy?: string;
-  images?: { hero?: BlogImage; card?: BlogImage; og?: BlogImage };
+  images?: {
+    hero?: BlogImage;
+    card?: BlogImage;
+    og?: BlogImage;
+    credit?: { name: string; source: string; href: string; caption: string };
+  };
   /** Legacy share image, retained for posts written before variants. */
   image?: BlogImage;
   draft?: boolean;

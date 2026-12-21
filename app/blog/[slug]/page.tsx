@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: Props) {
           </p>
         </header>
         {hero && (
-          <div className={blog.articleHero}>
+          <figure className={blog.articleHero}>
             <Image
               src={hero.path}
               alt={hero.alt}
@@ -134,7 +134,15 @@ export default async function BlogPostPage({ params }: Props) {
               height={hero.height}
               sizes="(max-width: 48rem) calc(100vw - 2rem), 46rem"
             />
-          </div>
+            {post.images?.credit && (
+              <figcaption className={blog.photoCredit}>
+                {post.images.credit.caption}{" "}
+                <a href={post.images.credit.href}>
+                  ({post.images.credit.name}/{post.images.credit.source})
+                </a>
+              </figcaption>
+            )}
+          </figure>
         )}
         {post.summary && (
           <aside className={styles.answerBox} aria-label="Short answer">
