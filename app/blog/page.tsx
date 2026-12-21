@@ -1,3 +1,5 @@
+import ContentMotion from "@/components/motion/content-motion";
+import { contentMotionRoot, reveal } from "@/components/motion/reveal-props";
 import Breadcrumbs from "@/components/breadcrumbs";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
 export default function BlogIndex() {
   const posts = getAllPosts();
   return (
-    <main id="main-content" className={styles.page}>
+    <main id="main-content" className={`${styles.page} ${contentMotionRoot}`}>
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },
@@ -31,9 +33,9 @@ export default function BlogIndex() {
         ]}
       />
       <section className={styles.salesIntro} aria-labelledby="blog-title">
-        <p className={styles.salesLabel}>TOPOSTITCH BLOG</p>
-        <h1 id="blog-title">Notes on making products easier to see online.</h1>
-        <p>
+        <p className={styles.salesLabel} {...reveal("eyebrow")}>TOPOSTITCH BLOG</p>
+        <h1 id="blog-title" {...reveal("heading", 45)}>Notes on making products easier to see online.</h1>
+        <p {...reveal("copy", 80)}>
           Practical writing on 3D product models, file formats, AR, and getting
           assets ready for the places you sell, from the TopoStitch studio in
           Richmond, Virginia.
@@ -41,16 +43,20 @@ export default function BlogIndex() {
       </section>
       <section className={styles.section} aria-labelledby="latest-posts">
         <div className={styles.sectionIntro}>
-          <h2 id="latest-posts">Latest posts</h2>
+          <h2 id="latest-posts" {...reveal("heading")}>Latest posts</h2>
         </div>
         {posts.length === 0 ? (
-          <p>The first posts are on the way.</p>
+          <p {...reveal("copy", 65)}>The first posts are on the way.</p>
         ) : (
           <div className={`${styles.grid} ${styles.two}`}>
-            {posts.map((post) => {
+            {posts.map((post, index) => {
               const thumbnail = post.images?.card ?? post.images?.hero;
               return (
-                <article className={`${styles.card} ${blog.postCard}`} key={post.slug}>
+                <article
+                  className={`${styles.card} ${blog.postCard}`}
+                  key={post.slug}
+                  {...reveal("card", 45 + (index % 2) * 35)}
+                >
                   {thumbnail && (
                     <div>
                       <Image
@@ -95,6 +101,7 @@ export default function BlogIndex() {
           </div>
         )}
       </section>
+      <ContentMotion />
     </main>
   );
 }

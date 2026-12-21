@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { reveal } from "@/components/motion/reveal-props";
 import styles from "@/app/blog/blog.module.css";
 
 function SmartLink({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
@@ -12,7 +13,7 @@ function SmartLink({ href = "", ...props }: ComponentPropsWithoutRef<"a">) {
 
 function Table(props: ComponentPropsWithoutRef<"table">) {
   return (
-    <div className={styles.tableWrap}>
+    <div className={styles.tableWrap} {...reveal("card")}>
       <table {...props} />
     </div>
   );
@@ -21,7 +22,7 @@ function Table(props: ComponentPropsWithoutRef<"table">) {
 /** Highlighted aside. Usage in MDX: <Callout title="Tip">...</Callout> */
 function Callout({ title, children }: { title?: string; children: ReactNode }) {
   return (
-    <aside className={styles.callout}>
+    <aside className={styles.callout} {...reveal("card")}>
       {title && <strong>{title}</strong>}
       {children}
     </aside>

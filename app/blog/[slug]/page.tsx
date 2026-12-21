@@ -4,6 +4,9 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
+import ContentMotion from "@/components/motion/content-motion";
+import { contentMotionRoot, reveal } from "@/components/motion/reveal-props";
+import remarkRevealBlogBlocks from "@/components/blog/remark-reveal-blog-blocks";
 import JsonLd from "@/components/json-ld";
 import ArticleEngagement from "@/components/insights/article-engagement";
 import TrackedLink from "@/components/insights/tracked-link";
@@ -62,7 +65,7 @@ export default async function BlogPostPage({ params }: Props) {
   const cta = post.cta ?? { label: "Discuss a project", href: "/contact" };
 
   return (
-    <main id="main-content" className={styles.page}>
+    <main id="main-content" className={`${styles.page} ${contentMotionRoot}`}>
       {!post.draft && <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -101,7 +104,7 @@ export default async function BlogPostPage({ params }: Props) {
           <span aria-current="page">{post.title}</span>
         </nav>
         <header className={styles.editorialHeader}>
-          <p className={styles.articleCategory}>
+          <p className={styles.articleCategory} {...reveal("eyebrow")}>
             {post.category ? `${post.category} · ` : ""}
             {post.readMinutes} min read
             {post.draft && (
@@ -111,9 +114,9 @@ export default async function BlogPostPage({ params }: Props) {
               </>
             )}
           </p>
-          <h1>{post.title}</h1>
-          <p className={styles.articleIntro}>{post.description}</p>
-          <p className={styles.articleByline}>
+          <h1 {...reveal("heading", 45)}>{post.title}</h1>
+          <p className={styles.articleIntro} {...reveal("copy", 80)}>{post.description}</p>
+          <p className={styles.articleByline} {...reveal("copy", 115)}>
             By{" "}
             {isFounder ? <Link href="/about">{post.author}</Link> : post.author}
             {post.draft ? " · Unpublished draft" : <>{" · "}Published <time dateTime={post.date}>{formatDate(post.date)}</time></>}
@@ -126,7 +129,7 @@ export default async function BlogPostPage({ params }: Props) {
           </p>
         </header>
         {hero && (
-          <figure className={blog.articleHero}>
+          <figure className={blog.articleHero} {...reveal("image")}>
             <Image
               src={hero.path}
               alt={hero.alt}
@@ -145,7 +148,7 @@ export default async function BlogPostPage({ params }: Props) {
           </figure>
         )}
         {post.summary && (
-          <aside className={styles.answerBox} aria-label="Short answer">
+          <aside className={styles.answerBox} aria-label="Short answer" {...reveal("card")}>
             <strong>In brief</strong>
             <p>{post.summary}</p>
           </aside>
@@ -154,10 +157,10 @@ export default async function BlogPostPage({ params }: Props) {
           <MDXRemote
             source={post.content}
             components={mdxComponents}
-            options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+            options={{ mdxOptions: { remarkPlugins: [remarkGfm, remarkRevealBlogBlocks] } }}
           />
         </div>
-        <section className={styles.articleCta} aria-labelledby="post-cta-heading">
+        <section className={styles.articleCta} aria-labelledby="post-cta-heading" {...reveal("card")}>
           <h2 id="post-cta-heading">{post.ctaHeading ?? "Have a product in mind?"}</h2>
           <p>
             {post.ctaCopy ?? "Start with one product. Tell us what you have and where the model needs to work, and we’ll scope it from there."}
@@ -172,10 +175,10 @@ export default async function BlogPostPage({ params }: Props) {
         </section>
         {related.length > 0 && (
           <nav className={blog.relatedReading} aria-labelledby="related-heading">
-            <h2 id="related-heading">More from the blog</h2>
+            <h2 id="related-heading" {...reveal("heading")}>More from the blog</h2>
             <ul>
-              {related.map((item) => (
-                <li key={item.slug}>
+              {related.map((item, index) => (
+                <li key={item.slug} {...reveal("card", 45 + index * 35)}>
                   <Link href={`/blog/${item.slug}`}>
                     <span>{item.title}</span>
                     <span aria-hidden="true">→</span>
@@ -186,6 +189,7 @@ export default async function BlogPostPage({ params }: Props) {
           </nav>
         )}
       </article>
+      <ContentMotion key={post.slug} />
     </main>
   );
 }
