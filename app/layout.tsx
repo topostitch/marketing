@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   applicationName: "TopoStitch",
   icons: {
     icon: { url: "/favicon.svg?v=3", type: "image/svg+xml", sizes: "any" },
-    apple: "/apple-icon.png",
+    apple: { url: "/apple-icon.png?v=4", sizes: "180x180", type: "image/png" },
   },
   ...(process.env.GOOGLE_SITE_VERIFICATION || process.env.BING_SITE_VERIFICATION
     ? {
