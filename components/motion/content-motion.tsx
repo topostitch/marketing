@@ -74,7 +74,11 @@ export default function ContentMotion() {
         if (audienceSection?.contains(el) && !audienceArrivalStarted) continue;
         const bounds = el.getBoundingClientRect();
         // The anchor row stays at its resting position so native scroll is accurate.
-        const offset = el === audienceTarget ? 0 : rise;
+        const offset = el === audienceTarget
+          ? 0
+          : el.dataset.revealDirection
+            ? parseFloat(getComputedStyle(el).getPropertyValue("--reveal-offset-y")) || 0
+            : rise;
         if (bounds.top - offset <= bottom - entryInset && bounds.bottom - offset > top) ready.push(el);
       }
       for (const el of ready) {

@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import ContentMotion from '@/components/motion/content-motion'
+import { contentMotionRoot, reveal } from '@/components/motion/reveal-props'
 import StoriesHero from '@/components/stories/stories-hero'
 import StoriesIntro from '@/components/stories/stories-intro'
 import FeaturedStory from '@/components/stories/featured-story'
@@ -15,9 +17,9 @@ export default function StoriesPage() {
   return (
     <>
 
-      <main id="main-content" className="w-full">
+      <main id="main-content" className={`w-full ${contentMotionRoot}`}>
         <StoriesHero />
-        <aside className="mx-auto max-w-5xl px-6 py-8" aria-label="TopoStitch today">
+        <aside className="mx-auto max-w-5xl px-6 py-8" aria-label="TopoStitch today" {...reveal("card")}>
           <p>These field notes and experiments trace the broader TopoStitch mission. For the current paid product 3D service, see the pilot options.</p>
           <Link className="underline underline-offset-4" href="/services#compare">See current pilot options</Link>
         </aside>
@@ -25,6 +27,7 @@ export default function StoriesPage() {
         <FeaturedStory />
         <StoriesGrid />
         <StoriesEarlyAccess />
+        <ContentMotion />
       </main>
     </>
   )

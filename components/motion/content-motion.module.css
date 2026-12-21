@@ -2,6 +2,28 @@
   --reveal-rise: 64px;
 }
 
+.root :global([data-content-reveal]) {
+  --reveal-offset-x: 0px;
+  --reveal-offset-y: var(--reveal-rise);
+}
+
+.root :global([data-content-reveal][data-reveal-direction="none"]) {
+  --reveal-offset-y: 0px;
+}
+
+/* Keep deliberate two-column entrances horizontal only when there is room. */
+@media (min-width: 64rem) {
+  .root :global([data-content-reveal][data-reveal-direction="left"]) {
+    --reveal-offset-x: -24px;
+    --reveal-offset-y: 0px;
+  }
+
+  .root :global([data-content-reveal][data-reveal-direction="right"]) {
+    --reveal-offset-x: 24px;
+    --reveal-offset-y: 0px;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .root :global([data-content-reveal]:is([data-reveal-state="arrival"], [data-reveal-state="entered"])) {
     animation: content-fade-up 400ms cubic-bezier(0.22, 0.65, 0.36, 1) var(--reveal-delay, 0ms) backwards;
@@ -9,7 +31,7 @@
 
   .root :global([data-content-reveal][data-reveal-state="pending"]) {
     opacity: 0;
-    transform: translateY(var(--reveal-rise));
+    transform: translate(var(--reveal-offset-x), var(--reveal-offset-y));
   }
 
   .root :global([data-content-reveal]:is(:focus-visible, :has(:focus-visible))) {
@@ -22,7 +44,7 @@
 @keyframes content-fade-up {
   from {
     opacity: 0;
-    transform: translateY(var(--reveal-rise));
+    transform: translate(var(--reveal-offset-x), var(--reveal-offset-y));
   }
   to {
     opacity: 1;
