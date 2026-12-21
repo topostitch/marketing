@@ -24,13 +24,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return pageMetadata({
-    title: post.title,
+  const metadata = pageMetadata({
+    title: post.seoTitle ?? post.title,
     description: post.description,
     path: `/blog/${post.slug}`,
-    article: { published: post.date, modified: post.updated ?? post.date },
+    article: post.draft ? undefined : { published: post.date, modified: post.updated ?? post.date },
     noindex: post.draft,
   });
+  if (!post.image) return metadata;
+  const url = post.draft && process.env.VERCEL_URL
+    ? new URL(post.image.path, `https://${process.env.VERCEL_URL}`).href
+    : canonical(post.image.path);
+  const images = [{ url, alt: post.image.alt, width: post.image.width, height: post.image.height }];
+  return {
+    ...metadata,
+    openGraph: { ...metadata.openGraph, images },
+    twitter: { ...metadata.twitter, images: [url] },
+  };
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -47,7 +57,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <main id="main-content" className={styles.page}>
-      <JsonLd
+      {!post.draft && <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "BlogPosting",
@@ -63,10 +73,11 @@ export default async function BlogPostPage({ params }: Props) {
             : { "@id": organizationId },
           publisher: { "@id": organizationId },
           inLanguage: "en-US",
+          ...(post.image ? { image: [canonical(post.image.path)] } : {}),
           ...(post.category ? { articleSection: post.category } : {}),
           ...(post.tags?.length ? { keywords: post.tags } : {}),
         }}
-      />
+      />}
       <article className={`${styles.editorial} ${styles.article} ${blog.articleLayout}`}>
         <ArticleEngagement slug={`blog/${post.slug}`} />
         <JsonLd
@@ -99,7 +110,7 @@ export default async function BlogPostPage({ params }: Props) {
           <p className={styles.articleByline}>
             By{" "}
             {isFounder ? <Link href="/about">{post.author}</Link> : post.author}
-            {" · "}Published <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.draft ? " · Unpublished draft" : <>{" · "}Published <time dateTime={post.date}>{formatDate(post.date)}</time></>}
             {post.updated && (
               <>
                 {" · "}Updated{" "}
@@ -122,10 +133,9 @@ export default async function BlogPostPage({ params }: Props) {
           />
         </div>
         <section className={styles.articleCta} aria-labelledby="post-cta-heading">
-          <h2 id="post-cta-heading">Have a product in mind?</h2>
+          <h2 id="post-cta-heading">{post.ctaHeading ?? "Have a product in mind?"}</h2>
           <p>
-            Start with one product. Tell us what you have and where the model
-            needs to work, and we&apos;ll scope it from there.
+            {post.ctaCopy ?? "Start with one product. Tell us what you have and where the model needs to work, and we’ll scope it from there."}
           </p>
           <TrackedLink
             className={styles.button}

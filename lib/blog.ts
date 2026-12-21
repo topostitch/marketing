@@ -18,6 +18,10 @@ export type PostFrontmatter = {
   summary?: string;
   /** Primary call to action at the end of the post. */
   cta?: { label: string; href: string };
+  seoTitle?: string;
+  ctaHeading?: string;
+  ctaCopy?: string;
+  image?: { path: string; alt: string; width: number; height: number };
   draft?: boolean;
 };
 

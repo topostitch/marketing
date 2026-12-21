@@ -157,3 +157,30 @@ article.postCard {
   grid-template-rows: auto auto 1fr auto;
   align-content: stretch;
 }
+
+/* Keep the swatch visually distinct from the product and detail photographs. */
+.prose figure[aria-label="Full product photo, tabletop close-up and digital wood swatch"] {
+  margin-block: 1rem;
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+.prose figure[aria-label="Full product photo, tabletop close-up and digital wood swatch"] > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.prose figure[aria-label="Full product photo, tabletop close-up and digital wood swatch"] > div > div:nth-child(2) {
+  display: grid;
+  gap: 1rem;
+}
+.prose figure[aria-label="Full product photo, tabletop close-up and digital wood swatch"] img {
+  display: block;
+  width: 100%;
+}
+.prose img[src$="/wood-finish-swatch.jpg"] { max-width: 9rem; }
+.prose figure[aria-label="Full product photo, tabletop close-up and digital wood swatch"] :is(p, figcaption) {
+  font-size: .9rem;
+  margin: .5rem 0 0;
+}
