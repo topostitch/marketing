@@ -2,44 +2,20 @@
 
 import type { CaptureResult } from "posthog-js";
 import { analyticsPrivacyRequested } from "./analytics-privacy";
+import { campaignKeys, clearSiteAttribution, getSiteAttribution } from "./site-attribution";
 
 const allowedPages = new Set([
-  "/", "/services", "/about", "/contact", "/privacy",
+  "/", "/services", "/about", "/blog", "/contact", "/privacy",
   "/for/brands", "/for/agencies", "/for/manufacturers", "/for/developers",
 ]);
-const campaignKeys = ["utm_source", "utm_medium", "utm_campaign"] as const;
 type EventName = "$pageview" | "project_inquiry_submitted" | "updates_signup_submitted";
 const events = new Set<EventName>(["$pageview", "project_inquiry_submitted", "updates_signup_submitted"]);
 let client: Promise<typeof import("posthog-js/no-external").default> | undefined;
 let lastPage: string | undefined;
-let attribution: Record<string, string> | undefined;
-
-function getAttribution() {
-  if (attribution) return attribution;
-  let referrer = "$direct";
-  let referrerDomain = "$direct";
-  try {
-    const url = new URL(document.referrer);
-    if (url.hostname !== window.location.hostname && (url.protocol === "https:" || url.protocol === "http:")) {
-      referrer = url.origin;
-      referrerDomain = url.hostname;
-    }
-  } catch { /* No referrer. */ }
-  const params = new URLSearchParams(window.location.search);
-  attribution = { $referrer: referrer, $referring_domain: referrerDomain };
-  for (const key of campaignKeys) {
-    const value = params.get(key);
-    if (value && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(value) && !/^[0-9_-]+$/.test(value)) {
-      attribution[key] = value;
-    }
-  }
-  return attribution;
-}
-
 function finalEvent(event: CaptureResult | null) {
   if (!event || analyticsPrivacyRequested() || !events.has(event.event as EventName)) return null;
   const input = event.properties;
-  const keep = ["token", "distinct_id", "$lib", "$lib_version", "$session_id", "$window_id", "$current_url", "$pathname", "$host", "$referrer", "$referring_domain", ...campaignKeys];
+  const keep = ["token", "distinct_id", "$lib", "$lib_version", "$session_id", "$window_id", "$current_url", "$pathname", "$host", "$referrer", "$referring_domain", "article_path", ...campaignKeys];
   return {
     event: event.event,
     uuid: event.uuid,
@@ -52,19 +28,24 @@ function finalEvent(event: CaptureResult | null) {
   };
 }
 
-export function captureSiteEvent(event: EventName, pathname?: string) {
+export function captureSiteEvent(event: EventName, pathname?: string, publishedBlogArticle = false) {
   if (typeof window === "undefined") return;
   pathname ??= window.location.pathname;
   const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
   const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
-  if (!key || !host || !allowedPages.has(pathname) || analyticsPrivacyRequested()) return;
+  if (analyticsPrivacyRequested()) {
+    clearSiteAttribution();
+    return;
+  }
+  const blogArticle = publishedBlogArticle && event === "$pageview" && /^\/blog\/[a-z0-9][a-z0-9-]{0,100}$/.test(pathname);
+  if (!key || !host || (!allowedPages.has(pathname) && !blogArticle)) return;
   if (event === "$pageview") {
     if (lastPage === pathname) return;
     lastPage = pathname;
   }
 
   const page = {
-    ...getAttribution(),
+    ...getSiteAttribution(pathname, blogArticle),
     $current_url: new URL(pathname, location.origin).href,
     $pathname: pathname,
     $host: location.hostname,

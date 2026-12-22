@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { isAnalyticsOptedOut, setAnalyticsOptOut } from "@/lib/analytics-privacy";
+import { clearSiteAttribution } from "@/lib/site-attribution";
 import styles from "../app/marketing-layout.module.css";
 
 const preferenceChanged = "topostitch-analytics-preference";
@@ -20,6 +21,7 @@ export function AnalyticsPrivacyControl() {
 
   function toggle() {
     setCouldNotSave(!setAnalyticsOptOut(!optedOut));
+    clearSiteAttribution();
     window.dispatchEvent(new Event(preferenceChanged));
   }
 
