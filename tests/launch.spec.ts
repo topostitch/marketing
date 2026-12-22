@@ -304,7 +304,7 @@ test("contact labels stay legible on the light form in system dark mode", async 
 test("Home audience links open the matching team page", async ({ page }) => {
   await page.goto("/");
   for (const [name, path, heading] of [
-    ["3D models for online stores", "/for/brands", "3D product models for your online store"],
+    ["3D models for online stores", "/for/brands", "3D product models for Shopify and online stores"],
     ["Outsourcing for agencies", "/for/agencies", "Outsourced 3D production for agencies"],
     ["CAD to web-ready 3D", "/for/manufacturers", "Web-ready 3D models from your CAD files and products"],
     ["GLB and USDZ for your viewer", "/for/developers", "3D models prepared for your viewer and file size limits"],
@@ -313,7 +313,7 @@ test("Home audience links open the matching team page", async ({ page }) => {
     await page.getByRole("link", { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
-    const cta = page.getByRole("main").getByRole("link", { name: "Discuss a project" }).first();
+    const cta = page.getByRole("main").getByRole("link", { name: path === "/for/brands" ? "Discuss a one-product pilot" : "Discuss a project" }).first();
     await expect(cta).toHaveAttribute("href", `/contact?category=${path.split("/").pop()}`);
   }
 });

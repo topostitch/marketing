@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 });
 
 const teamLinkLabels: Record<string, string> = {
-  brands: "See services for brands",
+  brands: "3D product modeling for online stores",
   agencies: "See services for agencies",
   manufacturers: "See services for manufacturers",
   developers: "See services for developers",
@@ -25,7 +25,7 @@ export default function ServicesPage() {
   return (
     <main id="main-content" className={`${styles.page} ${contentMotionRoot}`}>
       <header className={styles.salesIntro}>
-        <h1 {...reveal("heading", 0, true)}>3D product services</h1>
+        <h1 {...reveal("heading", 0, true)}>3D product modeling and asset preparation</h1>
         <p {...reveal("copy", 75, true)}>Get a 3D model shoppers can explore, prepare a file you already have for a new sales channel, or hand off part of your team’s production work.</p>
         <Link {...reveal("action", 135, true)} className={styles.button} href="/contact">Discuss a project</Link>
       </header>

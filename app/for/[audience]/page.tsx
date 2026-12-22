@@ -32,6 +32,8 @@ export default async function SegmentPage({ params }: Params) {
   const page = getSegmentPage(audience);
   if (!page) notFound();
   const path = `/for/${page.id}`;
+  const isBrands = page.id === "brands";
+  const projectLabel = isBrands ? "Discuss a one-product pilot" : "Discuss a project";
   const others = segmentPages.filter(({ id }) => id !== page.id);
 
   return (
@@ -58,7 +60,7 @@ export default async function SegmentPage({ params }: Params) {
         <h1 {...reveal("heading", 0, true)}>{page.h1}</h1>
         <p {...reveal("copy", 75, true)}>{page.answer}</p>
         <div {...reveal("action", 135, true)} className={styles.actionLinks}>
-          <Link className={styles.button} href={`/contact?category=${page.id}`}>Discuss a project</Link>
+          <Link className={styles.button} href={`/contact?category=${page.id}`}>{projectLabel}</Link>
           <Link className={`${styles.button} ${styles.buttonSecondary}`} href="#questions">Read common questions</Link>
         </div>
       </header>
@@ -78,6 +80,18 @@ export default async function SegmentPage({ params }: Params) {
           </article>
         </div>
       </section>
+
+      {isBrands && (
+        <section className={styles.section} aria-labelledby="shopify-pilot">
+          <div className={styles.sectionIntro}>
+            <h2 {...reveal("heading")} id="shopify-pilot">Start with one Shopify product</h2>
+          </div>
+          <p {...reveal("copy", 60)} className={styles.note}>
+            Say customers keep asking whether a chair will fit under their dining table. We check the model against approved dimensions and finish references, prepare an upload-ready file, and agree on what to verify in your storefront preview: whether the gallery opens the model, it rotates on a phone, and product photos are still easy to find. If AR is in scope, test that separately on a supported device.
+          </p>
+          <Link className={`${styles.button} ${styles.buttonSecondary}`} href="/blog/shopify-3d-product-models">See how Shopify displays and tests 3D product models</Link>
+        </section>
+      )}
 
       <section className={styles.section} aria-labelledby="how-it-works">
         <div className={styles.sectionIntro}>
@@ -111,7 +125,7 @@ export default async function SegmentPage({ params }: Params) {
         <h2 {...reveal("heading")} id="start-heading">Start with one product</h2>
         <p {...reveal("copy", 65)}>Tell us what you’re working on. A short description is enough, even if you don’t have 3D files yet.</p>
         <div {...reveal("action", 115)} className={styles.actionLinks}>
-          <Link className={styles.button} href={`/contact?category=${page.id}`}>Discuss a project</Link>
+          <Link className={styles.button} href={`/contact?category=${page.id}`}>{projectLabel}</Link>
           <Link className={`${styles.button} ${styles.buttonSecondary}`} href="/about">Meet the founder</Link>
         </div>
       </section>

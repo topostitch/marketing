@@ -38,13 +38,13 @@ export const segmentPages: SegmentPage[] = [
   {
     id: "brands",
     navTitle: "Brands and ecommerce sellers",
-    metaTitle: "3D Product Models for Shopify, Amazon and Online Stores",
+    metaTitle: "3D Product Modeling for Shopify & Ecommerce",
     metaDescription:
-      "Interactive 3D and AR-ready product models for ecommerce brands. Start with one product and get GLB and USDZ files prepared for where you sell.",
+      "Get a 3D product model for your Shopify store. Start with one product and have its dimensions, finish and file formats checked for your storefront.",
     eyebrow: "FOR BRANDS AND ECOMMERCE SELLERS",
-    h1: "3D product models for your online store",
+    h1: "3D product models for Shopify and online stores",
     answer:
-      "TopoStitch creates interactive 3D product models for ecommerce brands so shoppers can judge a product’s size, shape and finish before they buy. We work from a product sample, photos, video or an existing file, and prepare GLB and USDZ files for storefronts such as Shopify and marketplaces such as Amazon.",
+      "TopoStitch creates interactive 3D product models for Shopify and other online stores so shoppers can examine size, shape and finish before buying. Start with one product. We review your sample, photos, video or existing model and agree on what shoppers need to see before we start.",
     serviceType: "3D product modeling for ecommerce",
     audienceType: "Ecommerce brands and online sellers",
     send: [
@@ -71,7 +71,7 @@ export const segmentPages: SegmentPage[] = [
       {
         question: "Can I add a 3D model to my Amazon listing?",
         answer:
-          "Amazon lets brand-registered sellers upload 3D models in GLB or glTF format for supported product categories through Seller Central, and reviews each model against its quality standards. We prepare the model to Amazon’s technical requirements so you can submit it.",
+          "Amazon lets brand-registered sellers upload 3D models in GLB or glTF format for supported product categories through Seller Central, and reviews each model against its quality standards. We can prepare the file for your team to submit. Amazon decides whether to accept it.",
       },
       {
         question: "Do you need the physical product?",
