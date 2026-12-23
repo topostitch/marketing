@@ -3,6 +3,7 @@ import JsonLd from "@/components/json-ld";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import SitePageviews from "@/components/site-pageviews";
+import { getPublishedPosts } from "@/lib/blog";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
@@ -49,7 +50,7 @@ export default function RootLayout({
     >
       <body className="antialiased bg-background text-foreground">
         <JsonLd data={siteSchema} />
-        <SitePageviews />
+        <SitePageviews publishedBlogPaths={getPublishedPosts().map(({ slug }) => `/blog/${slug}`)} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground focus:shadow-lg"

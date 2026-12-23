@@ -27,9 +27,9 @@ export default function PrivacyPage() {
           <h2>Optional email updates</h2>
           <p>If you sign up for updates, we store your email address and a record of your signup in Airtable to manage the mailing list. Sending a project inquiry does not sign you up. To stop receiving updates, use the unsubscribe link in an update or contact us at the address below.</p>
         </section>
-        <section>
+        <section id="analytics">
           <h2>Website analytics</h2>
-          <p>We use PostHog to count page visits, understand where visits come from, and count completed inquiries and email signups. We do not send form contents to PostHog, use tracking cookies for analytics, or record browsing sessions. The site honors Global Privacy Control and Do Not Track browser signals for analytics.</p>
+          <p>We use PostHog to count page visits, understand where visits come from, and count completed inquiries and email signups. We do not send form contents to PostHog, use tracking cookies for analytics, or record browsing sessions. Referral labels and the first published article visited may be kept in the browser tab during your visit so we can understand where inquiries came from. The site honors Global Privacy Control and Do Not Track browser signals for analytics.</p>
           <AnalyticsPrivacyControl />
         </section>
         <section>
